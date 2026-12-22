@@ -1,0 +1,27 @@
+vid = diagram(1080, 300, [
+    ("b", 10, 30, 150, 60, "PS/2 keyboard", ""), ("b", 10, 120, 150, 60, "Push buttons", ""), ("b", 220, 30, 150, 60, "Serial receiver", "11-bit frames"), ("b", 220, 120, 150, 60, "Debounce", ""),
+    ("a", "M160 60H218"), ("a", "M160 150H218"), ("b", 440, 60, 190, 90, "Game logic", "states, flight, collisions", "k"), ("a", "M370 60H405V90H438"), ("a", "M370 150H405V120H438"),
+    ("b", 700, 60, 160, 90, "Pixel priority", "which sprite is on top?", "k"), ("a", "M630 105H698"), ("b", 930, 75, 140, 60, "VGA output", "12-bit color"), ("a", "M860 105H928"),
+    ("b", 440, 210, 190, 60, "Sync generator", "25 MHz pixel clock"), ("b", 700, 210, 160, 60, "6 sprite ROMs", "60 × 60 pixels"), ("a", "M630 240H698"), ("a", "M780 210V152"), ("a", "M535 210V152"),
+    ("t", 930, 232, "Score on 7-segment"), ("t", 930, 252, "Effects on 16 LEDs"),
+], "Inputs feed the game logic, which drives a pixel pipeline with sprite ROMs and a sync generator", "m7")
+BODY = nums([("0", "processors, or lines of software"), ("780", "lines of my own Verilog"), ("40 ns", "to choose the color of each pixel"), ("6", "sprites held in on-chip memory")]) + f"""
+<section><div class="wrap two"><div><h2>In 30 seconds</h2><p class="lead">You aim with the board's buttons or a keyboard, pick one of three birds and try to clear the screen. Everything you see is computed by logic as the monitor scans, one pixel every 40 ns.</p><p>There is no frame buffer. The circuit never stores a picture. It works out each pixel at the moment the monitor needs it.</p></div>
+<div><h2>About the project</h2><ul class="plain"><li>I wrote the game logic, the drawing pipeline, the keyboard receiver and the LED effects.</li><li>The video sync generator and the button debouncer started from course files. I changed the line timing.</li><li>Po-lin Chen was my project partner. It was the final project of a digital design course.</li></ul></div></div></section>
+
+<section class="demo" id="demo" data-demo="game"><div class="wrap"><div class="head"><h2>Play it</h2><p>I ported the rules of the Verilog to your browser: the same grid, starting positions, flight paths and collision checks. The artwork is redrawn. Two birds are enough to clear level 1.</p></div>
+<div class="game"><canvas id="g-c" width="480" height="480" tabindex="0" aria-label="Game board. Arrow up and down move the bird, left and right change the height of the arc, space shoots."></canvas>
+<div><p class="lab">Level</p><div class="seg"><button type="button" data-lv="1">1: blocks</button><button type="button" data-lv="2">2: pigs</button></div>
+<p class="lab">Bird, and how many are left</p><div class="seg"><button type="button" data-bird="red">Red <span></span></button><button type="button" data-bird="chuck">Yellow <span></span></button><button type="button" data-bird="bomb">Black <span></span></button></div>
+<p class="lab">Launch height</p><div class="seg"><button type="button" data-act="up">Up</button><button type="button" data-act="down">Down</button></div>
+<p class="lab">Arc height: <strong id="g-peak"></strong></p><div class="seg"><button type="button" data-act="less">Lower</button><button type="button" data-act="more">Higher</button></div>
+<div data-l2><p class="lab" id="g-dir"></p><div class="seg"><button type="button" data-act="turn">Turn</button><button type="button" data-act="left">Left</button><button type="button" data-act="right">Right</button></div></div>
+<div class="seg" style="margin-top:22px"><button type="button" class="go" data-act="shoot">Shoot</button><button type="button" id="g-re">Restart</button></div><p class="out" id="g-t" aria-live="polite"></p></div></div>
+<p style="font-size:15px">Click the board to use the keyboard: up and down move, left and right set the arc, space shoots.</p></div></section>
+
+<section><div class="wrap"><div class="head"><h2>From a key press to a pixel</h2><p>Two halves meet in the middle. The game logic moves at a speed people can follow. The pixel logic has a hard deadline every 40 ns.</p></div>{vid}</div></section>
+
+<section><div class="wrap two even"><div><h2>Design choices</h2><h3>A 60-pixel grid</h3><p>Every object sits on an 8 by 8 grid, so a collision is one comparison of two coordinates. No distances, no multipliers.</p><h3>One color means "transparent"</h3><p>Each sprite has a reserved background color. When a ROM returns it, the priority logic shows whatever lies underneath.</p><h3>Seven states run the game</h3><p>Start, aiming and flying for each level, success and failure. Input counts only while aiming, so a key press in mid-flight cannot corrupt the game.</p></div>
+<div><h2>What I noticed on a second look</h2><p>The standard line for this video mode is 800 pixel clocks long. I shortened it to 640, because the board is only 480 pixels wide.</p><p>At a 25 MHz pixel clock that refreshes the screen 74.4 times a second, not the standard 60. Many monitors tolerate that, but a strict one might not.</p>{bars([("My line", 640, "640 clocks"), ("Standard line", 800, "800 clocks")], (0,))}</div></div></section>
+
+<section><div class="wrap"><h2>What I would change</h2><ul class="plain"><li><strong>Split the top module.</strong> Game rules, drawing and scoring share one 670-line file. Separate modules could each have had a testbench.</li><li><strong>Use the standard video timing,</strong> with the board centered inside it.</li><li><strong>Synchronize the keyboard clock.</strong> PS/2 has its own clock, and I would now treat it as a proper clock-domain crossing.</li></ul></div></section>"""

@@ -1,0 +1,234 @@
+"""Build the portfolio: python build.py
+
+Page text lives in src/<slug>.py, page facts in PAGES below. Output is plain static HTML.
+"""
+import html, json, pathlib, re, sys
+
+ROOT = pathlib.Path(__file__).parent
+SRC = ROOT / "src"
+GH = "https://github.com/peiyu-xie/"
+LI = "https://www.linkedin.com/in/peiyu-xie"
+FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+        '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=JetBrains+Mono&display=swap" rel="stylesheet">')
+
+# slug, title, one line, card line, card number, meta, field colour, text colour, public repo or None, demo?
+PAGES = [
+    dict(slug="cache-bist", title="A cache that tests itself, taped out in 180nm", short="180nm cache tapeout",
+         line="A 32-entry fully associative cache with built-in self-test, taken from RTL to a fabricated chip and then measured on a tester we built.",
+         card="Fully associative cache with built-in self-test, from RTL to measured silicon.", num="Self-test passes at 125 MHz; the target was 100",
+         meta="UCLA tapeout course sequence, 2026. With <span class=nb>Shu-Wei Chen</span>.", f="#3a1c0a", o="#fff", repo="ucla-209-cache-bist", demo="bist"),
+    dict(slug="mash-modulator", title="A delta-sigma modulator at 500 MHz in 16nm", short="16nm delta-sigma modulator",
+         line="A third-order MASH 1-1-1 modulator that lets a PLL divide by a fraction, synthesized in a 16nm FinFET library.",
+         card="Third-order MASH 1-1-1 divider control for a fractional-N PLL.", num="500 MHz, 173 µm²",
+         meta="UCLA M216A, Design of VLSI Circuits and Systems, fall 2025.", f="#2a34c9", o="#fff", repo="ucla-216a-mash111-dsm", demo="mash"),
+    dict(slug="ai-on-chip", title="Fewer bits, less memory: three studies in efficient AI", short="Efficient AI on chip",
+         line="One set of weights that runs at 8 or 4 bits, a dataflow model of a 4-bit accelerator, and sliding-window attention in an LLM simulator.",
+         card="Low-precision training, accelerator dataflow, and LLM attention cost.", num="1.56x faster decode per token (modeled)",
+         meta="UCLA EC ENGR 201C, AI on Chip, fall 2026. Attention study with <span class=nb>Chi-yu Chen</span>.", f="#a81c63", o="#fff", repo=None, demo="mx"),
+    dict(slug="sdr-link", title="A digital radio link, built one block at a time", short="Software-defined radio link",
+         line="From a single tone to OFDM on real ADALM-Pluto radios: pulse shaping, synchronization, channel estimation and equalization in Python.",
+         card="Synchronization, equalization and OFDM on real radios, in Python.", num="54% symbol errors, down to zero in the capture",
+         meta="UCLA EC ENGR 230B, Digital Communication Systems, spring 2026.", f="#00606e", o="#fff", repo="ucla-230b-sdr-comm-labs", demo=None),
+    dict(slug="dnn-accelerator", title="A DNN accelerator that keeps its PEs busy", short="DNN accelerator",
+         line="Small SRAMs spread through the array replace one global buffer, so depthwise convolution can use every column of processing elements.",
+         card="Distributed SRAM buffers that keep the array busy on depthwise layers.", num="Every column active on depthwise, up from one",
+         meta="AIoT Lab, National Central University, Jun 2023 to Jun 2024. With <span class=nb>Shu-yu Chou</span>, advised by Prof. Jin-Fu Li.", f="#b83c0c", o="#fff", repo="cnn-accelerator-distributed-srams", demo="dnn"),
+    dict(slug="pll", title="A 3 GHz PLL for a wireline transmitter", short="3 GHz PLL",
+         line="A transistor-level charge-pump PLL that supplies the serializer clocks, designed and simulated at 1.8 V.",
+         card="Transistor-level charge-pump PLL for a serializer.", num="Locks at 3.03 GHz, spur at −47 dBc",
+         meta="UCLA EC ENGR 215E, Signaling and Synchronization, winter 2026. With <span class=nb>Shu-Wei Chen</span>.", f="#ffd21f", o="#17171a", repo=None, demo="pll"),
+    dict(slug="fpga-game", title="A slingshot game made only of logic gates", short="FPGA slingshot game",
+         line="An Angry Birds-style game in Verilog on an Artix-7 FPGA. No processor and no software: state machines, collision logic and a VGA controller.",
+         card="Playable on a VGA monitor, with no processor inside.", num="About 780 lines of my own Verilog",
+         meta="Digital System Design and Implementation, National Central University, May 2023. Project partner: <span class=nb>Po-lin Chen</span>.", f="#99aadd", o="#14161f", repo="angry-bird-fpga", demo="game"),
+    dict(slug="rtl-labs", title="Where the tapeout started: RTL and VLSI labs", short="RTL and VLSI labs",
+         line="Eight lab assignments, from LED patterns on an FPGA to a 16nm cache whose next version was fabricated.",
+         card="From LED patterns to the cache that became a chip.", num="Eight labs, 180nm to 16nm",
+         meta="National Central University. Digital System Design, and VLSI System Design (2025).", f="#0b6b3a", o="#fff", repo=None, demo="labs"),
+]
+
+
+# ---------------------------------------------------------------- artwork
+def path(pts):
+    return "".join(f"{'L' if i else 'M'}{x:.1f} {y:.1f}" for i, (x, y) in enumerate(pts))
+
+
+def svg(w, h, body, label):
+    return f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(label)}">{body}</svg>'
+
+
+def art(slug, up):
+    t = 'font-family="Archivo,Arial,sans-serif" font-size="17" fill="currentColor"'
+    if slug == "cache-bist":
+        return f'<img src="{up}assets/img/die.webp" width="1400" height="1377" alt="Die photo of the fabricated chip: a square core surrounded by 32 gold bond pads">'
+    if slug == "mash-modulator":
+        P = json.loads((SRC / "mash.json").read_text()); x0, x1 = P[0][0], P[-1][0]; lo, hi = min(p[1] for p in P), max(p[1] for p in P)
+        q = [(10 + (a - x0) / (x1 - x0) * 500, 30 + (hi - b) / (hi - lo) * 330) for a, b in P]
+        area = path(q) + "L510 390L10 390Z"
+        return svg(520, 440, f'<path d="{area}" fill="#fff" opacity=".16"/><path d="{path(q)}" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M10 390H510" stroke="currentColor" stroke-width="2"/><text x="10" y="418" {t}>Low frequency</text><text x="510" y="418" text-anchor="end" {t}>High frequency</text><text x="20" y="70" {t}>Quantization noise</text><text x="20" y="92" {t}>is pushed up here, out of band</text>', "Noise spectrum of the modulator output, rising from low to high frequency")
+    if slug == "ai-on-chip":
+        def tri(ox, win, name):
+            c = "".join(f'<rect x="{ox + 15 * k}" y="{40 + 15 * r}" width="13" height="13" fill="currentColor" opacity="{1 if r - k < win else .17}"/>' for r in range(16) for k in range(r + 1))
+            return c + f'<text x="{ox}" y="306" {t}>{name}</text>'
+        return svg(530, 325, tri(10, 99, "Global layer: reads everything") + tri(285, 4, "Local layer: last few tokens"), "Two attention patterns. A global layer reads all earlier tokens, a local layer reads only a narrow window")
+    if slug == "sdr-link":
+        return svg(530, 320, f'<rect x="1" y="1" width="252" height="252" fill="none" stroke="currentColor" stroke-width="2"/><rect x="277" y="1" width="252" height="252" fill="none" stroke="currentColor" stroke-width="2"/><image href="{up}assets/img/art-single.png" x="2" y="2" width="250" height="250"/><image href="{up}assets/img/art-multi.png" x="278" y="2" width="250" height="250"/><text x="0" y="280" {t}>One-tap equalizer</text><text x="0" y="303" {t}>54% symbol errors</text><text x="277" y="280" {t}>Multi-tap equalizer</text><text x="277" y="303" {t}>No symbol errors</text>', "Two measured 16-QAM constellations at 60 MHz sampling: a scattered cloud with a one-tap equalizer and sixteen clean clusters with a multi-tap equalizer")
+    if slug == "dnn-accelerator":
+        b = ""
+        for u in range(2):
+            ox = 10 + u * 265
+            b += f'<rect x="{ox}" y="10" width="235" height="330" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="{ox + 70}" y="28" width="95" height="294" fill="currentColor"/><text x="{ox + 117}" y="181" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="19" font-weight="700" fill="var(--f,var(--field))">SRAM</text>'
+            for r in range(8):
+                y = 28 + r * 37.6
+                for x in (ox + 14, ox + 189):
+                    b += f'<rect x="{x}" y="{y:.1f}" width="32" height="31" fill="#ffb58f"/>'
+                b += f'<path d="M{ox + 70} {y + 15.5:.1f}h-20m5 -5l-6 5l6 5M{ox + 165} {y + 15.5:.1f}h20m-5 -5l6 5l-6 5" fill="none" stroke="currentColor" stroke-width="2"/>'
+        return svg(520, 350, b, "Two units of the array, each an SRAM with a column of processing elements on both sides")
+    if slug == "pll":
+        V = json.loads((SRC / "pll.json").read_text())["V"]; X = lambda a: 50 + a * .46; Y = lambda b: 310 - b * 262
+        q = [(X(a), Y(b)) for a, b in V]
+        return svg(530, 370, f'<path d="M50 20V310H512" fill="none" stroke="currentColor" stroke-width="2"/><path d="M50 {Y(.895):.0f}H512" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6"/><path d="{path(q)}" fill="none" stroke="#d3122a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><text x="42" y="{Y(1) + 6:.0f}" text-anchor="end" {t}>1.0</text><text x="42" y="{Y(.5) + 6:.0f}" text-anchor="end" {t}>0.5</text><text x="42" y="316" text-anchor="end" {t}>0</text><text x="50" y="336" {t}>0</text><text x="{X(500):.0f}" y="336" text-anchor="middle" {t}>500</text><text x="512" y="336" text-anchor="end" {t}>1,000 ns</text><text x="256" y="205" {t}>Control voltage (V) settles</text><text x="256" y="228" {t}>and the loop locks</text>', "Control voltage of the PLL rising from zero, overshooting slightly and settling near 0.9 volts")
+    if slug == "fpga-game":
+        b = '<rect width="480" height="480" fill="#99aadd"/><path d="M0 300h60v120h120v60H0z" fill="#ffdd66"/>'
+        for x, y in ((360, 300), (420, 300), (300, 360), (360, 360), (420, 360), (300, 420), (360, 420)):
+            b += f'<rect x="{x}" y="{y}" width="60" height="60" fill="#a8672f"/><path d="M{x + 4} {y + 15}h52m-52 15h52m-52 15h52" stroke="#7a4519" stroke-width="3"/>'
+        pig = lambda x, y: f'<circle cx="{x + 30}" cy="{y + 32}" r="21" fill="#6bb536"/><ellipse cx="{x + 30}" cy="{y + 37}" rx="10" ry="7" fill="#9bd86a"/><path d="M{x + 26} {y + 37}h.1m8 0h.1M{x + 20} {y + 25}h.1m20 0h.1" stroke="#2c5512" stroke-width="5.5" stroke-linecap="round"/>'
+        b += pig(300, 240) + pig(420, 420) + pig(0, 0) + '<path d="M17 14V2l7 6l6-7l6 7l7-6v12z" fill="#f4c20d"/>'
+        b += "".join(f'<circle cx="{x}" cy="{y}" r="6" fill="#fff" opacity=".9"/>' for x, y in ((90, 390), (150, 330), (210, 270)))
+        b += '<circle cx="270" cy="212" r="21" fill="#c8202f"/><circle cx="266" cy="208" r="6" fill="#fff"/><circle cx="278" cy="208" r="6" fill="#fff"/><path d="M266 209h.1m12 0h.1" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M270 215l13 4l-13 4z" fill="#f08a1c"/>'
+        b += "".join(f'<path d="M{k * 60} 0V480M0 {k * 60}H480" stroke="#fff" stroke-width="4"/>' for k in range(9))
+        return svg(480, 480, b, "The game screen, redrawn: an eight by eight grid with a red bird in flight, wooden blocks and three green pigs")
+    if slug == "rtl-labs":
+        b = ""
+        for i in range(16):
+            y = 24 + i * 19
+            seq = [(15 - i, 1)] + ([(17 + (7 - i if i < 8 else i - 8), 1)])
+            d, x = f"M66 {y}", 66
+            for s, n in sorted(seq):
+                a = 66 + s * 17.4
+                d += f"H{a:.1f}v-12h17.4v12"
+            b += f'<path d="{d}H512" fill="none" stroke="currentColor" stroke-width="2.4"/><text x="54" y="{y + 1}" text-anchor="end" font-family="Archivo,Arial,sans-serif" font-size="13" fill="currentColor">{i + 1}</text>'
+        return svg(520, 370, b + f'<text x="66" y="356" {t}>Lab 3: 16 LEDs sweep across, then burst outwards</text>', "Waveforms of sixteen LEDs: one pulse sweeps from LED 16 to LED 1, then two pulses spread outwards from the middle")
+    return ""
+
+
+# ---------------------------------------------------------------- diagrams
+def diagram(w, h, items, label, uid):
+    """items: ("b",x,y,w,h,title,sub,cls) box | ("a","M..L..") arrow | ("t",x,y,text,anchor) note | ("g",x,y,w,h,title) group"""
+    o = [f'<defs><marker id="{uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>']
+    for it in items:
+        if it[0] == "g":
+            _, x, y, a, b, s = it
+            o.append(f'<rect class="g" x="{x}" y="{y}" width="{a}" height="{b}"/><text class="s" x="{x + 10}" y="{y + 20}">{s}</text>')
+        elif it[0] == "a":
+            o.append(f'<path d="{it[1]}" marker-end="url(#{uid})"/>')
+        elif it[0] == "l":
+            o.append(f'<path d="{it[1]}"/>')
+        elif it[0] == "t":
+            o.append(f'<text class="s" x="{it[1]}" y="{it[2]}" text-anchor="{it[4] if len(it) > 4 else "start"}">{it[3]}</text>')
+        else:
+            _, x, y, a, b, s, u, *k = it; k = k[0] if k else ""
+            o.append(f'<rect class="{k}" x="{x}" y="{y}" width="{a}" height="{b}" rx="3"/><text class="{k}" x="{x + a / 2}" y="{y + b / 2 + (5 if not u else -3)}" text-anchor="middle">{s}</text>')
+            if u:
+                o.append(f'<text class="s {k}" x="{x + a / 2}" y="{y + b / 2 + 16}" text-anchor="middle">{u}</text>')
+    return f'<div class="dg" tabindex="0" role="group" aria-label="{html.escape(label)}">{svg(w, h, "".join(o), label)}</div>'
+
+
+def bars(rows, hi=()):
+    top = max(v for _, v, _ in rows)
+    return '<div class="bars">' + "".join(f'<div class="r{" hi" if i in hi else ""}"><span>{n}</span><span class="t"><i style="width:{v / top * 76:.1f}%"></i><b>{s}</b></span></div>' for i, (n, v, s) in enumerate(rows)) + "</div>"
+
+
+def chart(cfg):
+    return f"<div class=\"chart\" data-chart='{html.escape(json.dumps(cfg, ensure_ascii=False), quote=True)}'></div>"
+
+
+def nums(rows):
+    return '<section class="nums"><div class="wrap"><dl>' + "".join(f"<div><dt>{t}</dt><dd>{v}</dd></div>" for v, t in rows) + "</dl></div></section>"
+
+
+# ---------------------------------------------------------------- pages
+def shell(title, desc, body, up, field, on, scripts=""):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta name="theme-color" content="{field if field[0] == "#" else "#ffffff"}">
+<link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml">
+{FONT}
+<link rel="stylesheet" href="{up}assets/style.css">
+</head>
+<body style="--field:{field};--on:{on}">
+<a class="skip" href="#main">Skip to content</a>
+{body}
+{scripts}
+</body>
+</html>
+"""
+
+
+def nav(up):
+    return f'<div class="top"><nav class="wrap" aria-label="Main"><a href="{up or "./"}">Pei-yu Xie</a><a href="{up}#projects">Projects</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a></nav></div>'
+
+
+def project(i, p):
+    up = "../"
+    ns = dict(diagram=diagram, bars=bars, chart=chart, nums=nums, up=up, SRC=SRC, json=json)
+    exec(compile((SRC / f"{p['slug']}.py").read_text(encoding="utf8"), p["slug"], "exec"), ns)
+    prev, nxt = PAGES[i - 1], PAGES[(i + 1) % len(PAGES)]
+    b = []
+    if p["demo"]:
+        b.append('<a href="#demo">Try the demo</a>')
+    if p["repo"]:
+        b.append(f'<a href="{GH}{p["repo"]}">{ns.get("REPO", "View the code")}</a>')
+    btn = f'<div class="btns">{"".join(b)}</div>' if b else ""
+    note = "" if p["repo"] else '<p class="meta">The code is in a private repository. I am happy to walk through it.</p>'
+    body = f"""<header>{nav(up)}
+<div class="hero"><div class="wrap"><div><h1>{p['title']}</h1><p>{p['line']}</p><p class="meta">{p['meta']}</p>{btn}{note}</div>
+<div class="art{' photo' if p['slug'] == 'cache-bist' else ''}">{art(p['slug'], up)}</div></div></div></header>
+<main id="main">{ns['BODY']}</main>
+<nav class="next" aria-label="Other projects"><a rel="prev" href="../{prev['slug']}/" style="--f:{prev['f']};--o:{prev['o']}"><span>Previous project</span>{prev['short']}</a><a rel="next" href="../{nxt['slug']}/" style="--f:{nxt['f']};--o:{nxt['o']}"><span>Next project</span>{nxt['short']}</a></nav>
+<footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#projects">All projects</a><a href="{LI}">LinkedIn</a><span class="keys">Left and right arrow keys move between projects.</span></div></footer>"""
+    s = f'<script src="{up}assets/models.js"></script><script src="{up}assets/site.js"></script>' + (f'<script src="{up}assets/demos.js"></script>' if "data-demo" in body else "")
+    out = ROOT / p["slug"]
+    out.mkdir(exist_ok=True)
+    (out / "index.html").write_text(shell(f"{p['short']} | Pei-yu Xie", p["line"], body, up, p["f"], p["o"], s), encoding="utf8", newline="\n")
+
+
+BOARD = '<img src="assets/img/bench-pcb.webp" width="1000" height="1333" alt="The packaged chip on its green test board, wired to the tester">'
+
+
+def index():
+    cards = "".join(f'<a class="card" href="{p["slug"]}/" style="--f:{p["f"]};--o:{p["o"]}"><div><h2>{p["short"]}</h2><p>{p["card"]}</p><p class="m">{p["num"]}</p></div>{art(p["slug"], "") if p["slug"] != "cache-bist" else BOARD}</a>' for p in PAGES)
+    body = (SRC / "index.html").read_text(encoding="utf8").replace("{{nav}}", nav("")).replace("{{cards}}", cards).replace("{{gh}}", GH).replace("{{li}}", LI)
+    (ROOT / "index.html").write_text(shell("Pei-yu Xie, digital IC design", "Projects in digital IC design, from RTL to measured silicon, by Pei-yu Xie, MS student in ECE at UCLA.", body, "", "var(--bg)", "var(--ink)"), encoding="utf8", newline="\n")
+
+
+def check():
+    """Every local link, image and anchor must exist."""
+    bad = 0
+    for f in [ROOT / "index.html", *(ROOT / p["slug"] / "index.html" for p in PAGES)]:
+        t = f.read_text(encoding="utf8"); ids = re.findall(r'\bid="([^"]+)"', t)
+        for d in {i for i in ids if ids.count(i) > 1}:
+            print("duplicate id", f, d); bad += 1
+        for u in re.findall(r'(?:href|src)="([^"]+)"', t):
+            if u.startswith(("http", "mailto")): continue
+            u, _, a = u.partition("#"); q = (f.parent / u) if u else f
+            if q.is_dir(): q = q / "index.html"
+            if not q.exists() or (a and f'id="{a}"' not in q.read_text(encoding="utf8")):
+                print("broken", f.relative_to(ROOT), u, a); bad += 1
+    return bad
+
+
+if __name__ == "__main__":
+    for i, p in enumerate(PAGES):
+        project(i, p)
+    index()
+    n = check()
+    print("built", len(PAGES) + 1, "pages,", n, "problems")
+    sys.exit(bool(n))
