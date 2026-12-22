@@ -13,6 +13,14 @@ FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 
 # slug, title, one line, card line, card number, meta, field colour, text colour, public repo or None, demo?
 PAGES = [
+    dict(slug="axi-traffic", work=True, title="Traffic on demand for a memory interconnect", short="MediaTek: AXI4 traffic generator",
+         line="A configurable AXI4 master in Verilog that imitates memory access patterns, so that interconnect bandwidth and latency can be measured.",
+         card="A bus master whose traffic you control, for measuring bandwidth and latency.", num="Random, sequential and burst traffic in Verilog",
+         meta="Digital Design Intern, MediaTek, Hsinchu, Taiwan. June to September 2026.", f="#4a2394", o="#fff", repo=None, demo="axi", note=""),
+    dict(slug="test-automation", work=True, title="Motor-drive tests that run overnight", short="Delta: test automation",
+         line="A Python tool that runs firmware tests from an Excel sheet, checks every reading against its limits and writes the report.",
+         card="Firmware tests for motor drives, run from an Excel sheet by Python.", num="About 50% less test time",
+         meta="Hardware Intern, Delta Electronics, Industrial Automation Business Group, Taiwan. July 2024 to June 2025.", f="#9fe0c6", o="#10231c", repo=None, demo="bench", note=""),
     dict(slug="cache-bist", title="A cache that tests itself, taped out in 180nm", short="180nm cache tapeout",
          line="A 32-entry fully associative cache with built-in self-test, taken from RTL to a fabricated chip and then measured on a tester we built.",
          card="Fully associative cache with built-in self-test, from RTL to measured silicon.", num="Self-test passes at 125 MHz; the target was 100",
@@ -61,6 +69,19 @@ def art(slug, up):
     t = 'font-family="Archivo,Arial,sans-serif" font-size="17" fill="currentColor"'
     if slug == "cache-bist":
         return f'<img src="{up}assets/img/die.webp" width="1400" height="1377" alt="Die photo of the fabricated chip: a square core surrounded by 32 gold bond pads">'
+    if slug == "axi-traffic":
+        b = "".join(f'<path d="M{10 + 125 * i} 20V300" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" opacity=".7"/>' for i in range(5))
+        for k, (y, parts) in enumerate(((40, [(38, 97), (135, 60)]), (92, [(150, 80)]), (144, [(205, 55), (260, 125), (385, 40)]), (196, [(60, 75), (135, 95)]), (248, [(330, 55), (385, 118)]))):
+            for j, (x, w) in enumerate(parts):
+                b += f'<rect x="{x + 1}" y="{y}" width="{w - 3}" height="30" fill="{"#ffb84d" if j % 2 else "#fff"}"/>'
+        return svg(530, 350, b + f'<text x="10" y="330" {t}>Dashed lines: 4 KB address boundaries</text>', "Five requests drawn as bars along the address range. Each bar is cut wherever it meets a 4 KB boundary")
+    if slug == "test-automation":
+        b = ""
+        for i, (w, ok) in enumerate(((190, 1), (230, 1), (160, 1), (250, 0), (0, 2), (0, 2), (210, 1), (150, 1))):
+            y = 12 + i * 40; skip = ok == 2
+            b += f'<path d="M10 {y + 34}H520" stroke="currentColor" stroke-width="1.5" opacity=".45"/><text x="14" y="{y + 23}" {t}>{i + 1}</text><rect x="52" y="{y + 9}" width="{w or 200}" height="14" fill="currentColor" opacity="{.18 if skip else .8}"/>'
+            b += f'<text x="516" y="{y + 23}" text-anchor="end" font-family="Archivo,Arial,sans-serif" font-size="17" font-weight="700" fill="{"#b3130b" if ok == 0 else "currentColor"}" opacity="{.6 if skip else 1}">{("FAIL", "PASS", "not run")[ok]}</text>'
+        return svg(530, 350, b + '<path d="M330 148H400V268H345m9 -7l-10 7l10 7" fill="none" stroke="#b3130b" stroke-width="3"/>', "A test sheet with eight rows. Row four fails, the test jumps to row seven and carries on")
     if slug == "mash-modulator":
         P = json.loads((SRC / "mash.json").read_text()); x0, x1 = P[0][0], P[-1][0]; lo, hi = min(p[1] for p in P), max(p[1] for p in P)
         q = [(10 + (a - x0) / (x1 - x0) * 500, 30 + (hi - b) / (hi - lo) * 330) for a, b in P]
@@ -173,7 +194,7 @@ def shell(title, desc, body, up, field, on, scripts=""):
 
 
 def nav(up):
-    return f'<div class="top"><nav class="wrap" aria-label="Main"><a href="{up or "./"}">Pei-yu Xie</a><a href="{up}#projects">Projects</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a></nav></div>'
+    return f'<div class="top"><nav class="wrap" aria-label="Main"><a href="{up or "./"}">Pei-yu Xie</a><a href="{up}#internships">Internships</a><a href="{up}#projects">Projects</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a></nav></div>'
 
 
 def project(i, p):
@@ -187,13 +208,13 @@ def project(i, p):
     if p["repo"]:
         b.append(f'<a href="{GH}{p["repo"]}">{ns.get("REPO", "View the code")}</a>')
     btn = f'<div class="btns">{"".join(b)}</div>' if b else ""
-    note = "" if p["repo"] else '<p class="meta">The code is in a private repository. I am happy to walk through it.</p>'
+    note = "" if p["repo"] or "note" in p else '<p class="meta">The code is in a private repository. I am happy to walk through it.</p>'
     body = f"""<header>{nav(up)}
 <div class="hero"><div class="wrap"><div><h1>{p['title']}</h1><p>{p['line']}</p><p class="meta">{p['meta']}</p>{btn}{note}</div>
 <div class="art{' photo' if p['slug'] == 'cache-bist' else ''}">{art(p['slug'], up)}</div></div></div></header>
 <main id="main">{ns['BODY']}</main>
-<nav class="next" aria-label="Other projects"><a rel="prev" href="../{prev['slug']}/" style="--f:{prev['f']};--o:{prev['o']}"><span>Previous project</span>{prev['short']}</a><a rel="next" href="../{nxt['slug']}/" style="--f:{nxt['f']};--o:{nxt['o']}"><span>Next project</span>{nxt['short']}</a></nav>
-<footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#projects">All projects</a><a href="{LI}">LinkedIn</a><span class="keys">Left and right arrow keys move between projects.</span></div></footer>"""
+<nav class="next" aria-label="Other pages"><a rel="prev" href="../{prev['slug']}/" style="--f:{prev['f']};--o:{prev['o']}"><span>Previous</span>{prev['short']}</a><a rel="next" href="../{nxt['slug']}/" style="--f:{nxt['f']};--o:{nxt['o']}"><span>Next</span>{nxt['short']}</a></nav>
+<footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#internships">Internships</a><a href="../#projects">Projects</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a><span class="keys">Left and right arrow keys move between pages.</span></div></footer>"""
     s = f'<script src="{up}assets/models.js"></script><script src="{up}assets/site.js"></script>' + (f'<script src="{up}assets/demos.js"></script>' if "data-demo" in body else "")
     out = ROOT / p["slug"]
     out.mkdir(exist_ok=True)
@@ -204,8 +225,8 @@ BOARD = '<img src="assets/img/bench-pcb.webp" width="1000" height="1333" alt="Th
 
 
 def index():
-    cards = "".join(f'<a class="card" href="{p["slug"]}/" style="--f:{p["f"]};--o:{p["o"]}"><div><h2>{p["short"]}</h2><p>{p["card"]}</p><p class="m">{p["num"]}</p></div>{art(p["slug"], "") if p["slug"] != "cache-bist" else BOARD}</a>' for p in PAGES)
-    body = (SRC / "index.html").read_text(encoding="utf8").replace("{{nav}}", nav("")).replace("{{cards}}", cards).replace("{{gh}}", GH).replace("{{li}}", LI)
+    cards = lambda work: "".join(f'<a class="card" href="{p["slug"]}/" style="--f:{p["f"]};--o:{p["o"]}"><div><h3>{p["short"]}</h3><p>{p["card"]}</p><p class="m">{p["num"]}</p></div>{art(p["slug"], "") if p["slug"] != "cache-bist" else BOARD}</a>' for p in PAGES if bool(p.get("work")) == work)
+    body = (SRC / "index.html").read_text(encoding="utf8").replace("{{nav}}", nav("")).replace("{{work}}", cards(True)).replace("{{cards}}", cards(False)).replace("{{gh}}", GH).replace("{{li}}", LI)
     (ROOT / "index.html").write_text(shell("Pei-yu Xie, digital IC design", "Projects in digital IC design, from RTL to measured silicon, by Pei-yu Xie, MS student in ECE at UCLA.", body, "", "var(--bg)", "var(--ink)"), encoding="utf8", newline="\n")
 
 

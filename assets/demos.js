@@ -60,14 +60,62 @@
         const sram = t => h("div", { style: "background:var(--field);color:var(--on);display:grid;place-items:center;text-align:center;font-size:15px;font-weight:600;line-height:1.3;padding:4px" }, t);
         if (buf === "dist") { a.style.gridTemplateColumns = "1fr 1.3fr 1fr .35fr 1fr 1.3fr 1fr"; a.append(col(0), sram("SRAM 1"), col(1), h("span"), col(2), sram("SRAM 2"), col(3)); }
         else { a.style.gridTemplateColumns = "2.95fr 1fr 1fr 1fr 1fr"; a.append(sram("One global buffer"), col(0), col(1), col(2), col(3)); }
+        const cap = $("d-c"); cap.textContent = ""; cap.style.gridTemplateColumns = a.style.gridTemplateColumns; const lab = c => conv === "dw" ? (full || c === 0 ? `Channel ${c + 1}` : "no data") : `Kernel ${c + 1}`;
+        for (const c of buf === "dist" ? [0, "s", 1, "", 2, "t", 3] : ["g", 0, 1, 2, 3]) cap.append(h("span", {}, typeof c === "number" ? lab(c) : c === "s" ? (conv === "dw" ? "feeds both sides" : "feeds all columns") : c === "t" ? (conv === "dw" ? "feeds both sides" : "not needed for inputs") : ""));
         const n = full ? 32 : 8; $("d-t").textContent = ""; $("d-t").append(h("strong", {}, `${n} of 32 PEs working (${n / 32 * 100}%). `), conv !== "dw" ? "Every kernel reuses the same input, so the columns pass it along and all stay busy." : buf === "dist" ? "Each column reads its own channel from the SRAM beside it." : "Each input channel feeds one kernel, so there is nothing to pass along and only the column next to the buffer has data.");
         document.querySelectorAll("[data-conv]").forEach(b => b.setAttribute("aria-pressed", b.dataset.conv === conv)); document.querySelectorAll("[data-buf]").forEach(b => b.setAttribute("aria-pressed", b.dataset.buf === buf));
       };
       document.querySelectorAll("[data-conv]").forEach(b => b.onclick = () => { conv = b.dataset.conv; draw(); }); document.querySelectorAll("[data-buf]").forEach(b => b.onclick = () => { buf = b.dataset.buf; draw(); }); draw();
-      const I = [[1, 2, 1, 3], [0, 1, 0, 1], [3, 2, 0, 1], [0, 1, 1, 1]], K = [[3, 1], [2, 0]]; let R = 0, C = 0;
-      const grid = (id, n, val, hot, click) => { const g = $(id); g.textContent = ""; g.style.gridTemplateColumns = `repeat(${n},1fr)`; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { const e = h(click ? "button" : "span", { style: `aspect-ratio:1;min-height:0;padding:0;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:0;font-size:18px;background:${hot(r, c) ? "var(--s1)" : "var(--bg)"};color:${hot(r, c) ? "#fff" : "var(--ink)"}` }, String(val(r, c))); if (click) { e.setAttribute("aria-label", `Output row ${r + 1} column ${c + 1}`); e.onclick = () => { R = r; C = c; conv2(); g.children[r * n + c].focus(); }; } g.append(e); } };
-      const at = (r, c) => I[r][c] * K[0][0] + I[r][c + 1] * K[0][1] + I[r + 1][c] * K[1][0] + I[r + 1][c + 1] * K[1][1];
-      const conv2 = () => { grid("d-i", 4, (r, c) => I[r][c], (r, c) => r >= R && r < R + 2 && c >= C && c < C + 2); grid("d-k", 2, (r, c) => K[r][c], () => true); grid("d-o", 3, at, (r, c) => r === R && c === C, true); $("d-e").textContent = `${I[R][C]}×3 + ${I[R][C + 1]}×1 + ${I[R + 1][C]}×2 + ${I[R + 1][C + 1]}×0 = ${at(R, C)}`; }; conv2();
+      let ex = "std", R = 0, C = 0; const box = $("d-x");
+      const grid = (m, hot, cls, click) => { const n = m.length, g = h("div", { class: "exg " + cls, style: `grid-template-columns:repeat(${n},1fr);width:${n * 36}px` }); m.forEach((row, r) => row.forEach((v, c) => { const e = h(click ? "button" : "span", { class: hot(r, c) ? "on" : "" }, String(v)); if (click) { e.setAttribute("aria-label", `Output row ${r + 1} column ${c + 1}: ${v}`); e.onclick = () => { R = r; C = c; show(); box.querySelectorAll("button")[r * n + c].focus(); }; } g.append(e); })); return g; };
+      const show = () => {
+        const e = M.CONV[ex], s = e.k[0].length, out = M.convOut(e); box.textContent = "";
+        const part = (t, ...k) => { const p = h("div", {}, h("p", { class: "lab" }, t)); const q = h("div", { class: "exs in" }); q.append(...k); p.append(q); return p; };
+        box.append(part(e.i.length > 1 ? "Input, three channels" : "Input, one channel", ...e.i.map(m => grid(m, (r, c) => r >= R && r < R + s && c >= C && c < C + s, ""))), part(e.k.length > 1 ? "Kernel, one part per channel" : "Kernel", ...e.k.map(m => grid(m, () => true, ""))), part("Output", grid(out, (r, c) => r === R && c === C, "", true)));
+        const P = M.convAt(e, R, C); $("d-e").textContent = P.map(q => { const u = q.map(([a, b]) => `${a}×${b}`).join(" + "); return P.length > 1 && q.length > 1 ? `(${u})` : u; }).join(" + ") + " = " + out[R][C];
+        document.querySelectorAll("[data-ex]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ex === ex));
+      };
+      document.querySelectorAll("[data-ex]").forEach(b => b.onclick = () => { ex = b.dataset.ex; R = C = 0; show(); }); show();
+    },
+    axi() {
+      const hex = v => "0x" + v.toString(16).toUpperCase().padStart(4, "0");
+      const split = () => {
+        const size = +$("a-sz").value, ad = +$("a-ad").value, n = +$("a-ln").value, r = M.axiSplit(ad, n, size), pages = Math.max(3, Math.ceil((ad + n * size) / 4096));
+        $("a-adv").textContent = hex(ad); $("a-lnv").textContent = n; const map = $("a-map"); map.textContent = ""; map.style.gridTemplateColumns = `repeat(${pages},1fr)`;
+        for (let p = 0; p < pages; p++) { const c = h("div", { class: "pg" }, h("span", {}, hex(p * 4096))); r.forEach((b, i) => { if (Math.floor(b.addr / 4096) === p) c.append(h("i", { title: `Burst ${i + 1}: ${b.beats} transfers from ${hex(b.addr)}`, style: `left:${b.addr % 4096 / 40.96}%;width:${b.beats * size / 40.96}%;background:var(--${i % 2 ? "s2" : "s1"})` })); }); map.append(c); }
+        $("a-t").textContent = ""; $("a-t").append(h("strong", {}, r.length === 1 ? "One burst. " : `${r.length} bursts. `), r.length === 1 ? "The request stays inside one 4 KB page, so it can go out as it is." : "The request crosses a page boundary, so it is cut there.");
+        const tb = $("a-tb"); tb.textContent = ""; const tr = (c, k) => tb.append(h("tr", {}, ...c.map((v, i) => h(k, i ? { class: "n" } : {}, String(v))))); tr(["Burst", "Start address", "Transfers", "Bytes"], "th"); r.forEach((b, i) => tr([i + 1, hex(b.addr), b.beats, (b.beats * size).toLocaleString("en-US")], "td"));
+      };
+      const bw = () => {
+        const n = +$("a-ot").value, L = +$("a-la").value, f = k => Math.min(100, 100 * k * 16 / (L + 16)); $("a-otv").textContent = n; $("a-lav").textContent = L; const need = Math.ceil((L + 16) / 16);
+        $("a-bt").textContent = ""; $("a-bt").append("The bus is busy ", h("strong", {}, f(n).toFixed(0) + "%"), " of the time. ", n >= need ? "More requests would only wait in line." : `At this latency it takes ${need} requests in flight to fill it.`);
+        lineChart($("a-ch"), { title: "Bus use against requests in flight", xl: "Requests in flight", yl: "Bus use (%)", xu: "in flight", yu: "%", x0: 0, x1: 32, y0: 0, y1: 100, xt: [0, 8, 16, 24, 32], yt: [0, 25, 50, 75, 100], labels: false, table: false, h: 280, series: [{ n: "Bus use", p: Array.from({ length: 32 }, (_, i) => [i + 1, +f(i + 1).toFixed(1)]) }, { n: "Your setting", p: [[n, 0], [n, +f(n).toFixed(1)]], c: "s2" }] });
+      };
+      for (const i of ["a-ad", "a-ln", "a-sz"]) on(i, "input", split); for (const i of ["a-ot", "a-la"]) on(i, "input", bw); new ResizeObserver(bw).observe($("a-ch").parentElement); split(); bw();
+    },
+    bench() {
+      const F = () => $("t-f").value; let run = 0;
+      const S = [
+        ["Read supply voltage", "200 to 240 V", "Stop the test above 250 V", () => F() === "volt" ? [262, "V"] : [221, "V"], v => v >= 200 && v <= 240],
+        ["Write motor speed 1,500 rpm", "", "", () => null], ["Wait until speed passes 1,480 rpm", "", "", () => [1484, "rpm"]],
+        ["Read motor speed", "1,480 to 1,520 rpm", "", () => [1502, "rpm"], v => v >= 1480 && v <= 1520], ["Read fan status", "1 (on)", "If it fails, go to row 8", () => [F() === "fan" ? 0 : 1, ""], v => v === 1],
+        ["Write motor load 100%", "", "", () => null], ["Read drive temperature", "0 to 80 °C", "", () => [F() === "hot" ? 91 : 63, "°C"], v => v <= 80], ["Write motor speed 0 rpm", "", "", () => null], ["Read motor speed", "0 to 5 rpm", "", () => [0, "rpm"], v => v <= 5]];
+      const tb = $("t-b"), rows = S.map((s, i) => { const r = h("tr", {}, h("td", {}, String(i + 1)), h("td", {}, s[0]), h("td", {}, s[1]), h("td", {}, s[2]), h("td", {}), h("td", {})); tb.append(r); return r; });
+      const clear = () => { rows.forEach(r => { r.className = ""; r.children[4].textContent = r.children[5].textContent = ""; }); $("t-o").textContent = "Ready."; };
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const go = async () => {
+        const me = ++run; clear(); $("t-o").textContent = "Running."; let i = 0, pass = 0, fail = 0, why = "";
+        while (i < S.length) {
+          const r = rows[i], s = S[i], put = (t, c) => { r.children[5].textContent = t; r.className = c; }; r.className = "now"; await wait(330); if (me !== run) return;
+          if (F() === "cable" && i === 5) { r.children[4].textContent = "no reply"; put("FAIL", "bad"); fail++; why = "The drive did not answer, so the test stopped at row 6."; break; }
+          const v = s[3](), ok = !v || !s[4] || s[4](v[0]); if (v) r.children[4].textContent = `${v[0].toLocaleString("en-US")} ${v[1]}`; put(ok ? "PASS" : "FAIL", ok ? "good" : "bad"); ok ? pass++ : fail++;
+          if (i === 0 && v[0] > 250) { why = "The stop condition on row 1 ended the test before the motor started."; break; }
+          if (i === 4 && !ok) { why = "The fan failed, so the test skipped the full-load steps and went to row 8 to stop the motor."; i = 7; } else i++;
+        }
+        const skip = S.length - pass - fail; rows.forEach(r => { if (!r.children[5].textContent) { r.children[5].textContent = "not run"; r.className = "off"; } });
+        $("t-o").textContent = ""; $("t-o").append(h("strong", {}, `Report: ${pass} passed, ${fail} failed, ${skip} not run. `), why || (fail ? "The other steps still ran, so the rest of the results are usable." : "Every reading was inside its limits."));
+      };
+      on("t-go", "click", go); on("t-f", "change", () => { run++; clear(); }); clear();
     },
     pll() {
       const K = JSON.parse($("p-k").textContent);

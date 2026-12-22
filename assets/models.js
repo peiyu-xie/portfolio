@@ -92,5 +92,14 @@
   /* NCU HW2: multiply by table lookup, xy = ((x+y)^2 - (x-y)^2) / 4 */
   const quarterSquare = (x, y) => { const s = x + y, d = Math.abs(x - y); return { s, d, s2: s * s, d2: d * d, z: (s * s - d * d) / 4 }; };
 
-  root.Models = { GOLDEN, runBist, runMash, psd, mxBlock, quarterSquare };
+  /* AXI4: split a request so that no burst crosses a 4 KB page. addr must be aligned to size (bytes per transfer). */
+  const axiSplit = (addr, beats, size) => { const o = []; while (beats) { const n = Math.min(beats, (4096 - addr % 4096) / size); o.push({ addr, beats: n }); addr += n * size; beats -= n; } return o; };
+
+  /* DNN report: the worked examples for standard and depthwise convolution. */
+  const G = [[1, 2, 1, 3], [0, 1, 0, 1], [3, 2, 0, 1], [0, 1, 1, 1]], B = [[3, 2, 1, 0], [0, 1, 1, 0], [2, 1, 0, 1], [3, 0, 2, 1]], Y = Array.from({ length: 4 }, () => [1, 1, 1, 1]), K = [[3, 1], [2, 0]];
+  const CONV = { std: { i: [G, B, Y], k: [K, K, [[7, 6], [5, 4]]] }, dw: { i: [G], k: [K] } };
+  const convAt = (e, r, c) => e.i.map((I, n) => e.k[n].flatMap((row, y) => row.map((w, x) => [I[r + y][c + x], w])));
+  const convOut = e => { const n = 5 - e.k[0].length; return Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, c) => convAt(e, r, c).flat().reduce((s, [a, b]) => s + a * b, 0))); };
+
+  root.Models = { axiSplit, CONV, convAt, convOut, GOLDEN, runBist, runMash, psd, mxBlock, quarterSquare };
 })(typeof window === "undefined" ? globalThis : window);

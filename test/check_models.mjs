@@ -20,4 +20,14 @@ assert([0, 1, 2, 3, 4].some(s => ref.every((v, i) => out[i + s] === v)), "MASH s
 
 // Quarter-square multiplier: every pair of 8-bit inputs.
 for (let x = 0; x < 256; x++) for (let y = 0; y < 256; y++) assert.equal(M.quarterSquare(x, y).z, x * y);
+// AXI4 split: no burst crosses a 4 KB page, and nothing is lost.
+for (const size of [4, 8, 16, 32]) for (let a = 0; a < 8192; a += 64) for (const n of [1, 7, 64, 129, 256]) {
+  const r = M.axiSplit(a, n, size); let next = a;
+  for (const b of r) { assert.equal(b.addr, next); assert.equal(Math.floor(b.addr / 4096), Math.floor((b.addr + b.beats * size - 1) / 4096)); next += b.beats * size; }
+  assert.equal(next, a + n * size);
+}
+
+// DNN accelerator: output grids printed in the project report.
+assert.deepEqual(M.convOut(M.CONV.std), [[38, 40, 33], [34, 35, 26], [46, 33, 30]]);
+assert.deepEqual(M.convOut(M.CONV.dw), [[5, 9, 6], [7, 7, 1], [11, 8, 3]]);
 console.log("all model checks pass");

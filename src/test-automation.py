@@ -1,0 +1,24 @@
+flow = diagram(1080, 270, [
+    ("b", 10, 60, 160, 70, "Excel sheet", "one step per row"), ("a", "M170 95H238"), ("b", 240, 60, 180, 70, "Test runner", "Python", "k"), ("a", "M420 95H488"), ("b", 490, 60, 180, 70, "Modbus helpers", "read, write, wait", "k"),
+    ("a", "M670 95H768"), ("t", 719, 83, "RS-485", "middle"), ("b", 770, 60, 130, 70, "Motor drive", "firmware under test"), ("a", "M900 95H948"), ("b", 950, 60, 120, 70, "Motor", ""),
+    ("b", 240, 190, 180, 60, "HTML report", "always completed", "k"), ("a", "M330 130V188"), ("a", "M240 115H205V220H90V132"), ("t", 98, 240, "PASS or FAIL per row"),
+], "An Excel sheet drives a Python runner, which talks to the motor drive over RS-485 and writes a report", "m9")
+def row(a, b, c): return f"<div><p><strong>{a}</strong></p><p>{b}</p><p>{c}</p></div>"
+BODY = nums([("About 50%", "less test time, averaged over tests run both ways"), ("Overnight", "runs with nobody at the bench"), ("About 10", "engineers on the team used it"), ("1 year+", "still in use, now kept up by the next intern")]) + f"""
+<section><div class="wrap two"><div><h2>In 30 seconds</h2><p class="lead">Engineers tested motor-drive firmware by standing at the drive and pressing keypad buttons, step by step. One test could take hours. I built a Python tool that runs those steps from an Excel sheet and checks the results.</p><p>They could start a test in the evening and find a finished report in the morning.</p></div>
+<div><h2>Who did what</h2><ul class="plain"><li><strong>An engineer on the team</strong> had the idea and described what the tool should do.</li><li><strong>I</strong> designed and built all of it: the communication layer, the runner, the limits, the conditions and the report.</li><li>I also ran electromagnetic compatibility (EMC) and signal integrity tests on industrial hardware.</li></ul></div></div></section>
+
+<section><div class="wrap"><div class="head"><h2>The test is a table, not a program</h2><p>The engineers already worked in Excel. Each row is one step: which register, what to do, and which values are acceptable. Nobody had to learn Python to write a test.</p></div>{flow}</div></section>
+
+<section class="demo" id="demo" data-demo="bench"><div class="wrap"><div class="head"><h2>Run a test on a simulated drive</h2><p>Pick a fault and start the test. Watch which rows run, which are skipped and what the report says.</p></div>
+<div class="ctl"><label for="t-f">Fault in the drive<select id="t-f"><option value="none">None</option><option value="volt">Supply voltage too high</option><option value="fan">Fan does not start</option><option value="hot">Drive runs hot</option><option value="cable">Cable comes loose at row 6</option></select></label><button type="button" class="go" id="t-go">Run test</button></div>
+<div class="tbl"><table class="steps"><thead><tr><th>Row</th><th>Step</th><th>Accepts</th><th>Condition</th><th>Reading</th><th>Result</th></tr></thead><tbody id="t-b"></tbody></table></div><p class="out" id="t-o" aria-live="polite"></p><p style="font-size:15px">The steps and values are made up for this page.</p></div></section>
+
+<section><div class="wrap"><div class="head"><h2>What let it run unattended</h2><p>A script that only replays steps needs someone watching. Conditions let the test react to what it reads.</p></div>
+<div class="log"><div><p>Feature</p><p>What it does</p><p>Why it matters at night</p></div>
+{row("Stop condition", "Ends the whole test when a reading passes a threshold.", "A drive in a bad state is not pushed further.")}
+{row("What-if condition", "Jumps to another row when a step fails.", "One failure does not waste the rest of the night.")}
+{row("Wait until", "Holds a step until, for example, the motor reaches its speed.", "Readings are taken when they mean something.")}
+{row("Report on error", "Stops at a failed command, but still completes the report.", "In the morning it is clear where the run ended, and why.")}</div></div></section>
+
+<section><div class="wrap two even"><div><h2>The hardest part was the communication</h2><p>The drive speaks Modbus, a simple register protocol, over an <span class=nb>RS-485</span> cable. The Python library I used did not fit our tool directly. I wrote helper functions around it for the three operations a test needs: read, write and wait.</p><p>We demonstrated it to the other engineers, and their feedback shaped the next version.</p></div><div><h2>What I would add</h2><ul class="plain"><li><strong>Retry a timeout</strong> a few times before calling it a failure, and log the raw error. Never retry a real failure.</li><li><strong>Run several drives at once,</strong> with one runner for each cable.</li><li><strong>Store results in a database,</strong> so that firmware versions can be compared over time.</li></ul></div></div></section>"""
