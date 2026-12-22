@@ -117,6 +117,25 @@
       };
       on("t-go", "click", go); on("t-f", "change", () => { run++; clear(); }); clear();
     },
+    tetris() {
+      const N = ["Square", "Upright bar", "Flat bar", "Hook", "Low corner", "L shape", "Upright S", "Flat S"], P = M.PIECES; let F, k, x, n, score, over, msg;
+      const box = $("k-b"), rand = () => Math.floor(Math.random() * 8), slider = $("k-x");
+      const icon = c => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 44 44"); s.setAttribute("aria-hidden", "true"); for (const [a, b] of c) { const r = document.createElementNS(s.namespaceURI, "rect"); r.setAttribute("x", a * 11); r.setAttribute("y", 33 - b * 11); r.setAttribute("width", 10); r.setAttribute("height", 10); s.append(r); } return s; };
+      const btn = P.map((c, i) => { const b = h("button", { type: "button", "aria-label": N[i], title: N[i] }); b.append(icon(c)); b.onclick = () => { k = i; show(); }; $("k-p").append(b); return b; });
+      const show = () => {
+        const w = M.tetWidth(k); slider.max = 6 - w; x = Math.min(+slider.value, 6 - w); slider.value = x; $("k-xv").textContent = x + 1; btn.forEach((b, i) => b.setAttribute("aria-pressed", i === k));
+        const r = M.tetDrop(F, k, x), ghost = new Set(over ? [] : P[k].map(([a, b]) => (r.row + b) * 6 + x + a)); box.textContent = "";
+        for (let y = 11; y >= 0; y--) for (let c = 0; c < 6; c++) box.append(h("i", { class: F[y][c] ? "on" : ghost.has(y * 6 + c) ? "gh" : "" }));
+        box.setAttribute("aria-label", `Field, column heights ${[0, 1, 2, 3, 4, 5].map(c => { let t = 0; for (let y = 0; y < 12; y++) if (F[y][c]) t = y + 1; return t; }).join(", ")}`);
+        const t = $("k-t"); t.textContent = ""; t.append(h("tr", {}, ...["Column", "Height", "Gap below", "Needs row"].map((v, i) => h("th", i ? { class: "n" } : {}, v))));
+        r.cols.forEach(c => t.append(h("tr", {}, h("td", {}, String(c.col + 1)), h("td", { class: "n" }, String(c.h)), h("td", { class: "n" }, String(c.gap)), h("td", { class: "n" }, c.need === r.row ? h("strong", {}, String(c.need)) : String(c.need)))));
+        $("k-l").textContent = over ? "" : `The largest need is ${r.row}, so the piece lands on row ${r.row}. Rows count from 0 at the bottom.` + (r.lines ? ` It clears ${r.lines === 1 ? "one row" : r.lines + " rows"}.` : "");
+        $("k-s").textContent = ""; $("k-s").append(h("strong", {}, `Score ${score}. `), msg || `Piece ${n + 1} of 16.`); $("k-d").disabled = over;
+      };
+      const drop = () => { if (over) return; const r = M.tetDrop(F, k, x); F = r.field; score += r.lines; n++; over = r.fail || n === 16; msg = r.fail ? "The stack is over the top, so the round ends." : n === 16 ? "Sixteen pieces placed, so the round ends." : ""; if (!over) k = rand(); show(); };
+      const fresh = () => { F = Array.from({ length: 16 }, () => [0, 0, 0, 0, 0, 0]); score = n = 0; over = false; msg = ""; for (const [a, b] of [[2, 0], [5, 4], [3, 0]]) { F = M.tetDrop(F, a, b).field; n++; } k = 4; slider.value = 2; show(); };
+      on("k-x", "input", show); on("k-d", "click", drop); on("k-n", "click", fresh); fresh();
+    },
     pll() {
       const K = JSON.parse($("p-k").textContent);
       const draw = () => {

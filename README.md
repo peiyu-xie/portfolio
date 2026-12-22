@@ -14,10 +14,10 @@ python -m http.server 8767      # preview at http://localhost:8767
 |---|---|
 | `src/<page>.py` | Text, tables and diagrams of one page |
 | `build.py` | Page list, colors, artwork and the page template |
-| `assets/models.js` | JavaScript models of the RTL: cache self-test, MASH modulator, table multiplier, convolution examples. Also the AXI4 burst split |
+| `assets/models.js` | JavaScript models of the RTL: cache self-test, MASH modulator, table multiplier, convolution examples, Tetris engine. Also the AXI4 burst split |
 | `assets/demos.js` | The interactive demos |
 | `assets/site.js` | Line charts and arrow-key navigation |
-| `test/` | Model checks. `mash_rtl.json` is output from the Verilog in Icarus Verilog 12 |
+| `test/` | Model checks. `mash_rtl.json` and `tetris_rtl.json` are output from the Verilog in Icarus Verilog 12 |
 
 Edit the files in `src/`, not the generated `index.html` files.
 

@@ -101,5 +101,16 @@
   const convAt = (e, r, c) => e.i.map((I, n) => e.k[n].flatMap((row, y) => row.map((w, x) => [I[r + y][c + x], w])));
   const convOut = e => { const n = 5 - e.k[0].length; return Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, c) => convAt(e, r, c).flat().reduce((s, [a, b]) => s + a * b, 0))); };
 
-  root.Models = { axiSplit, CONV, convAt, convOut, GOLDEN, runBist, runMash, psd, mxBlock, quarterSquare };
+  /* Tetris engine: tetris.v. A field is 16 rows of 6 bits, row 0 at the bottom. PIECES lists the cells as [column, row]. */
+  const PIECES = [[[0, 0], [1, 0], [0, 1], [1, 1]], [[0, 0], [0, 1], [0, 2], [0, 3]], [[0, 0], [1, 0], [2, 0], [3, 0]], [[0, 2], [1, 2], [1, 1], [1, 0]],
+    [[0, 0], [0, 1], [1, 1], [2, 1]], [[0, 0], [1, 0], [0, 1], [0, 2]], [[0, 1], [0, 2], [1, 1], [1, 0]], [[0, 0], [1, 0], [1, 1], [2, 1]]];
+  const tetWidth = k => 1 + Math.max(...PIECES[k].map(c => c[0]));
+  const tetDrop = (F, k, x) => {
+    const cols = Array.from({ length: tetWidth(k) }, (_, i) => { let h = 0; for (let y = 0; y < 12; y++) if (F[y][x + i]) h = y + 1; const gap = Math.min(...PIECES[k].filter(c => c[0] === i).map(c => c[1])); return { col: x + i, h, gap, need: Math.max(0, h - gap) }; });
+    const row = Math.max(...cols.map(c => c.need)), placed = F.map(r => r.slice()); for (const [i, j] of PIECES[k]) placed[row + j][x + i] = 1;
+    const keep = placed.filter(r => !r.every(Boolean)), lines = 16 - keep.length; while (keep.length < 16) keep.push([0, 0, 0, 0, 0, 0]);
+    return { cols, row, placed, lines, field: keep, fail: keep.slice(12).some(r => r.some(Boolean)) };
+  };
+
+  root.Models = { PIECES, tetWidth, tetDrop, axiSplit, CONV, convAt, convOut, GOLDEN, runBist, runMash, psd, mxBlock, quarterSquare };
 })(typeof window === "undefined" ? globalThis : window);

@@ -120,3 +120,9 @@ footer{padding:28px 0 40px;font-size:16px;color:var(--soft)}footer .wrap{display
 @media(max-width:560px){.top nav a[href*="github"]{display:none}}
 .tbl td:first-child{white-space:nowrap}#d-c{overflow-wrap:anywhere}
 @media(max-width:560px){.steps{min-width:0}.steps :is(th,td):is(:nth-child(3),:nth-child(4)){display:none}#d-c{font-size:12px!important}}
+/* IC Lab */
+.list>.card:last-child:nth-child(odd){grid-column:1/-1}
+.tet{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 56px;align-items:start}.lab{margin:0 0 6px;font-size:15px;color:var(--soft)}
+.field{display:grid;grid-template-columns:repeat(6,34px);gap:2px;padding:4px;border:1.5px solid var(--ink);width:max-content}.field i{height:34px;background:light-dark(#e4e6ea,#2a2d33)}.field .on{background:var(--s1)}.field .gh{background:none;box-shadow:inset 0 0 0 3px var(--s2)}
+.pcs button{padding:8px;line-height:0}.pcs svg{width:32px;height:32px;fill:currentColor}
+@media(max-width:760px){.tet{grid-template-columns:minmax(0,1fr)}}

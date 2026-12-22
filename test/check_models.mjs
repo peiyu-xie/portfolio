@@ -30,4 +30,13 @@ for (const size of [4, 8, 16, 32]) for (let a = 0; a < 8192; a += 64) for (const
 // DNN accelerator: output grids printed in the project report.
 assert.deepEqual(M.convOut(M.CONV.std), [[38, 40, 33], [34, 35, 26], [46, 33, 30]]);
 assert.deepEqual(M.convOut(M.CONV.dw), [[5, 9, 6], [7, 7, 1], [11, 8, 3]]);
+// Tetris engine: 60 games run through tetris.v in Icarus Verilog, [piece, column, score, fail, last, field].
+for (const game of JSON.parse(fs.readFileSync(new URL("test/tetris_rtl.json", dir), "utf8"))) {
+  let F = Array.from({ length: 16 }, () => [0, 0, 0, 0, 0, 0]), score = 0;
+  game.forEach(([k, x, s, fail, last, hex], i) => {
+    const r = M.tetDrop(F, k, x); F = r.field; score += r.lines;
+    assert.deepEqual([score, +r.fail, +(r.fail || i === 15)], [s, fail, last]);
+    if (last) assert.equal(F.slice(0, 12).reduceRight((v, row) => row.reduceRight((w, b) => w * 2n + BigInt(b), v), 0n), BigInt("0x" + hex));
+  });
+}
 console.log("all model checks pass");

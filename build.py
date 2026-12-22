@@ -45,6 +45,10 @@ PAGES = [
          line="A transistor-level charge-pump PLL that supplies the serializer clocks, designed and simulated at 1.8 V.",
          card="Transistor-level charge-pump PLL for a serializer.", num="Locks at 3.03 GHz, spur at −47 dBc",
          meta="UCLA EC ENGR 215E, Signaling and Synchronization, winter 2026. With <span class=nb>Shu-Wei Chen</span>.", f="#ffd21f", o="#17171a", repo=None, demo="pll"),
+    dict(slug="ic-lab", title="Tetris, baseball and a snack shop in 16nm", short="IC Lab designs",
+         line="Three compact Verilog designs, synthesized in 16nm. The Tetris engine places a piece, clears rows and keeps score in a single clock cycle.",
+         card="A Tetris engine, a baseball scorekeeper and a card checker.", num="One Tetris piece per clock cycle",
+         meta="Self-study, October 2026. Exercises from the IC Lab course at National Yang Ming Chiao Tung University.", f="#ffb3c9", o="#2a0c18", repo=None, demo="tetris"),
     dict(slug="fpga-game", title="A slingshot game made only of logic gates", short="FPGA slingshot game",
          line="An Angry Birds-style game in Verilog on an Artix-7 FPGA. No processor and no software: state machines, collision logic and a VGA controller.",
          card="Playable on a VGA monitor, with no processor inside.", num="About 780 lines of my own Verilog",
@@ -109,6 +113,13 @@ def art(slug, up):
         V = json.loads((SRC / "pll.json").read_text())["V"]; X = lambda a: 50 + a * .46; Y = lambda b: 310 - b * 262
         q = [(X(a), Y(b)) for a, b in V]
         return svg(530, 370, f'<path d="M50 20V310H512" fill="none" stroke="currentColor" stroke-width="2"/><path d="M50 {Y(.895):.0f}H512" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6"/><path d="{path(q)}" fill="none" stroke="#d3122a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><text x="42" y="{Y(1) + 6:.0f}" text-anchor="end" {t}>1.0</text><text x="42" y="{Y(.5) + 6:.0f}" text-anchor="end" {t}>0.5</text><text x="42" y="316" text-anchor="end" {t}>0</text><text x="50" y="336" {t}>0</text><text x="{X(500):.0f}" y="336" text-anchor="middle" {t}>500</text><text x="512" y="336" text-anchor="end" {t}>1,000 ns</text><text x="256" y="205" {t}>Control voltage (V) settles</text><text x="256" y="228" {t}>and the loop locks</text>', "Control voltage of the PLL rising from zero, overshooting slightly and settling near 0.9 volts")
+    if slug == "ic-lab":
+        b = ""
+        for y, r in enumerate(("......", "......", "...cc.", "..cc..", "......", "......", "......", "a....b", "aa..bb", "adddb.", "eeeed.", "ffgggh")):
+            for x, c in enumerate(r):
+                on = c != "."; b += f'<rect x="{x * 34 + 2}" y="{y * 34 + 2}" width="31" height="31" fill="currentColor" opacity="{.07 if not on else 1 if c == "c" else .45}"/>'
+        b += '<path d="M85 145V205m-9 -11l9 11l9 -11M119 145V205m-9 -11l9 11l9 -11" fill="none" stroke="currentColor" stroke-width="3"/>'
+        return svg(480, 410, f'<g transform="translate(136 0)">{b}</g>', "A Tetris field, six cells wide and twelve high, with a piece about to land")
     if slug == "fpga-game":
         b = '<rect width="480" height="480" fill="#99aadd"/><path d="M0 300h60v120h120v60H0z" fill="#ffdd66"/>'
         for x, y in ((360, 300), (420, 300), (300, 360), (360, 360), (420, 360), (300, 420), (360, 420)):
