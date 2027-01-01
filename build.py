@@ -7,6 +7,7 @@ import hashlib, html, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
 CSS_VERSION = hashlib.sha256((ROOT / "assets/style.css").read_bytes()).hexdigest()[:12]
+HOME_JS_VERSION = hashlib.sha256((ROOT / "assets/home.js").read_bytes()).hexdigest()[:12]
 GH = "https://github.com/peiyu-xie/"
 LI = "https://www.linkedin.com/in/peiyu-xie"
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -339,6 +340,21 @@ TIMELINE = [
 
 def index():
     by_slug = {p["slug"]: p for p in PAGES}
+    # Homepage summaries are intentionally brief. Detailed ownership and methodology
+    # remain in the existing case studies, including the validation labels.
+    summaries = {
+        "cache-bist": "A 32×128-bit self-testing cache, from RTL to fabricated and measured silicon.",
+        "mash-modulator": "Three-stage fractional-N divider control, implemented in 16nm FinFET.",
+        "dnn-accelerator": "Distributed SRAM buffers that keep processing elements active on depthwise layers.",
+        "axi-traffic": "Configurable AXI4 traffic generator for memory-interconnect bandwidth and latency testing.",
+        "test-automation": "Python-driven firmware test automation with equipment control and automated reports.",
+        "ai-on-chip": "Low-precision training, accelerator dataflow, and efficient LLM attention.",
+        "pll": "Transistor-level charge-pump PLL for a wireline transmitter.",
+        "sdr-link": "Synchronization, equalization and OFDM on real software-defined radios.",
+        "ic-lab": "Three compact Verilog designs verified and synthesized in 16nm.",
+        "fpga-game": "A hardware-only interactive game with VGA output and keyboard input.",
+        "rtl-labs": "RTL, FPGA and physical design labs across multiple technology nodes.",
+    }
     def card(slug):
         p = by_slug[slug]
         kind, date, f, o = CARD_INFO[slug]
@@ -354,7 +370,7 @@ def index():
         return f'''<a class="{classes}" href="{slug}/" style="--f:{f};--o:{o}">
             <div class="card-art">{picture}</div>
             <div class="card-content"><div class="card-meta"><span>{kind}</span><span>{date}</span></div>
-            <h3>{html.escape(title)}</h3><p>{html.escape(contribution)}</p>
+            <h3>{html.escape(title)}</h3><p>{html.escape(summaries[slug])}</p>
             <div class="card-bottom"><div class="result-detail"><span class="result-kind">{html.escape(validation)}</span><strong>{html.escape(result)}</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a>'''
     timeline = []
     for year, events in TIMELINE:
@@ -363,11 +379,11 @@ def index():
             if slug:
                 title = f'<a href="{slug}/">{by_slug[slug]["short"]} <span aria-hidden="true">↗</span></a>'
             else:
-                title = "UCLA research"
+                title = '<a href="#research">UCLA research <span aria-hidden="true">↗</span></a>'
             entries.append(f'<li><span class="timeline-date">{date}</span><div><h3>{title}</h3><p>{description}</p></div></li>')
-        timeline.append(f'<div class="timeline-group"><h3 class="timeline-year">{year}</h3><ol>{"".join(entries)}</ol></div>')
+        timeline.append(f'<details class="timeline-group" open><summary class="timeline-summary"><span class="timeline-year">{year}</span><span class="timeline-count">{len(entries)} entries</span><span class="timeline-chevron" aria-hidden="true"></span></summary><ol>{"".join(entries)}</ol></details>')
     body = (SRC / "index.html").read_text(encoding="utf8").replace("{{nav}}", nav("")).replace("{{work}}", "".join(card(p["slug"]) for p in PAGES if p.get("work"))).replace("{{featured}}", "".join(card(s) for s in FEATURED)).replace("{{cards}}", "".join(card(s) for s in PROJECT_ORDER if s not in FEATURED)).replace("{{timeline}}", "".join(timeline)).replace("{{gh}}", GH).replace("{{li}}", LI)
-    (ROOT / "index.html").write_text(shell("Pei-yu Xie | Digital IC Design, ASIC Physical Design & AI Hardware", "Electrical and Computer Engineering at UCLA. Digital IC and AI hardware projects, from RTL to measured silicon.", body, "", "var(--bg)", "var(--ink)"), encoding="utf8", newline="\n")
+    (ROOT / "index.html").write_text(shell("Pei-yu Xie | Digital IC Design, ASIC Physical Design & AI Hardware", "Electrical and Computer Engineering at UCLA. Digital IC and AI hardware projects, from RTL to measured silicon.", body, "", "var(--bg)", "var(--ink)", f'<script src="assets/home.js?v={HOME_JS_VERSION}" defer></script>'), encoding="utf8", newline="\n")
 
 
 def check():
