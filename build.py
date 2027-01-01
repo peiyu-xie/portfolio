@@ -273,9 +273,6 @@ TIMELINE = [
         ("Jun 2023–Jun 2024", "dnn-accelerator", "Distributed SRAM buffers for depthwise convolution."),
         ("May 2023", "fpga-game", "Pure-logic interactive FPGA game with VGA and keyboard input."),
     ]),
-    ("2021", [
-        ("Dec 2021", None, "Automated gate-level logic synthesis tool in C++."),
-    ]),
 ]
 
 
@@ -301,7 +298,7 @@ def index():
             if slug:
                 title = f'<a href="{slug}/">{by_slug[slug]["short"]} <span aria-hidden="true">↗</span></a>'
             else:
-                title = "UCLA research" if year == "2025" else "Gate-level synthesis tool"
+                title = "UCLA research"
             entries.append(f'<li><span class="timeline-date">{date}</span><div><h3>{title}</h3><p>{description}</p></div></li>')
         timeline.append(f'<div class="timeline-group"><h3 class="timeline-year">{year}</h3><ol>{"".join(entries)}</ol></div>')
     body = (SRC / "index.html").read_text(encoding="utf8").replace("{{nav}}", nav("")).replace("{{work}}", "".join(card(p["slug"]) for p in PAGES if p.get("work"))).replace("{{cards}}", "".join(card(s) for s in PROJECT_ORDER)).replace("{{timeline}}", "".join(timeline)).replace("{{gh}}", GH).replace("{{li}}", LI)
