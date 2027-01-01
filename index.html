@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f8f6f2">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=IBM+Plex+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=adaf40c9cf4e">
+<link rel="stylesheet" href="assets/style.css?v=609f8ef5aebe">
 </head>
 <body class="home-page" style="--field:var(--bg);--on:var(--ink)">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,13 +22,12 @@
 <header class="home-header">
 <div class="wrap home-hero">
   <div class="hero-copy">
-    <p class="eyebrow">M.S. Electrical &amp; Computer Engineering, UCLA</p>
+    <p class="eyebrow">UCLA M.S. ECE · Expected March 2027</p>
     <h1>Pei-yu Xie</h1>
     <p class="hero-role">Digital IC Design · ASIC Physical Design · AI Hardware</p>
-    <p class="hero-description">UCLA ECE master’s student, graduating March 2027 (expected). I work on RTL, physical design, and silicon validation, with industry experience at MediaTek and Delta Electronics.</p>
+    <p class="hero-description">I design and verify hardware, from RTL and physical implementation to silicon bring-up. My industry experience includes MediaTek and Delta Electronics.</p>
     <div class="home-actions">
       <a class="action primary" href="#projects">View Projects <span aria-hidden="true">↓</span></a>
-      <a class="action secondary" href="assets/Peiyu_Xie_Resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </div>
     <div class="hero-social"><a href="https://github.com/peiyu-xie/">GitHub ↗</a><a href="https://www.linkedin.com/in/peiyu-xie">Connect on LinkedIn ↗</a><span>Los Angeles, CA</span></div>
   </div>
@@ -49,10 +48,10 @@
       <div class="section-heading"><div><h2>Industry Experience</h2></div></div>
       <div class="work-grid"><a class="project-card work-card" href="axi-traffic/">
             <div class="card-content"><div class="card-meta"><span>AXI4 · RTL verification</span><span>Jun–Sep 2026</span></div>
-            <h3>MediaTek — Digital Design Intern</h3><p>How do you measure a memory interconnect? I designed an AXI4 generator to issue repeatable, configurable traffic.</p>
+            <h3>MediaTek — Digital Design Intern</h3><p>Developed a configurable Verilog AXI4 generator for memory-interconnect bandwidth and latency evaluation.</p>
             <div class="card-bottom"><div class="result-detail"><span class="result-kind">RTL simulation and waveform analysis</span><strong>Random, sequential and burst transaction generation</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-card work-card" href="test-automation/">
             <div class="card-content"><div class="card-meta"><span>Firmware verification · Automation</span><span>Jul 2024–Jun 2025</span></div>
-            <h3>Delta Electronics — Hardware Intern</h3><p>Repetitive firmware tests consumed lab time. I built a Python framework to automate equipment control, test execution and reporting.</p>
+            <h3>Delta Electronics — Hardware Intern</h3><p>Built a Python framework for equipment control, firmware test execution and reporting.</p>
             <div class="card-bottom"><div class="result-detail"><span class="result-kind">Average of tests run manually and with automation</span><strong>~50% reduction in test time</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a></div>
     </div>
   </section>
@@ -75,9 +74,7 @@
           <h3>Artificial Intelligence of Things (AIoT) Lab</h3>
           <p class="research-advisor">Advisor: Prof. Jin-Fu Li</p>
           <ul class="research-details">
-            <li>Co-designed the microarchitecture and RTL of a configurable DNN accelerator with distributed SRAM buffers to improve processing-element utilization.</li>
-            <li>Synthesized in TSMC 90 nm CMOS at 100 MHz with <strong>+1.75 ns setup slack</strong>.</li>
-            <li>Verified standard, pointwise and depthwise convolution functionality through RTL simulation and waveform analysis.</li>
+            <li>Co-designed a configurable DNN accelerator with distributed SRAMs, synthesized in TSMC 90 nm CMOS at 100 MHz with <strong>+1.75 ns setup slack</strong>.</li>
           </ul>
           <a class="text-link research-link" href="dnn-accelerator/">Explore the DNN accelerator <span aria-hidden="true">↗</span></a>
         </article>
@@ -86,18 +83,18 @@
   </section>
   <section class="wrap home-section" id="projects">
     <div class="section-heading">
-      <div><h2>Featured Projects</h2><p>Fabricated silicon, digital IC design, and AI accelerator architecture.</p></div>
+      <div><h2>Featured Projects</h2></div>
       <a class="text-link" href="#timeline">View timeline <span aria-hidden="true">↓</span></a>
     </div>
     <div class="project-grid featured-grid"><a class="project-card featured-card die-card" href="cache-bist/">
             <div class="card-content"><div class="card-meta"><span>Silicon tapeout</span><span>Feb 2026–present</span></div>
-            <h3>180nm Cache Tapeout with BIST</h3><p>Testing a cache through limited I/O is difficult. I designed the cache and BIST RTL for a 32×128-bit chip that tests itself.</p>
+            <h3>180nm Cache Tapeout with BIST</h3><p>Designed the RTL and BIST of a 32-entry, 128-bit fully associative cache.</p>
             <div class="card-bottom"><div class="result-detail"><span class="result-kind">Measured on fabricated silicon</span><strong>125 MHz self-test passes (100 MHz target)</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-card featured-card" href="mash-modulator/">
             <div class="card-content"><div class="card-meta"><span>Digital IC</span><span>Dec 2025</span></div>
-            <h3>16nm MASH-111 Delta-Sigma Modulator</h3><p>A fractional-N PLL needs a precise average divider ratio. I implemented a three-stage MASH to shape quantization noise.</p>
+            <h3>16nm MASH-111 Delta-Sigma Modulator</h3><p>Implemented a three-stage MASH modulator for fractional-N division and quantization-noise shaping.</p>
             <div class="card-bottom"><div class="result-detail"><span class="result-kind">Synthesis and STA, not silicon measurements</span><strong>500 MHz · +0.35 ns setup slack · no hold violations</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-card featured-card" href="dnn-accelerator/">
             <div class="card-content"><div class="card-meta"><span>AI accelerator</span><span>Jun 2023–Jun 2024</span></div>
-            <h3>DNN Accelerator with Distributed SRAMs</h3><p>Depthwise convolution left three of four PE columns idle. Our distributed SRAM architecture enabled all four to work.</p>
+            <h3>DNN Accelerator with Distributed SRAMs</h3><p>Co-designed the PE array and distributed-SRAM RTL for standard, pointwise and depthwise convolution.</p>
             <div class="card-bottom"><div class="result-detail"><span class="result-kind">Dataflow analysis, RTL simulation and 90nm synthesis</span><strong>4 of 4 columns active on depthwise, up from 1 of 4</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a></div>
     <div class="more-projects" id="more-projects">
       <h3 class="subsection-title">More Projects</h3>
@@ -116,34 +113,23 @@
             <div class="card-bottom"><div class="result-detail"><span class="result-kind">RTL, gate-level simulation and synthesis</span><strong>One Tetris piece per clock cycle</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-card" href="fpga-game/">
             <div class="card-content"><div class="card-meta"><span>FPGA</span><span>May 2023</span></div>
             <h3>FPGA Slingshot Game</h3><p>A hardware-only interactive game with VGA output and keyboard input.</p>
-            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Demonstrated on an FPGA with VGA</span><strong>About 780 lines of my own Verilog</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-card" href="rtl-labs/">
+            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Demonstrated on an Artix-7 FPGA</span><strong>Real-time VGA rendering without a frame buffer</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-card" href="rtl-labs/">
             <div class="card-content"><div class="card-meta"><span>VLSI & RTL</span><span>Through 2025</span></div>
-            <h3>RTL and VLSI Labs</h3><p>RTL, FPGA and physical design labs across multiple technology nodes.</p>
-            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Coursework, simulation and implementation</span><strong>Eight labs across 180nm to 16nm</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a></div>
+            <h3>RTL and VLSI Labs</h3><p>LUT multiplier and 16nm cache RTL-to-GDSII implementation.</p>
+            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Physical implementation and STA</span><strong>+0.973 ns setup slack on the 16nm cache</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a></div>
     </div>
   </section>
   <section class="wrap home-section" id="timeline">
     <div class="section-heading"><div><h2>Project Timeline</h2></div></div>
-    <div class="timeline"><details class="timeline-group" open><summary class="timeline-summary"><span class="timeline-year">2026</span><span class="timeline-count">6 entries</span><span class="timeline-chevron" aria-hidden="true"></span></summary><ol><li><span class="timeline-date">Fall 2026</span><div><h3><a href="ai-on-chip/">Efficient AI on Chip <span aria-hidden="true">↗</span></a></h3><p>Low-precision training, accelerator dataflow and LLM attention.</p></div></li><li><span class="timeline-date">Oct 2026</span><div><h3><a href="ic-lab/">IC Lab Designs <span aria-hidden="true">↗</span></a></h3><p>Compact digital designs synthesized in 16nm.</p></div></li><li><span class="timeline-date">Jun–Sep 2026</span><div><h3><a href="axi-traffic/">MediaTek: AXI4 Traffic Generator <span aria-hidden="true">↗</span></a></h3><p>MediaTek internship: configurable AXI4 traffic.</p></div></li><li><span class="timeline-date">Spring 2026</span><div><h3><a href="sdr-link/">Software-Defined Radio Link <span aria-hidden="true">↗</span></a></h3><p>Digital communications on ADALM-Pluto radios.</p></div></li><li><span class="timeline-date">Feb 2026–present</span><div><h3><a href="cache-bist/">180nm Cache Tapeout <span aria-hidden="true">↗</span></a></h3><p>180nm RTL-to-GDSII tapeout and silicon testing.</p></div></li><li><span class="timeline-date">Winter 2026</span><div><h3><a href="pll/">3 GHz PLL <span aria-hidden="true">↗</span></a></h3><p>Transistor-level charge-pump PLL.</p></div></li></ol></details><details class="timeline-group" open><summary class="timeline-summary"><span class="timeline-year">2025</span><span class="timeline-count">4 entries</span><span class="timeline-chevron" aria-hidden="true"></span></summary><ol><li><span class="timeline-date">Dec 2025</span><div><h3><a href="mash-modulator/">16nm Delta-Sigma Modulator <span aria-hidden="true">↗</span></a></h3><p>500 MHz 16nm fractional-N divider control, validated by synthesis and STA.</p></div></li><li><span class="timeline-date">Oct 2025–present</span><div><h3><a href="#research">UCLA Research <span aria-hidden="true">↗</span></a></h3><p>UCLA High Speed Electronic Lab: 40nm RRAM/CMOS integration and SNN research.</p></div></li><li><span class="timeline-date">2025</span><div><h3><a href="rtl-labs/">RTL and VLSI Labs <span aria-hidden="true">↗</span></a></h3><p>VLSI coursework, including the RTL cache that led to tapeout.</p></div></li><li><span class="timeline-date">Jul 2024–Jun 2025</span><div><h3><a href="test-automation/">Delta: Test Automation <span aria-hidden="true">↗</span></a></h3><p>Delta internship: Python firmware test automation.</p></div></li></ol></details><details class="timeline-group" open><summary class="timeline-summary"><span class="timeline-year">2023–24</span><span class="timeline-count">2 entries</span><span class="timeline-chevron" aria-hidden="true"></span></summary><ol><li><span class="timeline-date">Jun 2023–Jun 2024</span><div><h3><a href="dnn-accelerator/">DNN Accelerator <span aria-hidden="true">↗</span></a></h3><p>Distributed SRAM buffers for depthwise convolution, verified in RTL simulation.</p></div></li><li><span class="timeline-date">May 2023</span><div><h3><a href="fpga-game/">FPGA Slingshot Game <span aria-hidden="true">↗</span></a></h3><p>Pure-logic interactive FPGA game with VGA and keyboard input.</p></div></li></ol></details></div>
+    <div class="timeline"><details class="timeline-group" open><summary class="timeline-summary"><span class="timeline-year">2026</span><span class="timeline-count">6 entries</span><span class="timeline-chevron" aria-hidden="true"></span></summary><ol><li><span class="timeline-date">Fall 2026</span><div><h3><a href="ai-on-chip/">Efficient AI on Chip <span aria-hidden="true">↗</span></a></h3></div></li><li><span class="timeline-date">Oct 2026</span><div><h3><a href="ic-lab/">IC Lab Designs <span aria-hidden="true">↗</span></a></h3></div></li><li><span class="timeline-date">Jun–Sep 2026</span><div><h3><a href="axi-traffic/">MediaTek: AXI4 Traffic Generator <span aria-hidden="true">↗</span></a></h3></div></li><li><span class="timeline-date">Spring 2026</span><div><h3><a href="sdr-link/">Software-Defined Radio Link <span aria-hidden="true">↗</span></a></h3></div></li><li><span class="timeline-date">Feb 2026–present</span><div><h3><a href="cache-bist/">180nm Cache Tapeout <span aria-hidden="true">↗</span></a></h3></div></li><li><span class="timeline-date">Winter 2026</span><div><h3><a href="pll/">3 GHz PLL <span aria-hidden="true">↗</span></a></h3></div></li></ol></details><details class="timeline-group" open><summary class="timeline-summary"><span class="timeline-year">2025</span><span class="timeline-count">4 entries</span><span class="timeline-chevron" aria-hidden="true"></span></summary><ol><li><span class="timeline-date">Dec 2025</span><div><h3><a href="mash-modulator/">16nm Delta-Sigma Modulator <span aria-hidden="true">↗</span></a></h3></div></li><li><span class="timeline-date">Oct 2025–present</span><div><h3><a href="#research">UCLA Research <span aria-hidden="true">↗</span></a></h3></div></li><li><span class="timeline-date">2025</span><div><h3><a href="rtl-labs/">RTL and VLSI Labs <span aria-hidden="true">↗</span></a></h3></div></li><li><span class="timeline-date">Jul 2024–Jun 2025</span><div><h3><a href="test-automation/">Delta: Test Automation <span aria-hidden="true">↗</span></a></h3></div></li></ol></details><details class="timeline-group" open><summary class="timeline-summary"><span class="timeline-year">2023–24</span><span class="timeline-count">2 entries</span><span class="timeline-chevron" aria-hidden="true"></span></summary><ol><li><span class="timeline-date">Jun 2023–Jun 2024</span><div><h3><a href="dnn-accelerator/">DNN Accelerator <span aria-hidden="true">↗</span></a></h3></div></li><li><span class="timeline-date">May 2023</span><div><h3><a href="fpga-game/">FPGA Slingshot Game <span aria-hidden="true">↗</span></a></h3></div></li></ol></details></div>
   </section>
   <section class="about-band" id="about" aria-labelledby="about-heading">
     <div class="wrap home-section">
       <div class="about-intro">
         <div class="about-intro-copy">
           <h2 id="about-heading">About Me</h2>
-          <p class="about-lead">I’m from Taiwan, and my interest in hardware began with learning Verilog at National Central University. Building an interactive <a href="fpga-game/">FPGA game</a> was an early opportunity to turn digital logic into something I could see and use.</p>
-          <p>My focus grew from digital design to <a href="dnn-accelerator/">AI accelerator architecture</a>, industry engineering at Delta and MediaTek, and chip implementation and validation at UCLA. I’m particularly interested in the trade-offs between architecture, timing, area, and what actually happens on hardware.</p>
-          <p>I enjoy learning by building, testing, and working through problems with others. I’d love to exchange ideas with engineers who approach hardware from different perspectives.</p>
+          <p class="about-lead">I’m from Taiwan. I first learned Verilog at National Central University, where I built an <a href="fpga-game/">FPGA game</a> that made digital logic tangible. That experience led me to explore how architectural decisions affect timing, area, and behavior on real silicon.</p>
         </div>
-        <aside class="about-conversation" aria-labelledby="conversation-heading">
-          <h3 id="conversation-heading">Let’s Talk About</h3>
-          <ul>
-            <li>Digital IC design and RTL verification</li>
-            <li>Physical design and timing closure</li>
-            <li>AI accelerators and silicon bring-up</li>
-          </ul>
-          <a class="action primary" href="https://www.linkedin.com/in/peiyu-xie">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
-        </aside>
       </div>
       <div class="about-grid">
         <div><h2>Education</h2><div class="education-item"><span class="school-mark">UCLA</span><div><h3>University of California, Los Angeles</h3><p>M.S. Electrical &amp; Computer Engineering</p><span>2025–2027 (expected) · GPA 4.0/4.0</span></div></div>
@@ -152,9 +138,8 @@
       </div>
     </div>
   </section>
-  <section class="wrap contact-section"><div class="contact-panel"><div><h2>Let’s Connect.</h2><p>I’m happy to discuss my hardware projects, research, or potential opportunities.</p></div><div class="home-actions"><a class="action primary" href="https://www.linkedin.com/in/peiyu-xie">Connect on LinkedIn <span aria-hidden="true">↗</span></a><a class="action secondary" href="assets/Peiyu_Xie_Resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div></div></section>
 </main>
-<footer class="home-footer"><div class="wrap"><span>Pei-yu Xie</span><a href="https://github.com/peiyu-xie/">GitHub</a><a href="https://www.linkedin.com/in/peiyu-xie">LinkedIn</a><a href="assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a><a class="back-top" href="#">Back to top ↑</a></div></footer>
+<footer class="home-footer"><div class="wrap"><span>Let’s connect</span><a href="https://github.com/peiyu-xie/">GitHub</a><a href="https://www.linkedin.com/in/peiyu-xie">LinkedIn</a><a href="assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a><a class="back-top" href="#">Back to top ↑</a></div></footer>
 
 <script src="assets/home.js?v=8081d3e300d9" defer></script>
 </body>

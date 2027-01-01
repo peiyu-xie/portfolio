@@ -31,7 +31,7 @@ PAGES = [
          meta="UCLA tapeout course sequence, 2026. With <span class=nb>Shu-Wei Chen</span>.", f="#3a1c0a", o="#fff", repo="ucla-209-cache-bist", demo="bist"),
     dict(slug="mash-modulator", title="16nm MASH 1-1-1 Delta-Sigma Modulator", short="16nm delta-sigma modulator",
          line="A third-order MASH 1-1-1 modulator that lets a PLL divide by a fraction, synthesized in a 16nm FinFET library.",
-         card="Third-order MASH 1-1-1 divider control for a fractional-N PLL.", num="500 MHz, 173 µm²",
+         card="Third-order MASH 1-1-1 divider control for a fractional-N PLL.", num="500 MHz, 173.09 µm²",
          meta="UCLA M216A, Design of VLSI Circuits and Systems, fall 2025.", f="#2a34c9", o="#fff", repo="ucla-216a-mash111-dsm", demo="mash"),
     dict(slug="ai-on-chip", title="Low-Precision AI Hardware and Attention", short="Efficient AI on chip",
          line="One set of weights that runs at 8 or 4 bits, a dataflow model of a 4-bit accelerator, and sliding-window attention in an LLM simulator.",
@@ -55,7 +55,7 @@ PAGES = [
          meta="Self-study, October 2026. Exercises from the IC Lab course at National Yang Ming Chiao Tung University.", f="#ffb3c9", o="#2a0c18", repo=None, demo="tetris"),
     dict(slug="fpga-game", title="FPGA Slingshot Game", short="FPGA slingshot game",
          line="An Angry Birds-style game in Verilog on an Artix-7 FPGA. No processor and no software: state machines, collision logic and a VGA controller.",
-         card="Playable on a VGA monitor, with no processor inside.", num="About 780 lines of my own Verilog",
+         card="Playable on a VGA monitor, with no processor inside.", num="No processor or frame buffer",
          meta="Digital System Design and Implementation, National Central University, May 2023. Project partner: <span class=nb>Po-lin Chen</span>.", f="#99aadd", o="#14161f", repo="angry-bird-fpga", demo="game"),
     dict(slug="rtl-labs", title="RTL and VLSI Labs", short="RTL and VLSI labs",
          line="Eight lab assignments, from LED patterns on an FPGA to a 16nm cache whose next version was fabricated.",
@@ -267,7 +267,7 @@ def case_overview(slug, contribution, validation):
             ("My contribution", contribution),
             ("Key engineering decisions", decision),
             ("Results & validation", result),
-            ("Lessons learned", lesson),
+            ("Design limitations" if slug != "axi-traffic" else "Scope & confidentiality", lesson),
         ]
     else:
         facts = COMPACT_OVERVIEWS[slug]
@@ -284,7 +284,7 @@ def case_overview(slug, contribution, validation):
 
 
 def project_evidence(slug, original):
-    # Original write-ups consist of top-level sections. Preserve every section.
+    # Original technical write-ups consist of top-level sections. Preserve all evidence and demos.
     # Interactive demonstrations stay visible and outside collapsed content.
     chunks = re.findall(r"<section\b[^>]*>.*?</section>", original, flags=re.S)
     assert chunks and re.sub(r"\s+", "", "".join(chunks)) == re.sub(r"\s+", "", original), slug
@@ -295,7 +295,7 @@ def project_evidence(slug, original):
         heading = re.search(r"<h2>(.*?)</h2>", chunk, flags=re.S)
         if re.search(r'\bclass="[^"]*\bdemo\b', opening):
             demos.append(chunk)
-        elif not heading or heading.group(1) == "In 30 seconds":
+        elif not heading:
             context.append(chunk)
         else:
             title = html.unescape(heading.group(1))
@@ -306,14 +306,14 @@ def project_evidence(slug, original):
     assert sum(title == preferred for title, _ in topics) == 1, (slug, preferred)
     topics.sort(key=lambda entry: entry[0] != preferred)
     if context:
-        topics.append(("Project context and original reported metrics" if len(context) > 1 else "Project context and team", "".join(context)))
+        topics.append(("Additional results and specifications", "".join(context)))
     entries = []
     for title, content in topics:
         opened = " open" if title == preferred else ""
         entries.append(f'<details class="case-evidence-detail"{opened}><summary><span>{html.escape(title)}</span><span class="case-evidence-chevron" aria-hidden="true"></span></summary><div class="case-evidence-content">{content}</div></details>')
     if slug in DETAILED_CASES:
         evidence = f"""<section class="case-evidence" id="technical-evidence" aria-labelledby="technical-evidence-heading"><div class="wrap">
-<div class="section-heading"><div><h2 id="technical-evidence-heading">Technical evidence</h2><p>Architecture, verification, measurements and detailed design notes.</p></div></div>
+<div class="section-heading"><div><h2 id="technical-evidence-heading">Technical evidence</h2></div></div>
 <div class="case-evidence-list">{"".join(entries)}</div></div></section>"""
         return evidence + "".join(demos)
     # Secondary projects are quick to scan: all original evidence and demos
@@ -321,7 +321,7 @@ def project_evidence(slug, original):
     demo_label = "Interactive demos" if len(demos) > 1 else "Interactive demo"
     demo_panel = f'<details class="case-evidence-detail case-demo-disclosure"><summary><span>{demo_label}</span><span class="case-evidence-chevron" aria-hidden="true"></span></summary><div class="case-evidence-content">{"".join(demos)}</div></details>' if demos else ""
     return f"""<section class="case-evidence case-evidence-compact" aria-labelledby="technical-evidence-heading"><div class="wrap">
-<div class="section-heading"><h2 id="technical-evidence-heading">Explore further</h2></div>
+<div class="section-heading"><h2 id="technical-evidence-heading">Technical evidence</h2></div>
 <div class="case-evidence-list">
 <details class="case-evidence-detail case-evidence-disclosure" id="technical-evidence"><summary><span>Technical evidence &amp; design notes</span><span class="case-evidence-chevron" aria-hidden="true"></span></summary><div class="case-evidence-content"><div class="case-evidence-list">{"".join(entries)}</div></div></details>{demo_panel}
 </div></div></section>"""
@@ -339,7 +339,7 @@ def project(i, p):
     if p["repo"]:
         b.append(f'<a href="{GH}{p["repo"]}">{ns.get("REPO", "View the code")}</a>')
     btn = f'<div class="btns">{"".join(b)}</div>' if b else ""
-    note = "" if p["repo"] or "note" in p else '<p class="meta">The code is in a private repository. I am happy to walk through it.</p>'
+    note = "" if p["repo"] or "note" in p else '<p class="meta">Code is not public.</p>'
     _, contribution, result, validation = RECRUITER_INFO[p["slug"]]
     facts = f'<div class="case-facts case-hero-result"><p><strong>{html.escape(result)}</strong></p><p>{html.escape(validation)}</p></div>'
     overview = case_overview(p["slug"], contribution, validation)
@@ -379,22 +379,22 @@ PROJECT_ORDER = FEATURED + ["ai-on-chip", "pll", "sdr-link", "ic-lab", "fpga-gam
 RECRUITER_INFO = {
     "cache-bist": (
         "180nm cache tapeout with BIST",
-        "Designed the cache and BIST RTL and handled synthesis; collaborated on place and route and post-silicon testing with Shu-Wei Chen.",
+        "Designed the cache and BIST RTL and handled synthesis. Shu-Wei Chen designed and soldered the test PCB; we shared place and route and silicon testing.",
         "125 MHz self-test passes (100 MHz target)",
         "Measured on fabricated silicon"),
     "mash-modulator": (
         "16nm MASH-111 delta-sigma modulator",
-        "Implemented the three-stage MASH RTL, timing constraints, synthesis and static timing analysis (STA); built a ratio-verification testbench.",
+        "Implemented MASH RTL, timing constraints, Design Compiler synthesis, PrimeTime STA and PrimePower analysis; wrote a ratio-verification testbench.",
         "500 MHz · +0.35 ns setup slack · no hold violations",
         "Synthesis and STA, not silicon measurements"),
     "dnn-accelerator": (
         "DNN accelerator with distributed SRAMs",
-        "Co-designed the microarchitecture and Verilog RTL for the PE array and distributed SRAMs; verified three convolution types in simulation.",
+        "Co-designed the PE array and SRAM RTL with Shu-yu Chou under Prof. Jin-Fu Li; verified three convolution types in simulation. The project received an undergraduate research Honorable Mention.",
         "4 of 4 columns active on depthwise, up from 1 of 4",
         "Dataflow analysis, RTL simulation and 90nm synthesis"),
     "axi-traffic": (
         "MediaTek — Digital Design Intern",
-        "Designed a configurable Verilog AXI4 traffic generator for the EMI group, and verified protocol compliance, handshakes and throughput.",
+        "Designed and implemented the Verilog traffic generator for MediaTek’s External Memory Interface (EMI) group, developing configurable address generation and transfer-length controls and debugging transaction behavior with waveforms.",
         "Random, sequential and burst transaction generation",
         "RTL simulation and waveform analysis"),
     "test-automation": (
@@ -425,32 +425,32 @@ RECRUITER_INFO = {
     "fpga-game": (
         "FPGA slingshot game",
         "Wrote the game logic, graphics pipeline, keyboard receiver and LED effects; collaborated with Po-lin Chen.",
-        "About 780 lines of my own Verilog",
-        "Demonstrated on an FPGA with VGA"),
+        "Real-time VGA rendering without a frame buffer",
+        "Demonstrated on an Artix-7 FPGA"),
     "rtl-labs": (
         "RTL and VLSI labs",
         "Completed eight individual assignments spanning FPGA logic, transistor-level circuits and physical design of a 16nm cache.",
-        "Eight labs across 180nm to 16nm",
-        "Coursework, simulation and implementation"),
+        "+0.973 ns setup slack on the 16nm cache",
+        "Physical implementation and STA"),
 }
 TIMELINE = [
     ("2026", [
-        ("Fall 2026", "ai-on-chip", "Low-precision training, accelerator dataflow and LLM attention."),
-        ("Oct 2026", "ic-lab", "Compact digital designs synthesized in 16nm."),
-        ("Jun–Sep 2026", "axi-traffic", "MediaTek internship: configurable AXI4 traffic."),
-        ("Spring 2026", "sdr-link", "Digital communications on ADALM-Pluto radios."),
-        ("Feb 2026–present", "cache-bist", "180nm RTL-to-GDSII tapeout and silicon testing."),
-        ("Winter 2026", "pll", "Transistor-level charge-pump PLL."),
+        ("Fall 2026", "ai-on-chip"),
+        ("Oct 2026", "ic-lab"),
+        ("Jun–Sep 2026", "axi-traffic"),
+        ("Spring 2026", "sdr-link"),
+        ("Feb 2026–present", "cache-bist"),
+        ("Winter 2026", "pll"),
     ]),
     ("2025", [
-        ("Dec 2025", "mash-modulator", "500 MHz 16nm fractional-N divider control, validated by synthesis and STA."),
-        ("Oct 2025–present", None, "UCLA High Speed Electronic Lab: 40nm RRAM/CMOS integration and SNN research."),
-        ("2025", "rtl-labs", "VLSI coursework, including the RTL cache that led to tapeout."),
-        ("Jul 2024–Jun 2025", "test-automation", "Delta internship: Python firmware test automation."),
+        ("Dec 2025", "mash-modulator"),
+        ("Oct 2025–present", None),
+        ("2025", "rtl-labs"),
+        ("Jul 2024–Jun 2025", "test-automation"),
     ]),
     ("2023–24", [
-        ("Jun 2023–Jun 2024", "dnn-accelerator", "Distributed SRAM buffers for depthwise convolution, verified in RTL simulation."),
-        ("May 2023", "fpga-game", "Pure-logic interactive FPGA game with VGA and keyboard input."),
+        ("Jun 2023–Jun 2024", "dnn-accelerator"),
+        ("May 2023", "fpga-game"),
     ]),
 ]
 
@@ -460,17 +460,17 @@ def index():
     # Homepage summaries are intentionally brief. Detailed ownership and methodology
     # remain in the existing case studies, including the validation labels.
     summaries = {
-        "cache-bist": "Testing a cache through limited I/O is difficult. I designed the cache and BIST RTL for a 32×128-bit chip that tests itself.",
-        "mash-modulator": "A fractional-N PLL needs a precise average divider ratio. I implemented a three-stage MASH to shape quantization noise.",
-        "dnn-accelerator": "Depthwise convolution left three of four PE columns idle. Our distributed SRAM architecture enabled all four to work.",
-        "axi-traffic": "How do you measure a memory interconnect? I designed an AXI4 generator to issue repeatable, configurable traffic.",
-        "test-automation": "Repetitive firmware tests consumed lab time. I built a Python framework to automate equipment control, test execution and reporting.",
+        "cache-bist": "Designed the RTL and BIST of a 32-entry, 128-bit fully associative cache.",
+        "mash-modulator": "Implemented a three-stage MASH modulator for fractional-N division and quantization-noise shaping.",
+        "dnn-accelerator": "Co-designed the PE array and distributed-SRAM RTL for standard, pointwise and depthwise convolution.",
+        "axi-traffic": "Developed a configurable Verilog AXI4 generator for memory-interconnect bandwidth and latency evaluation.",
+        "test-automation": "Built a Python framework for equipment control, firmware test execution and reporting.",
         "ai-on-chip": "Low-precision training, accelerator dataflow, and efficient LLM attention.",
         "pll": "Transistor-level charge-pump PLL for a wireline transmitter.",
         "sdr-link": "Synchronization, equalization and OFDM on real software-defined radios.",
         "ic-lab": "Three compact Verilog designs verified and synthesized in 16nm.",
         "fpga-game": "A hardware-only interactive game with VGA output and keyboard input.",
-        "rtl-labs": "RTL, FPGA and physical design labs across multiple technology nodes.",
+        "rtl-labs": "LUT multiplier and 16nm cache RTL-to-GDSII implementation.",
     }
     def card(slug):
         p = by_slug[slug]
@@ -490,12 +490,12 @@ def index():
     timeline = []
     for year, events in TIMELINE:
         entries = []
-        for date, slug, description in events:
+        for date, slug in events:
             if slug:
                 title = f'<a href="{slug}/">{by_slug[slug]["short"]} <span aria-hidden="true">↗</span></a>'
             else:
                 title = '<a href="#research">UCLA research <span aria-hidden="true">↗</span></a>'
-            entries.append(f'<li><span class="timeline-date">{date}</span><div><h3>{title}</h3><p>{description}</p></div></li>')
+            entries.append(f'<li><span class="timeline-date">{date}</span><div><h3>{title}</h3></div></li>')
         timeline.append(f'<details class="timeline-group" open><summary class="timeline-summary"><span class="timeline-year">{year}</span><span class="timeline-count">{len(entries)} entries</span><span class="timeline-chevron" aria-hidden="true"></span></summary><ol>{"".join(entries)}</ol></details>')
     body = (SRC / "index.html").read_text(encoding="utf8").replace("{{nav}}", nav("")).replace("{{work}}", "".join(card(p["slug"]) for p in PAGES if p.get("work"))).replace("{{featured}}", "".join(card(s) for s in FEATURED)).replace("{{cards}}", "".join(card(s) for s in PROJECT_ORDER if s not in FEATURED)).replace("{{timeline}}", "".join(timeline)).replace("{{gh}}", GH).replace("{{li}}", LI)
     (ROOT / "index.html").write_text(shell("Pei-yu Xie | Digital IC Design, ASIC Physical Design & AI Hardware", "Electrical and Computer Engineering at UCLA. Digital IC and AI hardware projects, from RTL to measured silicon.", body, "", "var(--bg)", "var(--ink)", f'<script src="assets/home.js?v={HOME_JS_VERSION}" defer></script>'), encoding="utf8", newline="\n")

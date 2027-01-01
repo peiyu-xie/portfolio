@@ -766,3 +766,11 @@ h1,h2,h3,h4,h5,h6,
   .home-page .feature-stage img {max-width:260px}
   .sdr-baseline,.sdr-comparison,.sdr-large-plots {gap:18px}
 }
+
+/* Shorter biographical section and date-only timeline. */
+.home-page .about-intro {display:block;padding-bottom:30px;margin-bottom:30px}
+.home-page .about-intro-copy {max-width:760px}
+.home-page .about-intro-copy .about-lead {max-width:70ch}
+.home-page .timeline li {padding-bottom:12px}
+.home-page .timeline-group ol {margin-bottom:15px}
+.home-page .timeline li:last-child {padding-bottom:6px}
