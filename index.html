@@ -10,14 +10,14 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=acc5ae8643ce">
+<link rel="stylesheet" href="assets/style.css?v=5d1a430e2e4f">
 </head>
 <body class="home-page" style="--field:var(--bg);--on:var(--ink)">
 <a class="skip" href="#main">Skip to content</a>
 <header class="home-header">
 <div class="top"><nav class="wrap" aria-label="Main navigation">
     <a class="nav-brand" href="./">Pei-yu Xie<span class="brand-accent">.</span></a>
-    <div class="nav-links"><a href="#internships">Experience</a><a href="#projects">Projects</a><a href="#timeline">Timeline</a><a href="#about">About</a></div>
+    <div class="nav-links"><a href="#internships">Experience</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#timeline">Timeline</a><a href="#about">About</a></div>
     <a class="nav-cv" href="assets/Peiyu_Xie_Resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </nav></div>
 <div class="wrap home-hero">
@@ -57,6 +57,34 @@
             <div class="card-content"><div class="card-meta"><span>Firmware verification · Automation</span><span>Jul 2024–Jun 2025</span></div>
             <h3>Delta Electronics — Hardware Intern</h3><p>Designed and implemented a Python firmware test framework, from lab equipment communication to the test runner and automated reports; performed EMC and signal-integrity tests.</p>
             <div class="card-bottom"><div class="result-detail"><span class="result-kind">Average of tests run manually and with automation</span><strong>~50% reduction in test time</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a></div>
+    </div>
+  </section>
+  <section class="research-band" id="research" aria-labelledby="research-heading">
+    <div class="wrap home-section">
+      <div class="section-heading"><div><h2 id="research-heading">Research experience</h2></div></div>
+      <div class="research-grid">
+        <article class="research-card">
+          <div class="research-meta"><span class="research-university">UCLA</span><span>Oct 2025–present</span></div>
+          <h3>High Speed Electronic Lab</h3>
+          <p class="research-advisor">Advisor: Prof. M. C. Frank Chang</p>
+          <ul class="research-details">
+            <li>Integrating a 40 nm RRAM/CMOS test chip in TSMC 40ULP using Cadence Genus and Innovus, including synthesis, floorplanning, place and route, MMMC and OCV/CPPR timing analysis.</li>
+            <li>Refined cross-entropy loss and backpropagation-based training, improving silicon-validated spiking neural network (SNN) inference accuracy to <strong>96%</strong>.</li>
+            <li>Built a system-level evaluation framework for AI hardware architecture, fixed-point precision and noise effects.</li>
+          </ul>
+        </article>
+        <article class="research-card">
+          <div class="research-meta"><span class="research-university">National Central University</span><span>Jun 2023–Jun 2024</span></div>
+          <h3>Artificial Intelligence of Things (AIoT) Lab</h3>
+          <p class="research-advisor">Advisor: Prof. Jin-Fu Li</p>
+          <ul class="research-details">
+            <li>Co-designed the microarchitecture and RTL of a configurable DNN accelerator with distributed SRAM buffers to improve processing-element utilization.</li>
+            <li>Synthesized in TSMC 90 nm CMOS at 100 MHz with <strong>+1.75 ns setup slack</strong>.</li>
+            <li>Verified standard, pointwise and depthwise convolution functionality through RTL simulation and waveform analysis.</li>
+          </ul>
+          <a class="text-link research-link" href="dnn-accelerator/">Explore the DNN accelerator <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
     </div>
   </section>
   <section class="wrap home-section" id="projects">

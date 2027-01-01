@@ -413,3 +413,26 @@ footer a:hover {text-decoration:underline;color:var(--accent)}
   .more-projects {margin-top:34px}
   .project-page .hero .case-facts p {font-size:14px}
 }
+
+/* Research: readable lab summaries with evidence kept in context. */
+.home-main .research-band .home-section {padding-block:clamp(42px,5.5vw,70px)}
+.research-band {background:#fff;border-bottom:1px solid var(--line)!important}
+.research-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.research-card {min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,2.6vw,30px);box-shadow:0 2px 10px #192f4c06}
+.research-meta {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin-bottom:14px;font-size:12px;font-weight:600;color:var(--soft);line-height:1.5}
+.research-university {color:var(--accent-dark);font-weight:700}
+.research-card h3 {font-size:clamp(21px,2.2vw,26px);line-height:1.24;font-weight:650;letter-spacing:-.035em}
+.research-advisor {color:var(--soft);font-size:14px;margin:7px 0 0}
+.research-details {padding-left:18px;margin:18px 0 0;display:grid;gap:10px;font-size:15px;line-height:1.65;color:var(--soft)}
+.research-details li::marker {color:var(--accent)}
+.research-details strong {color:var(--ink);font-weight:700}
+.research-link {margin-top:auto;padding-top:17px;align-self:flex-start;white-space:normal}
+@media (max-width:800px) {
+  .research-grid {grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media (max-width:740px) {
+  .top .wrap {grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-top:7px;padding-bottom:3px}
+  .top .nav-brand {grid-column:1;grid-row:1}
+  .top nav .nav-cv {grid-column:2;grid-row:1;min-height:38px}
+  .nav-links {grid-column:1/-1;grid-row:2;justify-content:space-between;gap:6px;flex-wrap:wrap}
+}

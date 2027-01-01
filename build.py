@@ -208,7 +208,7 @@ def shell(title, desc, body, up, field, on, scripts=""):
 def nav(up):
     return f'''<div class="top"><nav class="wrap" aria-label="Main navigation">
     <a class="nav-brand" href="{up or "./"}">Pei-yu Xie<span class="brand-accent">.</span></a>
-    <div class="nav-links"><a href="{up}#internships">Experience</a><a href="{up}#projects">Projects</a><a href="{up}#timeline">Timeline</a><a href="{up}#about">About</a></div>
+    <div class="nav-links"><a href="{up}#internships">Experience</a><a href="{up}#research">Research</a><a href="{up}#projects">Projects</a><a href="{up}#timeline">Timeline</a><a href="{up}#about">About</a></div>
     <a class="nav-cv" href="{up}assets/Peiyu_Xie_Resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </nav></div>'''
 
