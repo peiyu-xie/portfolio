@@ -474,7 +474,7 @@ def index():
     }
     def card(slug):
         p = by_slug[slug]
-        kind, date, _, _ = CARD_INFO[slug]
+        kind, date, art_bg, art_fg = CARD_INFO[slug]
         title, contribution, result, validation = RECRUITER_INFO[slug]
         classes = "project-card"
         if p.get("work"):
@@ -483,8 +483,14 @@ def index():
             classes += " featured-card"
         if slug == "cache-bist":
             classes += " die-card"
+        visual = ""
+        if slug in FEATURED:
+            # The homepage hero already shows the die. Show its real test board here instead.
+            picture = ('<img src="assets/img/bench-pcb.webp" width="1000" height="1333" loading="lazy" alt="Fabricated cache chip mounted on its custom test PCB with jumper wires">'
+                       if slug == "cache-bist" else art(slug, ""))
+            visual = f'<div class="card-art" style="--f:{art_bg};--o:{art_fg}">{picture}</div>'
         return f'''<a class="{classes}" href="{slug}/">
-            <div class="card-content"><div class="card-meta"><span>{kind}</span><span>{date}</span></div>
+            {visual}<div class="card-content"><div class="card-meta"><span>{kind}</span><span>{date}</span></div>
             <h3>{html.escape(title)}</h3><p>{html.escape(summaries[slug])}</p>
             <div class="card-bottom"><div class="result-detail"><span class="result-kind">{html.escape(validation)}</span><strong>{html.escape(result)}</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a>'''
     timeline = []
