@@ -2,10 +2,11 @@
 
 Page text lives in src/<slug>.py, page facts in PAGES below. Output is plain static HTML.
 """
-import html, json, pathlib, re, sys
+import hashlib, html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
+CSS_VERSION = hashlib.sha256((ROOT / "assets/style.css").read_bytes()).hexdigest()[:12]
 GH = "https://github.com/peiyu-xie/"
 LI = "https://www.linkedin.com/in/peiyu-xie"
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -193,7 +194,7 @@ def shell(title, desc, body, up, field, on, scripts=""):
 <meta name="theme-color" content="{field if field[0] == "#" else "#ffffff"}">
 <link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml">
 {FONT}
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="stylesheet" href="{up}assets/style.css?v={CSS_VERSION}">
 </head>
 <body class="{"home-page" if not up else "project-page"}" style="--field:{field};--on:{on}">
 <a class="skip" href="#main">Skip to content</a>
@@ -316,7 +317,7 @@ def check():
             print("duplicate id", f, d); bad += 1
         for u in re.findall(r'(?:href|src)="([^"]+)"', t):
             if u.startswith(("http", "mailto")): continue
-            u, _, a = u.partition("#"); q = (f.parent / u) if u else f
+            u, _, a = u.partition("#"); u = u.split("?", 1)[0]; q = (f.parent / u) if u else f
             if q.is_dir(): q = q / "index.html"
             if not q.exists() or (a and f'id="{a}"' not in q.read_text(encoding="utf8")):
                 print("broken", f.relative_to(ROOT), u, a); bad += 1
