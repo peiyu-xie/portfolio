@@ -9,12 +9,16 @@
 <meta property="og:description" content="A configurable AXI4 master in Verilog that imitates memory access patterns, so that interconnect bandwidth and latency can be measured.">
 <meta name="theme-color" content="#4a2394">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body style="--field:#4a2394;--on:#fff">
+<body class="project-page" style="--field:#4a2394;--on:#fff">
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="top"><nav class="wrap" aria-label="Main"><a href="../">Pei-yu Xie</a><a href="../#internships">Internships</a><a href="../#projects">Projects</a><a href="https://github.com/peiyu-xie/">GitHub</a><a href="https://www.linkedin.com/in/peiyu-xie">LinkedIn</a></nav></div>
+<header><div class="top"><nav class="wrap" aria-label="Main navigation">
+    <a class="nav-brand" href="../">Pei-yu Xie<span class="brand-accent">.</span></a>
+    <div class="nav-links"><a href="../#projects">Projects</a><a href="../#internships">Experience</a><a href="../#timeline">Timeline</a><a href="../#about">About</a></div>
+    <a class="nav-cv" href="../assets/Peiyu_Xie_Resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+    </nav></div>
 <div class="hero"><div class="wrap"><div><h1>Traffic on demand for a memory interconnect</h1><p>A configurable AXI4 master in Verilog that imitates memory access patterns, so that interconnect bandwidth and latency can be measured.</p><p class="meta">Digital Design Intern, MediaTek, Hsinchu, Taiwan. June to September 2026.</p><div class="btns"><a href="#demo">Try the demo</a></div></div>
 <div class="art"><svg viewBox="0 0 530 350" role="img" aria-label="Five requests drawn as bars along the address range. Each bar is cut wherever it meets a 4 KB boundary"><path d="M10 20V300" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" opacity=".7"/><path d="M135 20V300" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" opacity=".7"/><path d="M260 20V300" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" opacity=".7"/><path d="M385 20V300" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" opacity=".7"/><path d="M510 20V300" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" opacity=".7"/><rect x="39" y="40" width="94" height="30" fill="#fff"/><rect x="136" y="40" width="57" height="30" fill="#ffb84d"/><rect x="151" y="92" width="77" height="30" fill="#fff"/><rect x="206" y="144" width="52" height="30" fill="#fff"/><rect x="261" y="144" width="122" height="30" fill="#ffb84d"/><rect x="386" y="144" width="37" height="30" fill="#fff"/><rect x="61" y="196" width="72" height="30" fill="#fff"/><rect x="136" y="196" width="92" height="30" fill="#ffb84d"/><rect x="331" y="248" width="52" height="30" fill="#fff"/><rect x="386" y="248" width="115" height="30" fill="#ffb84d"/><text x="10" y="330" font-family="Archivo,Arial,sans-serif" font-size="17" fill="currentColor">Dashed lines: 4 KB address boundaries</text></svg></div></div></div></header>
 <main id="main">
@@ -34,7 +38,7 @@
 <section><div class="wrap"><h2>What makes this kind of block hard</h2><ul class="plain"><li><strong>The rules meet at the edges.</strong> The 4 KB rule is one sentence in the specification. The work is in what happens when it meets every other setting.</li><li><strong>The tool itself has to be right.</strong> A bug in the generator looks like a bug in whatever it is testing.</li><li><strong>A number needs its conditions.</strong> Bandwidth means little without the pattern, the burst length and the number of requests in flight.</li></ul>
 <p>The design belongs to MediaTek, so this page stays at the level of my resume. The demos use only the public AXI4 rules.</p></div></section></main>
 <nav class="next" aria-label="Other pages"><a rel="prev" href="../rtl-labs/" style="--f:#0b6b3a;--o:#fff"><span>Previous</span>RTL and VLSI labs</a><a rel="next" href="../test-automation/" style="--f:#9fe0c6;--o:#10231c"><span>Next</span>Delta: test automation</a></nav>
-<footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#internships">Internships</a><a href="../#projects">Projects</a><a href="https://github.com/peiyu-xie/">GitHub</a><a href="https://www.linkedin.com/in/peiyu-xie">LinkedIn</a><span class="keys">Left and right arrow keys move between pages.</span></div></footer>
+<footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#internships">Internships</a><a href="../#projects">Projects</a><a href="../#timeline">Timeline</a><a href="../assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a><a href="https://github.com/peiyu-xie/">GitHub</a><a href="https://www.linkedin.com/in/peiyu-xie">LinkedIn</a><span class="keys">Left and right arrow keys move between pages.</span></div></footer>
 <script src="../assets/models.js"></script><script src="../assets/site.js"></script><script src="../assets/demos.js"></script>
 </body>
 </html>

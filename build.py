@@ -9,7 +9,7 @@ SRC = ROOT / "src"
 GH = "https://github.com/peiyu-xie/"
 LI = "https://www.linkedin.com/in/peiyu-xie"
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-        '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=JetBrains+Mono&display=swap" rel="stylesheet">')
+        '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">')
 
 # slug, title, one line, card line, card number, meta, field colour, text colour, public repo or None, demo?
 PAGES = [
@@ -195,7 +195,7 @@ def shell(title, desc, body, up, field, on, scripts=""):
 {FONT}
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
-<body style="--field:{field};--on:{on}">
+<body class="{"home-page" if not up else "project-page"}" style="--field:{field};--on:{on}">
 <a class="skip" href="#main">Skip to content</a>
 {body}
 {scripts}
@@ -205,7 +205,11 @@ def shell(title, desc, body, up, field, on, scripts=""):
 
 
 def nav(up):
-    return f'<div class="top"><nav class="wrap" aria-label="Main"><a href="{up or "./"}">Pei-yu Xie</a><a href="{up}#internships">Internships</a><a href="{up}#projects">Projects</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a></nav></div>'
+    return f'''<div class="top"><nav class="wrap" aria-label="Main navigation">
+    <a class="nav-brand" href="{up or "./"}">Pei-yu Xie<span class="brand-accent">.</span></a>
+    <div class="nav-links"><a href="{up}#projects">Projects</a><a href="{up}#internships">Experience</a><a href="{up}#timeline">Timeline</a><a href="{up}#about">About</a></div>
+    <a class="nav-cv" href="{up}assets/Peiyu_Xie_Resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+    </nav></div>'''
 
 
 def project(i, p):
@@ -225,20 +229,82 @@ def project(i, p):
 <div class="art{' photo' if p['slug'] == 'cache-bist' else ''}">{art(p['slug'], up)}</div></div></div></header>
 <main id="main">{ns['BODY']}</main>
 <nav class="next" aria-label="Other pages"><a rel="prev" href="../{prev['slug']}/" style="--f:{prev['f']};--o:{prev['o']}"><span>Previous</span>{prev['short']}</a><a rel="next" href="../{nxt['slug']}/" style="--f:{nxt['f']};--o:{nxt['o']}"><span>Next</span>{nxt['short']}</a></nav>
-<footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#internships">Internships</a><a href="../#projects">Projects</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a><span class="keys">Left and right arrow keys move between pages.</span></div></footer>"""
+<footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#internships">Internships</a><a href="../#projects">Projects</a><a href="../#timeline">Timeline</a><a href="../assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a><span class="keys">Left and right arrow keys move between pages.</span></div></footer>"""
     s = f'<script src="{up}assets/models.js"></script><script src="{up}assets/site.js"></script>' + (f'<script src="{up}assets/demos.js"></script>' if "data-demo" in body else "")
     out = ROOT / p["slug"]
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(shell(f"{p['short']} | Pei-yu Xie", p["line"], body, up, p["f"], p["o"], s), encoding="utf8", newline="\n")
 
 
-BOARD = '<img src="assets/img/bench-pcb.webp" width="1000" height="1333" alt="The packaged chip on its green test board, wired to the tester">'
+BOARD = '<img src="assets/img/bench-pcb.webp" width="1000" height="1333" loading="lazy" alt="The packaged chip on its green test board, wired to the tester">'
+
+# Homepage dates are sourced from project write-ups and the supplied CV.
+CARD_INFO = {
+    "cache-bist": ("Silicon tapeout", "Feb 2026–present", "#263755", "#ffffff"),
+    "mash-modulator": ("Digital IC", "Dec 2025", "#313d9e", "#ffffff"),
+    "ai-on-chip": ("AI hardware", "Fall 2026", "#414575", "#ffffff"),
+    "dnn-accelerator": ("AI accelerator", "Jun 2023–Jun 2024", "#344964", "#ffffff"),
+    "pll": ("Mixed-signal IC", "Winter 2026", "#e7e9ff", "#243470"),
+    "sdr-link": ("Communications", "Spring 2026", "#215a69", "#fff"),
+    "ic-lab": ("RTL design", "Oct 2026", "#e5e9f9", "#253f74"),
+    "fpga-game": ("FPGA", "May 2023", "#a6b9df", "#14234a"),
+    "rtl-labs": ("VLSI & RTL", "Through 2025", "#293d64", "#fff"),
+    "axi-traffic": ("MediaTek · Digital Design Intern", "Jun–Sep 2026", "#4b48a0", "#fff"),
+    "test-automation": ("Delta Electronics · Hardware Intern", "Jul 2024–Jun 2025", "#e0efec", "#194e45"),
+}
+PROJECT_ORDER = ["cache-bist", "mash-modulator", "ai-on-chip", "dnn-accelerator", "pll", "sdr-link", "ic-lab", "fpga-game", "rtl-labs"]
+TIMELINE = [
+    ("2026", [
+        ("Fall 2026", "ai-on-chip", "Low-precision training, accelerator dataflow and LLM attention."),
+        ("Oct 2026", "ic-lab", "Compact digital designs synthesized in 16nm."),
+        ("Jun–Sep 2026", "axi-traffic", "MediaTek internship: configurable AXI4 traffic."),
+        ("Spring 2026", "sdr-link", "Digital communications on ADALM-Pluto radios."),
+        ("Feb 2026–present", "cache-bist", "180nm RTL-to-GDSII tapeout and silicon testing."),
+        ("Winter 2026", "pll", "Transistor-level charge-pump PLL."),
+    ]),
+    ("2025", [
+        ("Dec 2025", "mash-modulator", "500 MHz fractional-N divider control in 16nm."),
+        ("Oct 2025–present", None, "UCLA High Speed Electronic Lab: 40nm RRAM/CMOS integration and SNN research."),
+        ("2025", "rtl-labs", "VLSI coursework, including the RTL cache that led to tapeout."),
+        ("Jul 2024–Jun 2025", "test-automation", "Delta internship: Python firmware test automation."),
+    ]),
+    ("2023–24", [
+        ("Jun 2023–Jun 2024", "dnn-accelerator", "Distributed SRAM buffers for depthwise convolution."),
+        ("May 2023", "fpga-game", "Pure-logic interactive FPGA game with VGA and keyboard input."),
+    ]),
+    ("2021", [
+        ("Dec 2021", None, "Automated gate-level logic synthesis tool in C++."),
+    ]),
+]
 
 
 def index():
-    cards = lambda work: "".join(f'<a class="card" href="{p["slug"]}/" style="--f:{p["f"]};--o:{p["o"]}"><div><h3>{p["short"]}</h3><p>{p["card"]}</p><p class="m">{p["num"]}</p></div>{art(p["slug"], "") if p["slug"] != "cache-bist" else BOARD}</a>' for p in PAGES if bool(p.get("work")) == work)
-    body = (SRC / "index.html").read_text(encoding="utf8").replace("{{nav}}", nav("")).replace("{{work}}", cards(True)).replace("{{cards}}", cards(False)).replace("{{gh}}", GH).replace("{{li}}", LI)
-    (ROOT / "index.html").write_text(shell("Pei-yu Xie, digital IC design", "Projects in digital IC design, from RTL to measured silicon, by Pei-yu Xie, MS student in ECE at UCLA.", body, "", "var(--bg)", "var(--ink)"), encoding="utf8", newline="\n")
+    by_slug = {p["slug"]: p for p in PAGES}
+    def card(slug):
+        p = by_slug[slug]
+        kind, date, f, o = CARD_INFO[slug]
+        picture = BOARD if slug == "cache-bist" else art(slug, "")
+        if p.get("work"):
+            title = p["title"]
+        else:
+            title = p["short"]
+        return f'''<a class="project-card{' work-card' if p.get('work') else ''}" href="{slug}/" style="--f:{f};--o:{o}">
+            <div class="card-art">{picture}</div>
+            <div class="card-content"><div class="card-meta"><span>{kind}</span><span>{date}</span></div>
+            <h3>{title}</h3><p>{p["card"]}</p>
+            <div class="card-bottom"><strong>{p["num"]}</strong><span aria-hidden="true">↗</span></div></div></a>'''
+    timeline = []
+    for year, events in TIMELINE:
+        entries = []
+        for date, slug, description in events:
+            if slug:
+                title = f'<a href="{slug}/">{by_slug[slug]["short"]} <span aria-hidden="true">↗</span></a>'
+            else:
+                title = "UCLA research" if year == "2025" else "Gate-level synthesis tool"
+            entries.append(f'<li><span class="timeline-date">{date}</span><div><h3>{title}</h3><p>{description}</p></div></li>')
+        timeline.append(f'<div class="timeline-group"><h3 class="timeline-year">{year}</h3><ol>{"".join(entries)}</ol></div>')
+    body = (SRC / "index.html").read_text(encoding="utf8").replace("{{nav}}", nav("")).replace("{{work}}", "".join(card(p["slug"]) for p in PAGES if p.get("work"))).replace("{{cards}}", "".join(card(s) for s in PROJECT_ORDER)).replace("{{timeline}}", "".join(timeline)).replace("{{gh}}", GH).replace("{{li}}", LI)
+    (ROOT / "index.html").write_text(shell("Pei-yu Xie | Digital IC & AI hardware", "Electrical and Computer Engineering at UCLA. Digital IC and AI hardware projects, from RTL to measured silicon.", body, "", "var(--bg)", "var(--ink)"), encoding="utf8", newline="\n")
 
 
 def check():

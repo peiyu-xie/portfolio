@@ -13,7 +13,10 @@ python -m http.server 8767      # preview at http://localhost:8767
 | Path | What it holds |
 |---|---|
 | `src/<page>.py` | Text, tables and diagrams of one page |
-| `build.py` | Page list, colors, artwork and the page template |
+| `build.py` | Page metadata, project timeline, artwork and page templates |
+| `src/index.html` | Homepage layout and profile content |
+| `assets/style.css` | Shared design and responsive layouts |
+| `assets/Peiyu_Xie_Resume.pdf` | Original downloadable résumé PDF |
 | `assets/models.js` | JavaScript models of the RTL: cache self-test, MASH modulator, table multiplier, convolution examples, Tetris engine. Also the AXI4 burst split |
 | `assets/demos.js` | The interactive demos |
 | `assets/site.js` | Line charts and arrow-key navigation |
