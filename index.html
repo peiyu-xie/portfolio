@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f8f6f2">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=a2c6b928dd4c">
+<link rel="stylesheet" href="assets/style.css?v=1bcbec6271ce">
 </head>
 <body class="home-page" style="--field:var(--bg);--on:var(--ink)">
 <a class="skip" href="#main">Skip to content</a>
@@ -25,41 +25,34 @@
     <p class="eyebrow">UCLA · Electrical &amp; Computer Engineering</p>
     <h1>Pei-yu Xie</h1>
     <p class="hero-opening">I build hardware, then find out how it behaves.</p>
+  </div>
+  <div class="hero-details">
     <p class="hero-description">I’m interested in the decisions that connect architecture, timing and the behavior of real chips. I’ve worked on digital IC design at MediaTek, hardware validation at Delta Electronics, and silicon bring-up at UCLA.</p>
     <p class="hero-role">Digital IC Design · ASIC Physical Design · AI Hardware</p>
     <div class="home-actions">
       <a class="action primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
-      <a class="action secondary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      <a class="action secondary" href="#contact">Get in touch <span aria-hidden="true">↗︎</span></a>
     </div>
     <p class="hero-location">Based in Los Angeles · M.S. expected March 2027</p>
   </div>
-  <a class="hero-feature" href="cache-bist/" aria-label="Explore my 180nm cache tapeout project">
-    <div class="feature-stage">
-      <img src="assets/img/die.webp" width="1400" height="1377" alt="Microscope photograph of the fabricated 180nm cache chip and its gold bond pads" fetchpriority="high">
-    </div>
-    <div class="feature-caption">
-      <div><strong>A chip I helped design, now on silicon.</strong><span>180nm fully associative cache · UCLA, 2026</span></div>
-      <span class="feature-arrow" aria-hidden="true">↗</span>
-    </div>
-  </a>
 </div>
 </header>
 <main id="main" class="home-main">
   <section class="wrap home-section" id="projects">
     <div class="section-heading">
       <div><h2>Selected Engineering Work</h2></div>
-      <a class="text-link" id="timeline" href="timeline/">Project timeline <span aria-hidden="true">↗</span></a>
+      <a class="text-link" id="timeline" href="timeline/">Project timeline <span aria-hidden="true">↗︎</span></a>
     </div>
     <div class="project-grid featured-grid"><a class="project-card featured-card die-card" href="cache-bist/">
-            <div class="card-art" style="--f:#292a2b;--o:#f8f6f2"><img src="assets/img/bench-pcb.webp" width="1000" height="1333" loading="lazy" alt="Fabricated cache chip mounted on its custom test PCB with jumper wires"></div><div class="card-content"><div class="card-meta"><span>Silicon tapeout</span><span>Feb 2026–present</span></div>
+            <div class="card-art" style="--f:#292a2b;--o:#f8f6f2"><img src="assets/img/die.webp" width="1400" height="1377" loading="lazy" alt="Microscope photograph of the fabricated 180nm cache die and its gold bond pads"></div><div class="card-content"><div class="card-meta"><span>Silicon tapeout</span><span>Feb 2026–present</span></div>
             <h3>180nm Cache Tapeout with BIST</h3><p>How do you test a fabricated cache when only 26 signal pads are available?</p>
-            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Measured on fabricated silicon</span><strong>125 MHz self-test passes (100 MHz target)</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-card featured-card" href="mash-modulator/">
+            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Measured on fabricated silicon</span><strong>125 MHz self-test passes (100 MHz target)</strong></div><span class="card-arrow" aria-hidden="true">↗︎</span></div></div></a><a class="project-card featured-card" href="mash-modulator/">
             <div class="card-art" style="--f:#343434;--o:#e5b792"><div class="timing-budget compact" role="img" aria-label="2 ns clock period, third-stage adder 0.58 ns, setup slack 0.35 ns"><div class="budget-total"><span>Timing budget</span><strong>2 ns</strong></div><div class="budget-track" aria-hidden="true"><span class="budget-segment b0" style="flex:0.13" title="Clock to adder input: 0.13 ns"></span><span class="budget-segment b1" style="flex:0.58" title="Third-stage adder: 0.58 ns"></span><span class="budget-segment b2" style="flex:0.24" title="Cancellation and output logic: 0.24 ns"></span><span class="budget-segment b3" style="flex:0.6" title="Output delay: 0.60 ns"></span><span class="budget-segment b4" style="flex:0.1" title="Clock uncertainty: 0.10 ns"></span><span class="budget-segment b5" style="flex:0.35" title="Setup slack: 0.35 ns"></span></div><div class="budget-card-label"><span>Third-stage adder <strong>0.58 ns</strong></span><span>Setup slack <strong>0.35 ns</strong></span></div></div></div><div class="card-content"><div class="card-meta"><span>Digital IC</span><span>Dec 2025</span></div>
             <h3>16nm MASH-111 Delta-Sigma Modulator</h3><p>Fitting three-stage fractional division into a 2 ns timing budget.</p>
-            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Synthesis and STA, not silicon measurements</span><strong>500 MHz · +0.35 ns setup slack · no hold violations</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-card featured-card" href="dnn-accelerator/">
+            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Synthesis and STA, not silicon measurements</span><strong>500 MHz · +0.35 ns setup slack · no hold violations</strong></div><span class="card-arrow" aria-hidden="true">↗︎</span></div></div></a><a class="project-card featured-card" href="dnn-accelerator/">
             <div class="card-art" style="--f:#3c3531;--o:#f4e6d7"><div class="util-visual compact" role="img" aria-label="One global buffer: one of four columns active; distributed SRAMs: four of four columns active."><div class="util-row"><span>One global buffer</span><div class="pe-columns" aria-hidden="true"><span class="pe-column active" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pe-column" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pe-column" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pe-column" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><strong>1 / 4</strong></div><div class="util-row"><span>Distributed SRAMs</span><div class="pe-columns" aria-hidden="true"><span class="pe-column active" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pe-column active" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pe-column active" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pe-column active" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><strong>4 / 4</strong></div></div></div><div class="card-content"><div class="card-meta"><span>AI accelerator</span><span>Jun 2023–Jun 2024</span></div>
             <h3>DNN Accelerator with Distributed SRAMs</h3><p>Rethinking memory distribution to keep more processing elements active.</p>
-            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Dataflow analysis, RTL simulation and 90nm synthesis</span><strong>4 of 4 columns active on depthwise, up from 1 of 4</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a></div>
+            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Dataflow analysis, RTL simulation and 90nm synthesis</span><strong>4 of 4 columns active on depthwise, up from 1 of 4</strong></div><span class="card-arrow" aria-hidden="true">↗︎</span></div></div></a></div>
   </section>
   <section class="experience-band" id="internships">
     <div class="wrap home-section">
@@ -67,10 +60,10 @@
       <div class="work-grid"><a class="project-card work-card" href="axi-traffic/">
             <div class="card-content"><div class="card-meta"><span>AXI4 · RTL verification</span><span>Jun–Sep 2026</span></div>
             <h3>MediaTek — Digital Design Intern</h3><p>Generating controlled memory traffic so interconnect bandwidth and latency can be evaluated.</p>
-            <div class="card-bottom"><div class="result-detail"><span class="result-kind">RTL simulation and waveform analysis</span><strong>Random, sequential and burst transaction generation</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-card work-card" href="test-automation/">
+            <div class="card-bottom"><div class="result-detail"><span class="result-kind">RTL simulation and waveform analysis</span><strong>Random, sequential and burst transaction generation</strong></div><span class="card-arrow" aria-hidden="true">↗︎</span></div></div></a><a class="project-card work-card" href="test-automation/">
             <div class="card-content"><div class="card-meta"><span>Firmware verification · Automation</span><span>Jul 2024–Jun 2025</span></div>
             <h3>Delta Electronics — Hardware Intern</h3><p>Turning manual firmware tests into an engineer-configurable workflow.</p>
-            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Average of tests run manually and with automation</span><strong>~50% reduction in test time</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a></div>
+            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Average of tests run manually and with automation</span><strong>~50% reduction in test time</strong></div><span class="card-arrow" aria-hidden="true">↗︎</span></div></div></a></div>
       <article class="current-research" id="research" aria-labelledby="research-heading">
         <div>
           <p class="research-eyebrow">High Speed Electronic Lab · UCLA</p>
@@ -83,7 +76,7 @@
             <div><strong>40nm</strong><span>Ongoing chip integration</span></div>
             <div><strong>96%</strong><span>Silicon-validated SNN inference accuracy after training refinement</span></div>
           </div>
-          <p class="research-note">Earlier research at NCU: <a href="dnn-accelerator/">distributed-SRAM DNN accelerator ↗</a></p>
+          <p class="research-note">Earlier research at NCU: <a href="dnn-accelerator/">distributed-SRAM DNN accelerator ↗︎</a></p>
         </div>
       </article>
     </div>
@@ -93,41 +86,41 @@
     <div class="project-grid"><a class="project-card" href="ai-on-chip/">
             <div class="card-content"><div class="card-meta"><span>AI hardware</span><span>Fall 2026</span></div>
             <h3>Efficient AI on Chip</h3><p>Exploring how shared precision, dataflow and attention change inference cost.</p>
-            <div class="card-bottom"><div class="result-detail"><span class="result-kind">System-level performance modeling</span><strong>1.56× faster decode per token</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-card" href="pll/">
+            <div class="card-bottom"><div class="result-detail"><span class="result-kind">System-level performance modeling</span><strong>1.56× faster decode per token</strong></div><span class="card-arrow" aria-hidden="true">↗︎</span></div></div></a><a class="project-card" href="pll/">
             <div class="card-content"><div class="card-meta"><span>Mixed-signal IC</span><span>Winter 2026</span></div>
             <h3>3 GHz PLL</h3><p>Designing a stable serializer clock while limiting reference spurs.</p>
-            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Transistor-level circuit simulation, not fabricated</span><strong>3.03 GHz lock · −47 dBc spur</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-card" href="sdr-link/">
+            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Transistor-level circuit simulation, not fabricated</span><strong>3.03 GHz lock · −47 dBc spur</strong></div><span class="card-arrow" aria-hidden="true">↗︎</span></div></div></a><a class="project-card" href="sdr-link/">
             <div class="card-content"><div class="card-meta"><span>Communications</span><span>Spring 2026</span></div>
             <h3>Software-Defined Radio Link</h3><p>Recovering scattered symbols from a real radio capture.</p>
-            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Measured radio capture</span><strong>54% to 0% symbol errors in the recorded capture</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-card" href="ic-lab/">
+            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Measured radio capture</span><strong>54% to 0% symbol errors in the recorded capture</strong></div><span class="card-arrow" aria-hidden="true">↗︎</span></div></div></a><a class="project-card" href="ic-lab/">
             <div class="card-content"><div class="card-meta"><span>RTL design</span><span>Oct 2026</span></div>
             <h3>IC Lab Designs</h3><p>Placing a Tetris piece and clearing rows in one clock cycle.</p>
-            <div class="card-bottom"><div class="result-detail"><span class="result-kind">RTL, gate-level simulation and synthesis</span><strong>One Tetris piece per clock cycle</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-card" href="fpga-game/">
+            <div class="card-bottom"><div class="result-detail"><span class="result-kind">RTL, gate-level simulation and synthesis</span><strong>One Tetris piece per clock cycle</strong></div><span class="card-arrow" aria-hidden="true">↗︎</span></div></div></a><a class="project-card" href="fpga-game/">
             <div class="card-content"><div class="card-meta"><span>FPGA</span><span>May 2023</span></div>
             <h3>FPGA Slingshot Game</h3><p>My early Verilog game, with graphics generated by digital logic.</p>
-            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Demonstrated on an Artix-7 FPGA</span><strong>Real-time VGA rendering without a frame buffer</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-card" href="rtl-labs/">
+            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Demonstrated on an Artix-7 FPGA</span><strong>Real-time VGA rendering without a frame buffer</strong></div><span class="card-arrow" aria-hidden="true">↗︎</span></div></div></a><a class="project-card" href="rtl-labs/">
             <div class="card-content"><div class="card-meta"><span>VLSI & RTL</span><span>Through 2025</span></div>
             <h3>Early RTL &amp; VLSI Experiments</h3><p>The cache coursework that led to a real chip, plus a square-table multiplier.</p>
-            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Physical implementation and STA</span><strong>+0.973 ns setup slack on the 16nm cache</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a></div>
+            <div class="card-bottom"><div class="result-detail"><span class="result-kind">Physical implementation and STA</span><strong>+0.973 ns setup slack on the 16nm cache</strong></div><span class="card-arrow" aria-hidden="true">↗︎</span></div></div></a></div>
   </section>
   <section class="about-band" id="about" aria-labelledby="about-heading">
     <div class="wrap home-section about-story">
       <div>
         <h2 id="about-heading">A Little About Me</h2>
-        <p class="about-lead">I’m from Taiwan and currently studying Electrical &amp; Computer Engineering at UCLA. My interest in hardware began at National Central University, when I built an interactive <a href="fpga-game/">game in Verilog</a> and saw what logic could do on a screen.</p>
+        <p class="about-lead">I’m from Taiwan and currently studying Electrical &amp; Computer Engineering at UCLA. My interest in hardware design grew during my undergraduate research at National Central University, where I co-designed a <a href="dnn-accelerator/">configurable DNN accelerator with distributed SRAMs</a> and explored how architecture and dataflow affect hardware efficiency.</p>
         <p>Since then, I’ve worked on AI accelerators, industrial verification and chip implementation. I’m especially interested in how design decisions hold up when they meet real timing, area and hardware constraints.</p>
       </div>
       <div class="about-path">
         <h3>From Coursework to Silicon</h3>
         <p>I went from designing caches in coursework to helping bring up and test a fabricated cache chip. Explore how these projects developed over time.</p>
-        <a href="timeline/" class="text-link">Full project timeline <span aria-hidden="true">↗</span></a>
+        <a href="timeline/" class="text-link">Full project timeline <span aria-hidden="true">↗︎</span></a>
       </div>
     </div>
   </section>
   <section class="wrap home-section contact-section" id="contact">
     <h2>Let’s Talk Hardware.</h2>
     <p>Interested in digital IC design, ASIC implementation or AI hardware? I’d love to hear what you’re working on and discuss engineering problems, research or opportunities.</p>
-    <div class="contact-links"><a class="action primary" href="mailto:peiyu0922@g.ucla.edu">Email me ↗</a><a class="action secondary" href="https://www.linkedin.com/in/peiyu-xie">LinkedIn ↗</a><a class="action secondary" href="https://github.com/peiyu-xie/">GitHub ↗</a></div>
+    <div class="contact-links"><a class="action primary" href="mailto:peiyu0922@g.ucla.edu">peiyu0922@g.ucla.edu <span aria-hidden="true">↗︎</span></a><a class="action secondary" href="https://www.linkedin.com/in/peiyu-xie">LinkedIn ↗︎</a><a class="action secondary" href="https://github.com/peiyu-xie/">GitHub ↗︎</a></div>
   </section>
 </main>
 <footer class="home-footer"><div class="wrap"><span>Pei-yu Xie</span><a href="timeline/">Timeline</a><a href="assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a><a class="back-top" href="#">Back to top ↑</a></div></footer>

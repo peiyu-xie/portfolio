@@ -227,7 +227,7 @@ def format_headings(body):
 
 def shell(title, desc, body, up, field, on, scripts="", page_class=None):
     title = title_case(title)
-    body = format_headings(body)
+    body = format_headings(body).replace("↗", "↗︎")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -488,8 +488,8 @@ def index():
             classes += " die-card"
         visual = ""
         if slug in FEATURED:
-            # The homepage hero already shows the die. Show its real test board here instead.
-            picture = ('<img src="assets/img/bench-pcb.webp" width="1000" height="1333" loading="lazy" alt="Fabricated cache chip mounted on its custom test PCB with jumper wires">'
+            # Show the fabricated die once on the homepage; bench photos live in the case study.
+            picture = ('<img src="assets/img/die.webp" width="1400" height="1377" loading="lazy" alt="Microscope photograph of the fabricated 180nm cache die and its gold bond pads">'
                        if slug == "cache-bist" else utilization(True) if slug == "dnn-accelerator" else
                        budget([("Clock to adder input",.13),("Third-stage adder",.58),("Cancellation and output logic",.24),("Output delay",.60),("Clock uncertainty",.10),("Setup slack",.35)], True))
             visual = f'<div class="card-art" style="--f:{art_bg};--o:{art_fg}">{picture}</div>'

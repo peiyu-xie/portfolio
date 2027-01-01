@@ -994,3 +994,18 @@ button {font-family:"IBM Plex Sans",Arial,sans-serif}
   .bench-story img {max-height:280px}
   .contact-links a {flex:1 1 125px}
 }
+
+/* Compact, work-first landing: the cache die is shown on its project card only. */
+.home-page .home-hero {grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,70px)}
+.home-page .home-hero .hero-description {margin-top:0}
+.home-page .hero-details {min-width:0}
+.home-page .contact-links a[href^="mailto:"] {overflow-wrap:anywhere}
+@media(max-width:800px) {
+  .home-page .home-hero {grid-template-columns:minmax(0,1fr);gap:18px}
+}
+@media(max-width:600px) {
+  .home-page .home-main #projects .section-heading {flex-direction:column;align-items:flex-start;gap:5px}
+  .home-page .home-main #projects .section-heading .text-link {white-space:nowrap;max-width:none;min-height:40px}
+  .home-page .featured-grid .die-card .card-art {height:215px;min-height:215px;flex-basis:215px}
+  .home-page .contact-links a[href^="mailto:"] {flex-basis:100%}
+}
