@@ -13,7 +13,7 @@ SITE_JS_VERSION = hashlib.sha256((ROOT / "assets/site.js").read_bytes()).hexdige
 GH = "https://github.com/peiyu-xie/"
 LI = "https://www.linkedin.com/in/peiyu-xie"
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-        '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">')
+        '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=IBM+Plex+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">')
 
 # slug, title, one line, card line, card number, meta, field colour, text colour, public repo or None, demo?
 PAGES = [
@@ -184,7 +184,47 @@ def nums(rows):
 
 
 # ---------------------------------------------------------------- pages
+# Format displayed titles, not technical prose, values, or HTML attributes.
+# Keep standard English title case and the exact spelling of names and units.
+_TITLE_TOKEN = re.compile(r"<[^>]+>|&(?:#[0-9]+|#x[0-9a-fA-F]+|[a-zA-Z]+);|[\wµμ]+(?:[’'-][\wµμ]+)*")
+_TITLE_MINOR = frozenset("a an the and as at but by for in nor of on or per so to up via vs with yet".split())
+_TITLE_UNITS = frozenset("nm ns ps µs μs ms us s mW µW μW mV µV μV dB dBc MHz GHz kHz Hz µm μm".split())
+_TITLE_NAMES = frozenset(("Pei-yu", "Shu-Wei", "Chi-yu", "Shu-yu", "AIoT", "MediaTek"))
+
+def title_case(markup):
+    words = [m for m in _TITLE_TOKEN.finditer(markup)
+             if not m.group().startswith(("<", "&"))]
+    if not words:
+        return markup
+    result, pos = [], 0
+    for i, m in enumerate(words):
+        word = m.group()
+        # Capitalize first/last words, major words, and words after a subtitle separator.
+        boundary = i == 0 or i == len(words) - 1 or bool(
+            re.search(r"[:|—]\s*$", markup[words[i-1].end():m.start()]))
+        if word not in _TITLE_NAMES and word not in _TITLE_UNITS and not word[0].isdigit():
+            parts = word.split("-")
+            for j, part in enumerate(parts):
+                if part and (part.lower() not in _TITLE_MINOR or boundary or len(parts) > 1):
+                    parts[j] = part[0].upper() + part[1:]
+            word = "-".join(parts)
+        result.extend((markup[pos:m.start()], word))
+        pos = m.end()
+    return "".join(result) + markup[pos:]
+
+
+def format_headings(body):
+    def change(m):
+        # The timeline summary contains an entry count, not a title.
+        if "timeline-summary" in m.group(1):
+            return m.group()
+        return m.group(1) + title_case(m.group(3)) + m.group(4)
+    return re.sub(r"(<(h[1-6]|summary)\b[^>]*>)(.*?)(</\2>)", change, body, flags=re.S)
+
+
 def shell(title, desc, body, up, field, on, scripts=""):
+    title = title_case(title)
+    body = format_headings(body)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -307,7 +347,7 @@ def project(i, p):
 <div class="hero"><div class="wrap"><div><h1>{p['title']}</h1><p>{p['line']}</p><p class="meta">{p['meta']}</p>{facts}{btn}{note}</div>
 <div class="art{' photo' if p['slug'] == 'cache-bist' else ''}" style="--f:{art_bg};--o:{art_fg}">{art(p['slug'], up)}</div></div></div></header>
 <main id="main">{overview}{evidence}</main>
-<nav class="next" aria-label="Other pages"><a rel="prev" href="../{prev['slug']}/" style="--f:{prev['f']};--o:{prev['o']}"><span>Previous</span>{prev['short']}</a><a rel="next" href="../{nxt['slug']}/" style="--f:{nxt['f']};--o:{nxt['o']}"><span>Next</span>{nxt['short']}</a></nav>
+<nav class="next" aria-label="Other pages"><a rel="prev" href="../{prev['slug']}/" style="--f:{prev['f']};--o:{prev['o']}"><span>Previous</span>{title_case(prev['short'])}</a><a rel="next" href="../{nxt['slug']}/" style="--f:{nxt['f']};--o:{nxt['o']}"><span>Next</span>{title_case(nxt['short'])}</a></nav>
 <footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#internships">Internships</a><a href="../#projects">Projects</a><a href="../#timeline">Timeline</a><a href="../assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a><span class="keys">Left and right arrow keys move between pages.</span></div></footer>"""
     s = f'<script src="{up}assets/models.js"></script><script src="{up}assets/site.js?v={SITE_JS_VERSION}"></script>' + (f'<script src="{up}assets/demos.js"></script>' if "data-demo" in body else "")
     out = ROOT / p["slug"]

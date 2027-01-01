@@ -148,14 +148,14 @@ footer{padding:28px 0 40px;font-size:16px;color:var(--soft)}footer .wrap{display
   --radius: 11px;
 }
 body {font-family:Inter,Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.65}
-h1,h2,h3 {font-family:Inter,Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em}
+h1,h2,h3,h4,h5,h6 {font-family:"IBM Plex Sans",Inter,Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em;font-weight:600}
 .wrap {max-width:1280px;padding-inline:clamp(20px,4vw,64px)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
 .top {background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
 .top .wrap {display:grid;grid-template-columns:auto 1fr auto;gap:32px;min-height:76px}
 .top nav a {padding:0;min-height:44px;display:inline-flex;align-items:center}
 .top nav a:hover {color:var(--accent);text-decoration:none}
-.top .nav-brand {font-size:21px;font-weight:800;letter-spacing:-.04em;white-space:nowrap;margin:0}
+.top .nav-brand {font-family:"IBM Plex Sans",Inter,Archivo,sans-serif;font-size:21px;font-weight:800;letter-spacing:-.04em;white-space:nowrap;margin:0}
 .brand-accent {color:var(--accent)}
 .nav-links {display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,38px)}
 .top nav .nav-links a {margin:0;font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap}
@@ -183,7 +183,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible {o
 .feature-stage img {width:min(88%,296px);max-height:310px;object-fit:contain;border-radius:9px;box-shadow:0 8px 18px #0003;outline:1px solid #ac947d77;outline-offset:5px}
 .feature-top {position:absolute;top:15px;left:19px;right:19px;display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:600;color:#d9c6b6}
 .feature-caption {padding:19px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.feature-caption strong {font-size:16px;letter-spacing:-.02em;line-height:1.35;display:block;font-weight:650}
+.feature-caption strong {font-family:"IBM Plex Sans",Inter,Archivo,sans-serif;font-size:16px;letter-spacing:-.02em;line-height:1.35;display:block;font-weight:650}
 .feature-caption div span {display:block;color:var(--soft);font-size:13px;margin-top:3px}
 .feature-arrow {font-size:22px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--copper-tint);color:var(--accent-dark);flex-shrink:0}
 .results-strip {background:#fff;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--radius);padding:22px 0;box-shadow:0 12px 30px -27px #182d5966}
@@ -611,7 +611,7 @@ footer a:hover {text-decoration:underline;color:var(--accent)}
 .project-page .case-evidence {background:var(--surface);padding-block:clamp(38px,5.5vw,66px)}
 .case-evidence-list {display:grid;gap:12px}
 .case-evidence-detail {min-width:0;margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
-.case-evidence-detail > summary {list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--ink);min-height:61px;padding:15px clamp(17px,2.5vw,27px);font-size:clamp(16px,1.7vw,19px);line-height:1.4;font-weight:650;cursor:pointer}
+.case-evidence-detail > summary {font-family:"IBM Plex Sans",Inter,Archivo,sans-serif;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--ink);min-height:61px;padding:15px clamp(17px,2.5vw,27px);font-size:clamp(16px,1.7vw,19px);line-height:1.4;font-weight:650;cursor:pointer}
 .case-evidence-detail > summary::-webkit-details-marker {display:none}
 .case-evidence-detail > summary:hover {color:var(--accent)}
 .case-evidence-detail > summary:focus-visible {outline:3px solid var(--accent);outline-offset:3px;border-radius:14px}
@@ -650,3 +650,12 @@ footer a:hover {text-decoration:underline;color:var(--accent)}
 @media(min-width:901px) {
   .case-overview-brief .case-overview-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
 }
+
+/* IBM Plex Sans adds a precise editorial voice; Inter remains the body face. */
+h1,h2,h3,h4,h5,h6,
+.home-main .section-heading h2,.about-intro h2,.about-grid h2,
+.contact-panel h2,.hero-copy h1,.project-page .hero h1,
+.case-overview-block h3,.feature-caption strong,.card-content h3,.research-card h3,
+.subsection-title,.education-item h3,.skill-groups h3,.timeline li h3,.about-conversation h3,
+.case-evidence-detail > summary {font-weight:600;letter-spacing:-.025em}
+.top .nav-brand {font-weight:700;letter-spacing:-.025em}
