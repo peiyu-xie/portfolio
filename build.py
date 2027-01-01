@@ -194,7 +194,7 @@ def shell(title, desc, body, up, field, on, scripts=""):
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta name="theme-color" content="{field if field[0] == "#" else "#ffffff"}">
+<meta name="theme-color" content="#f8f6f2">
 <link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml">
 {FONT}
 <link rel="stylesheet" href="{up}assets/style.css?v={CSS_VERSION}">
@@ -302,9 +302,10 @@ def project(i, p):
     facts = f'<div class="case-facts case-hero-result"><p><strong>{html.escape(result)}</strong></p><p>{html.escape(validation)}</p></div>'
     overview = case_overview(p["slug"], contribution, validation)
     evidence = project_evidence(p["slug"], ns["BODY"])
+    _, _, art_bg, art_fg = CARD_INFO[p["slug"]]
     body = f"""<header>{nav(up)}
 <div class="hero"><div class="wrap"><div><h1>{p['title']}</h1><p>{p['line']}</p><p class="meta">{p['meta']}</p>{facts}{btn}{note}</div>
-<div class="art{' photo' if p['slug'] == 'cache-bist' else ''}">{art(p['slug'], up)}</div></div></div></header>
+<div class="art{' photo' if p['slug'] == 'cache-bist' else ''}" style="--f:{art_bg};--o:{art_fg}">{art(p['slug'], up)}</div></div></div></header>
 <main id="main">{overview}{evidence}</main>
 <nav class="next" aria-label="Other pages"><a rel="prev" href="../{prev['slug']}/" style="--f:{prev['f']};--o:{prev['o']}"><span>Previous</span>{prev['short']}</a><a rel="next" href="../{nxt['slug']}/" style="--f:{nxt['f']};--o:{nxt['o']}"><span>Next</span>{nxt['short']}</a></nav>
 <footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#internships">Internships</a><a href="../#projects">Projects</a><a href="../#timeline">Timeline</a><a href="../assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a><span class="keys">Left and right arrow keys move between pages.</span></div></footer>"""
@@ -316,17 +317,17 @@ def project(i, p):
 
 # Homepage dates are sourced from project write-ups and the supplied CV.
 CARD_INFO = {
-    "cache-bist": ("Silicon tapeout", "Feb 2026–present", "#263755", "#ffffff"),
-    "mash-modulator": ("Digital IC", "Dec 2025", "#313d9e", "#ffffff"),
-    "ai-on-chip": ("AI hardware", "Fall 2026", "#414575", "#ffffff"),
-    "dnn-accelerator": ("AI accelerator", "Jun 2023–Jun 2024", "#344964", "#ffffff"),
-    "pll": ("Mixed-signal IC", "Winter 2026", "#e7e9ff", "#243470"),
-    "sdr-link": ("Communications", "Spring 2026", "#215a69", "#fff"),
-    "ic-lab": ("RTL design", "Oct 2026", "#e5e9f9", "#253f74"),
-    "fpga-game": ("FPGA", "May 2023", "#a6b9df", "#14234a"),
-    "rtl-labs": ("VLSI & RTL", "Through 2025", "#293d64", "#fff"),
-    "axi-traffic": ("AXI4 · RTL verification", "Jun–Sep 2026", "#4b48a0", "#fff"),
-    "test-automation": ("Firmware verification · Automation", "Jul 2024–Jun 2025", "#e0efec", "#194e45"),
+    "cache-bist": ("Silicon tapeout", "Feb 2026–present", "#292a2b", "#f8f6f2"),
+    "mash-modulator": ("Digital IC", "Dec 2025", "#343434", "#e5b792"),
+    "ai-on-chip": ("AI hardware", "Fall 2026", "#e8e1d7", "#635044"),
+    "dnn-accelerator": ("AI accelerator", "Jun 2023–Jun 2024", "#3c3531", "#f4e6d7"),
+    "pll": ("Mixed-signal IC", "Winter 2026", "#ede7df", "#443a34"),
+    "sdr-link": ("Communications", "Spring 2026", "#e5ded4", "#493f39"),
+    "ic-lab": ("RTL design", "Oct 2026", "#e8e1d7", "#665447"),
+    "fpga-game": ("FPGA", "May 2023", "#e8e1d7", "#443a34"),
+    "rtl-labs": ("VLSI & RTL", "Through 2025", "#333333", "#e2d2c0"),
+    "axi-traffic": ("AXI4 · RTL verification", "Jun–Sep 2026", "#333333", "#f4e6d7"),
+    "test-automation": ("Firmware verification · Automation", "Jul 2024–Jun 2025", "#ede7df", "#514139"),
 }
 FEATURED = ["cache-bist", "mash-modulator", "dnn-accelerator"]
 PROJECT_ORDER = FEATURED + ["ai-on-chip", "pll", "sdr-link", "ic-lab", "fpga-game", "rtl-labs"]
