@@ -17,47 +17,47 @@ FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 
 # slug, title, one line, card line, card number, meta, field colour, text colour, public repo or None, demo?
 PAGES = [
-    dict(slug="axi-traffic", work=True, title="Traffic on demand for a memory interconnect", short="MediaTek: AXI4 traffic generator",
+    dict(slug="axi-traffic", work=True, title="AXI4 Traffic Generator for Memory Interconnects", short="MediaTek: AXI4 traffic generator",
          line="A configurable AXI4 master in Verilog that imitates memory access patterns, so that interconnect bandwidth and latency can be measured.",
          card="A bus master whose traffic you control, for measuring bandwidth and latency.", num="Random, sequential and burst traffic in Verilog",
          meta="Digital Design Intern, MediaTek, Hsinchu, Taiwan. June to September 2026.", f="#4a2394", o="#fff", repo=None, demo="axi", note=""),
-    dict(slug="test-automation", work=True, title="Motor-drive tests that run overnight", short="Delta: test automation",
+    dict(slug="test-automation", work=True, title="Python Test Automation for Motor Drives", short="Delta: test automation",
          line="A Python tool that runs firmware tests from an Excel sheet, checks every reading against its limits and writes the report.",
          card="Firmware tests for motor drives, run from an Excel sheet by Python.", num="About 50% less test time",
          meta="Hardware Intern, Delta Electronics, Industrial Automation Business Group, Taiwan. July 2024 to June 2025.", f="#9fe0c6", o="#10231c", repo=None, demo="bench", note=""),
-    dict(slug="cache-bist", title="A cache that tests itself, taped out in 180nm", short="180nm cache tapeout",
+    dict(slug="cache-bist", title="180nm Fully Associative Cache with BIST", short="180nm cache tapeout",
          line="A 32-entry fully associative cache with built-in self-test, taken from RTL to a fabricated chip and then measured on a tester we built.",
          card="Fully associative cache with built-in self-test, from RTL to measured silicon.", num="Self-test passes at 125 MHz; the target was 100",
          meta="UCLA tapeout course sequence, 2026. With <span class=nb>Shu-Wei Chen</span>.", f="#3a1c0a", o="#fff", repo="ucla-209-cache-bist", demo="bist"),
-    dict(slug="mash-modulator", title="A delta-sigma modulator at 500 MHz in 16nm", short="16nm delta-sigma modulator",
+    dict(slug="mash-modulator", title="16nm MASH 1-1-1 Delta-Sigma Modulator", short="16nm delta-sigma modulator",
          line="A third-order MASH 1-1-1 modulator that lets a PLL divide by a fraction, synthesized in a 16nm FinFET library.",
          card="Third-order MASH 1-1-1 divider control for a fractional-N PLL.", num="500 MHz, 173 µm²",
          meta="UCLA M216A, Design of VLSI Circuits and Systems, fall 2025.", f="#2a34c9", o="#fff", repo="ucla-216a-mash111-dsm", demo="mash"),
-    dict(slug="ai-on-chip", title="Fewer bits, less memory: three studies in efficient AI", short="Efficient AI on chip",
+    dict(slug="ai-on-chip", title="Low-Precision AI Hardware and Attention", short="Efficient AI on chip",
          line="One set of weights that runs at 8 or 4 bits, a dataflow model of a 4-bit accelerator, and sliding-window attention in an LLM simulator.",
          card="Low-precision training, accelerator dataflow, and LLM attention cost.", num="1.56x faster decode per token (modeled)",
          meta="UCLA EC ENGR 201C, AI on Chip, fall 2026. Attention study with <span class=nb>Chi-yu Chen</span>.", f="#a81c63", o="#fff", repo=None, demo="mx"),
-    dict(slug="sdr-link", title="A digital radio link, built one block at a time", short="Software-defined radio link",
+    dict(slug="sdr-link", title="Software-Defined Radio Link", short="Software-defined radio link",
          line="From a single tone to OFDM on real ADALM-Pluto radios: pulse shaping, synchronization, channel estimation and equalization in Python.",
          card="Synchronization, equalization and OFDM on real radios, in Python.", num="54% symbol errors, down to zero in the capture",
          meta="UCLA EC ENGR 230B, Digital Communication Systems, spring 2026.", f="#00606e", o="#fff", repo="ucla-230b-sdr-comm-labs", demo=None),
-    dict(slug="dnn-accelerator", title="A DNN accelerator that keeps its PEs busy", short="DNN accelerator",
+    dict(slug="dnn-accelerator", title="Configurable DNN Accelerator with Distributed SRAMs", short="DNN accelerator",
          line="Small SRAMs spread through the array replace one global buffer, so depthwise convolution can use every column of processing elements.",
          card="Distributed SRAM buffers that keep the array busy on depthwise layers.", num="Every column active on depthwise, up from one",
          meta="AIoT Lab, National Central University, Jun 2023 to Jun 2024. With <span class=nb>Shu-yu Chou</span>, advised by Prof. Jin-Fu Li.", f="#b83c0c", o="#fff", repo="cnn-accelerator-distributed-srams", demo="dnn"),
-    dict(slug="pll", title="A 3 GHz PLL for a wireline transmitter", short="3 GHz PLL",
+    dict(slug="pll", title="3 GHz Charge-Pump PLL for a Wireline Transmitter", short="3 GHz PLL",
          line="A transistor-level charge-pump PLL that supplies the serializer clocks, designed and simulated at 1.8 V.",
          card="Transistor-level charge-pump PLL for a serializer.", num="Locks at 3.03 GHz, spur at −47 dBc",
          meta="UCLA EC ENGR 215E, Signaling and Synchronization, winter 2026. With <span class=nb>Shu-Wei Chen</span>.", f="#ffd21f", o="#17171a", repo=None, demo="pll"),
-    dict(slug="ic-lab", title="Tetris, baseball and a snack shop in 16nm", short="IC Lab designs",
+    dict(slug="ic-lab", title="16nm RTL Designs: Tetris, Baseball, and Snack Shop", short="IC Lab designs",
          line="Three compact Verilog designs, synthesized in 16nm. The Tetris engine places a piece, clears rows and keeps score in a single clock cycle.",
          card="A Tetris engine, a baseball scorekeeper and a card checker.", num="One Tetris piece per clock cycle",
          meta="Self-study, October 2026. Exercises from the IC Lab course at National Yang Ming Chiao Tung University.", f="#ffb3c9", o="#2a0c18", repo=None, demo="tetris"),
-    dict(slug="fpga-game", title="A slingshot game made only of logic gates", short="FPGA slingshot game",
+    dict(slug="fpga-game", title="FPGA Slingshot Game", short="FPGA slingshot game",
          line="An Angry Birds-style game in Verilog on an Artix-7 FPGA. No processor and no software: state machines, collision logic and a VGA controller.",
          card="Playable on a VGA monitor, with no processor inside.", num="About 780 lines of my own Verilog",
          meta="Digital System Design and Implementation, National Central University, May 2023. Project partner: <span class=nb>Po-lin Chen</span>.", f="#99aadd", o="#14161f", repo="angry-bird-fpga", demo="game"),
-    dict(slug="rtl-labs", title="Where the tapeout started: RTL and VLSI labs", short="RTL and VLSI labs",
+    dict(slug="rtl-labs", title="RTL and VLSI Labs", short="RTL and VLSI labs",
          line="Eight lab assignments, from LED patterns on an FPGA to a 16nm cache whose next version was fabricated.",
          card="From LED patterns to the cache that became a chip.", num="Eight labs, 180nm to 16nm",
          meta="National Central University. Digital System Design, and VLSI System Design (2025).", f="#0b6b3a", o="#fff", repo=None, demo="labs"),
@@ -101,7 +101,9 @@ def art(slug, up):
             return c + f'<text x="{ox}" y="306" {t}>{name}</text>'
         return svg(530, 325, tri(10, 99, "Global layer: reads everything") + tri(285, 4, "Local layer: last few tokens"), "Two attention patterns. A global layer reads all earlier tokens, a local layer reads only a narrow window")
     if slug == "sdr-link":
-        return svg(530, 320, f'<rect x="1" y="1" width="252" height="252" fill="none" stroke="currentColor" stroke-width="2"/><rect x="277" y="1" width="252" height="252" fill="none" stroke="currentColor" stroke-width="2"/><image href="{up}assets/img/art-single.png" x="2" y="2" width="250" height="250"/><image href="{up}assets/img/art-multi.png" x="278" y="2" width="250" height="250"/><text x="0" y="280" {t}>One-tap equalizer</text><text x="0" y="303" {t}>54% symbol errors</text><text x="277" y="280" {t}>Multi-tap equalizer</text><text x="277" y="303" {t}>No symbol errors</text>', "Two measured 16-QAM constellations at 60 MHz sampling: a scattered cloud with a one-tap equalizer and sixteen clean clusters with a multi-tap equalizer")
+        # Use an actual result, not a reduced/cropped plot embedded in an SVG.
+        file = f"{up}assets/img/sdr-60m-multi.png"
+        return f'<figure class="radio-hero-figure"><a href="{file}" target="_blank" rel="noopener" aria-label="Open original 60 MHz multi-tap constellation"><img src="{file}" width="800" height="800" alt="Measured 16-QAM constellation at 60 MHz after multi-tap equalization"></a><figcaption>Measured constellation, 60 MHz sampling · multi-tap equalization. <a href="{file}" target="_blank" rel="noopener">View original ↗</a></figcaption></figure>'
     if slug == "dnn-accelerator":
         b = ""
         for u in range(2):
@@ -345,7 +347,7 @@ def project(i, p):
     _, _, art_bg, art_fg = CARD_INFO[p["slug"]]
     body = f"""<header>{nav(up)}
 <div class="hero"><div class="wrap"><div><h1>{p['title']}</h1><p>{p['line']}</p><p class="meta">{p['meta']}</p>{facts}{btn}{note}</div>
-<div class="art{' photo' if p['slug'] == 'cache-bist' else ''}" style="--f:{art_bg};--o:{art_fg}">{art(p['slug'], up)}</div></div></div></header>
+<div class="art{' photo' if p['slug'] == 'cache-bist' else ' plot' if p['slug'] == 'sdr-link' else ''}" style="--f:{art_bg};--o:{art_fg}">{art(p['slug'], up)}</div></div></div></header>
 <main id="main">{overview}{evidence}</main>
 <nav class="next" aria-label="Other pages"><a rel="prev" href="../{prev['slug']}/" style="--f:{prev['f']};--o:{prev['o']}"><span>Previous</span>{title_case(prev['short'])}</a><a rel="next" href="../{nxt['slug']}/" style="--f:{nxt['f']};--o:{nxt['o']}"><span>Next</span>{title_case(nxt['short'])}</a></nav>
 <footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#internships">Internships</a><a href="../#projects">Projects</a><a href="../#timeline">Timeline</a><a href="../assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a><span class="keys">Left and right arrow keys move between pages.</span></div></footer>"""
@@ -472,8 +474,7 @@ def index():
     }
     def card(slug):
         p = by_slug[slug]
-        kind, date, f, o = CARD_INFO[slug]
-        picture = art(slug, "")
+        kind, date, _, _ = CARD_INFO[slug]
         title, contribution, result, validation = RECRUITER_INFO[slug]
         classes = "project-card"
         if p.get("work"):
@@ -482,8 +483,7 @@ def index():
             classes += " featured-card"
         if slug == "cache-bist":
             classes += " die-card"
-        return f'''<a class="{classes}" href="{slug}/" style="--f:{f};--o:{o}">
-            <div class="card-art">{picture}</div>
+        return f'''<a class="{classes}" href="{slug}/">
             <div class="card-content"><div class="card-meta"><span>{kind}</span><span>{date}</span></div>
             <h3>{html.escape(title)}</h3><p>{html.escape(summaries[slug])}</p>
             <div class="card-bottom"><div class="result-detail"><span class="result-kind">{html.escape(validation)}</span><strong>{html.escape(result)}</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a>'''

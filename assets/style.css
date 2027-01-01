@@ -659,3 +659,110 @@ h1,h2,h3,h4,h5,h6,
 .subsection-title,.education-item h3,.skill-groups h3,.timeline li h3,.about-conversation h3,
 .case-evidence-detail > summary {font-weight:600;letter-spacing:-.025em}
 .top .nav-brand {font-weight:700;letter-spacing:-.025em}
+
+/* Personal engineering portfolio: open, document-like layouts, no decorative cards. */
+.home-page > .top {border-bottom:1px solid var(--line)}
+.home-page .wrap {max-width:1160px}
+.home-page .home-hero {grid-template-columns:minmax(0,1.24fr) minmax(0,.76fr);gap:clamp(28px,5vw,72px);padding-block:clamp(42px,5.5vw,80px)}
+.home-page .hero-copy h1 {font-size:clamp(44px,5.8vw,72px);letter-spacing:-.045em;line-height:1.04}
+.home-page .eyebrow {font-size:13px;margin-bottom:15px;letter-spacing:0;color:var(--soft)}
+.home-page .hero-role {max-width:unset;color:var(--accent-dark);font-weight:600}
+.home-page .home-hero .hero-description {max-width:55ch}
+.home-page .home-actions .action,.home-page .top nav .nav-cv {border-radius:3px}
+.home-page .hero-feature {border:0;border-radius:0;box-shadow:none;background:transparent}
+.home-page .hero-feature:hover {box-shadow:none}
+.home-page .feature-stage {min-height:0;padding:clamp(21px,3vw,32px);border-radius:2px}
+.home-page .feature-stage img {width:min(100%,335px);max-height:none;border-radius:2px;box-shadow:none;outline-offset:3px}
+.home-page .feature-caption {padding:13px 0 0;border-bottom:0;align-items:start}
+.home-page .feature-caption strong {font-size:17px}
+.home-page .feature-arrow {background:transparent;border-radius:0;width:auto;height:auto;font-size:21px}
+.home-page .hero-feature:hover .feature-caption strong {text-decoration:underline;text-underline-offset:.15em}
+.home-page .hero-feature:hover .feature-stage img {transform:none}
+.home-page .home-main > section {background:transparent;border-top:1px solid var(--line)}
+.home-page .home-main > #internships {border-top:0}
+.home-page .home-main .research-band {border-bottom:0!important}
+.home-page .home-main .home-section {padding-block:clamp(36px,5vw,58px)}
+.home-page .home-main .section-heading {margin-bottom:23px}
+.home-page .home-main .section-heading h2,.home-page .about-intro h2 {font-size:clamp(29px,3.2vw,41px);letter-spacing:-.035em}
+.home-page .home-main .section-heading p {font-size:15px}
+.home-page .project-grid,.home-page .work-grid,.home-page .research-grid {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:0}
+.home-page .home-main .project-card,
+.home-page .home-main .featured-grid .featured-card:not(.die-card),
+.home-page .home-main .featured-grid .die-card {display:block;grid-column:auto;grid-row:auto;min-height:0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;overflow:visible;transition:background .15s}
+.home-page .home-main .project-card:hover {background:#eae3d940;transform:none;box-shadow:none;border-color:var(--line)}
+.home-page .home-main .project-card:hover h3 {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.home-page .home-main .project-card .card-content,
+.home-page .home-main .featured-grid .featured-card:not(.die-card) .card-content {
+  display:grid;grid-template-columns:minmax(115px,.85fr) minmax(0,2.1fr) minmax(125px,1.15fr);
+  grid-template-rows:auto 1fr;column-gap:clamp(18px,3vw,38px);row-gap:5px;padding:21px 0;
+}
+.home-page .home-main .project-card .card-meta {grid-column:1;grid-row:1/3;display:flex;flex-direction:column;justify-content:flex-start;gap:5px;margin:0;font-size:13px;font-weight:500;padding-right:8px}
+.home-page .home-main .project-card .card-meta span:first-child {font-size:13px;font-weight:600;color:var(--accent-dark)}
+.home-page .home-main .project-card .card-content h3 {grid-column:2;grid-row:1;align-self:start;font-size:clamp(20px,2vw,24px);line-height:1.22;letter-spacing:-.025em}
+.home-page .home-main .project-card .card-content p {grid-column:2;grid-row:2;margin:0;line-height:1.55}
+.home-page .home-main .project-card .card-bottom {grid-column:3;grid-row:1/3;align-self:start;margin:0;border:0;padding:0;align-items:start}
+.home-page .home-main .project-card .card-bottom strong {font-weight:550;line-height:1.45}
+.home-page .home-main .project-card .card-bottom .card-arrow {margin-top:2px}
+.home-page .home-main .more-projects {margin-top:34px}
+.home-page .home-main .more-projects .project-grid {gap:0}
+.home-page .research-card {display:grid;grid-template-columns:minmax(140px,.65fr) minmax(0,2.2fr);column-gap:clamp(20px,4vw,46px);row-gap:5px;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:23px 0}
+.home-page .research-meta {grid-column:1;grid-row:1/5;display:flex;flex-direction:column;align-items:start;justify-content:start;margin:0;font-size:13px;gap:5px}
+.home-page .research-card h3,.home-page .research-advisor,.home-page .research-details,.home-page .research-link {grid-column:2;margin:0}
+.home-page .research-card h3 {font-size:clamp(20px,2vw,25px)}
+.home-page .research-details {gap:6px;margin-top:8px}
+.home-page .research-link {padding-top:7px}
+.home-page .about-conversation {border:0;border-left:1px solid var(--line);border-radius:0;padding:0 0 0 24px;background:transparent}
+.home-page .contact-panel {background:transparent;color:var(--ink);padding:0;border:0;border-radius:0;box-shadow:none}
+.home-page .contact-panel h2 {color:var(--ink)}
+.home-page .contact-panel p {color:var(--soft)}
+.home-page .contact-panel .action.primary {background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.home-page .contact-panel .action.primary:hover {background:#463831;border-color:#463831}
+.home-page .contact-panel .action.secondary {color:var(--accent-dark);border-color:var(--accent)}
+.home-page .contact-panel .action.secondary:hover {background:var(--copper-tint);border-color:var(--accent-dark)}
+.home-page .contact-section {padding-block:clamp(32px,5vw,58px)!important}
+.project-page .hero .art {border-radius:3px;box-shadow:none}
+.project-page .hero .art.plot {padding:0;background:var(--paper);border:1px solid var(--line)}
+.project-page .hero .art.plot .radio-hero-figure {width:100%;color:var(--ink);padding:0}
+.radio-hero-figure img {width:100%;height:auto;max-width:800px;margin-inline:auto}
+.radio-hero-figure figcaption {padding:10px 15px 14px;margin:0;color:var(--soft);font-size:14px}
+.project-page .case-evidence-detail,.project-page .case-evidence-disclosure .case-evidence-detail {border-radius:3px}
+.project-page .hero .btns a {border-radius:3px}
+.sdr-figure {margin:0;min-width:0}
+.sdr-figure-image {display:block;width:100%;border:1px solid var(--line);background:#fff}
+.sdr-figure-image img {display:block;width:auto;max-width:100%;height:auto;margin-inline:auto;border-radius:0}
+.project-page .sdr-figure-image img,.project-page .hero .art.plot img {border-radius:0}
+.sdr-figure figcaption {font-size:15px;line-height:1.5;margin-top:9px;max-width:none}
+.sdr-figure figcaption .figure-original,.radio-hero-figure figcaption a {display:inline-block;color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.sdr-baseline {max-width:650px;margin:0 auto 26px}
+.sdr-comparison {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.sdr-large-plots {display:grid;gap:30px;max-width:1000px;margin-inline:auto}
+.sdr-large-plots .sdr-figure-image {display:block}
+@media(max-width:800px) {
+  .home-page .home-hero {grid-template-columns:minmax(0,1fr);gap:24px}
+  .home-page .hero-feature {max-width:520px}
+  .home-page .hero-copy h1 {font-size:clamp(42px,8vw,60px)}
+  .home-page .home-main .project-card .card-content,
+  .home-page .home-main .featured-grid .featured-card:not(.die-card) .card-content {grid-template-columns:minmax(100px,.65fr) minmax(0,1.8fr);grid-template-rows:auto auto auto}
+  .home-page .home-main .project-card .card-meta {grid-column:1;grid-row:1/4}
+  .home-page .home-main .project-card .card-bottom {grid-column:2;grid-row:3;padding-top:7px}
+  .home-page .research-card {grid-template-columns:minmax(105px,.65fr) minmax(0,1.8fr)}
+  .home-page .about-conversation {border-left:0;border-top:1px solid var(--line);padding:18px 0 0}
+  .sdr-comparison {grid-template-columns:minmax(0,1fr);gap:25px;max-width:800px;margin-inline:auto}
+}
+@media(max-width:540px) {
+  .home-page .home-hero {padding-block:33px 25px}
+  .home-page .hero-copy h1 {font-size:clamp(38px,10vw,50px)}
+  .home-page .home-main .section-heading {margin-bottom:16px}
+  .home-page .home-main .project-card .card-content,
+  .home-page .home-main .featured-grid .featured-card:not(.die-card) .card-content {
+    display:flex;flex-direction:column;gap:7px;padding:18px 0;
+  }
+  .home-page .home-main .project-card .card-meta {flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;padding:0;margin-bottom:3px}
+  .home-page .home-main .project-card .card-content h3 {font-size:21px}
+  .home-page .home-main .project-card .card-bottom {align-self:stretch;padding-top:6px}
+  .home-page .research-card {display:flex;flex-direction:column;gap:7px;padding:19px 0}
+  .home-page .research-meta {flex-direction:row;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:6px 14px}
+  .home-page .contact-panel .action {flex:1 1 135px}
+  .home-page .feature-stage img {max-width:260px}
+  .sdr-baseline,.sdr-comparison,.sdr-large-plots {gap:18px}
+}
