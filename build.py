@@ -3,12 +3,13 @@
 Page text lives in src/<slug>.py, page facts in PAGES below. Output is plain static HTML.
 """
 import hashlib, html, json, pathlib, re, sys
-from src.case_overviews import CASE_OVERVIEWS
+from src.case_overviews import CASE_OVERVIEWS, DETAILED_CASES, COMPACT_OVERVIEWS
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
 CSS_VERSION = hashlib.sha256((ROOT / "assets/style.css").read_bytes()).hexdigest()[:12]
 HOME_JS_VERSION = hashlib.sha256((ROOT / "assets/home.js").read_bytes()).hexdigest()[:12]
+SITE_JS_VERSION = hashlib.sha256((ROOT / "assets/site.js").read_bytes()).hexdigest()[:12]
 GH = "https://github.com/peiyu-xie/"
 LI = "https://www.linkedin.com/in/peiyu-xie"
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -216,20 +217,24 @@ def nav(up):
 
 
 def case_overview(slug, contribution, validation):
-    problem, architecture, decision, result, lesson, _ = CASE_OVERVIEWS[slug]
-    facts = [
-        ("Problem", problem),
-        ("Architecture", architecture),
-        ("My contribution", contribution),
-        ("Key engineering decisions", decision),
-        ("Results & validation", result),
-        ("Lessons learned", lesson),
-    ]
+    if slug in DETAILED_CASES:
+        problem, architecture, decision, result, lesson, _ = CASE_OVERVIEWS[slug]
+        facts = [
+            ("Problem", problem),
+            ("Architecture", architecture),
+            ("My contribution", contribution),
+            ("Key engineering decisions", decision),
+            ("Results & validation", result),
+            ("Lessons learned", lesson),
+        ]
+    else:
+        facts = COMPACT_OVERVIEWS[slug]
     blocks = []
-    for i, (heading, copy) in enumerate(facts):
-        evidence = f'<p class="case-validation">{html.escape(validation)}</p>' if i == 4 else ""
-        blocks.append(f'<article class="case-overview-block{" case-outcome" if i == 4 else ""}"><h3>{html.escape(heading)}</h3>{evidence}<p>{html.escape(copy)}</p></article>')
-    return f"""<section class="case-overview" id="case-overview" aria-labelledby="case-overview-heading">
+    for heading, copy in facts:
+        outcome = heading.startswith("Result")
+        blocks.append(f'<article class="case-overview-block{" case-outcome" if outcome else ""}"><h3>{html.escape(heading)}</h3><p>{html.escape(copy)}</p></article>')
+    tier = " case-overview-brief" if len(facts) == 3 else " case-overview-moderate" if len(facts) == 4 else ""
+    return f"""<section class="case-overview{tier}" id="case-overview" aria-labelledby="case-overview-heading">
 <div class="wrap">
 <div class="section-heading"><h2 id="case-overview-heading">Project overview</h2><a class="text-link" href="#technical-evidence">Technical evidence <span aria-hidden="true">↓</span></a></div>
 <div class="case-overview-grid">{"".join(blocks)}</div>
@@ -264,10 +269,21 @@ def project_evidence(slug, original):
     for title, content in topics:
         opened = " open" if title == preferred else ""
         entries.append(f'<details class="case-evidence-detail"{opened}><summary><span>{html.escape(title)}</span><span class="case-evidence-chevron" aria-hidden="true"></span></summary><div class="case-evidence-content">{content}</div></details>')
-    evidence = f"""<section class="case-evidence" id="technical-evidence" aria-labelledby="technical-evidence-heading"><div class="wrap">
+    if slug in DETAILED_CASES:
+        evidence = f"""<section class="case-evidence" id="technical-evidence" aria-labelledby="technical-evidence-heading"><div class="wrap">
 <div class="section-heading"><div><h2 id="technical-evidence-heading">Technical evidence</h2><p>Architecture, verification, measurements and detailed design notes.</p></div></div>
 <div class="case-evidence-list">{"".join(entries)}</div></div></section>"""
-    return evidence + "".join(demos)
+        return evidence + "".join(demos)
+    # Secondary projects are quick to scan: all original evidence and demos
+    # remain available, but neither consumes vertical space until requested.
+    demo_label = "Interactive demos" if len(demos) > 1 else "Interactive demo"
+    demo_panel = f'<details class="case-evidence-detail case-demo-disclosure"><summary><span>{demo_label}</span><span class="case-evidence-chevron" aria-hidden="true"></span></summary><div class="case-evidence-content">{"".join(demos)}</div></details>' if demos else ""
+    return f"""<section class="case-evidence case-evidence-compact" aria-labelledby="technical-evidence-heading"><div class="wrap">
+<div class="section-heading"><h2 id="technical-evidence-heading">Explore further</h2></div>
+<div class="case-evidence-list">
+<details class="case-evidence-detail case-evidence-disclosure" id="technical-evidence"><summary><span>Technical evidence &amp; design notes</span><span class="case-evidence-chevron" aria-hidden="true"></span></summary><div class="case-evidence-content"><div class="case-evidence-list">{"".join(entries)}</div></div></details>{demo_panel}
+</div></div></section>"""
+
 
 
 def project(i, p):
@@ -292,7 +308,7 @@ def project(i, p):
 <main id="main">{overview}{evidence}</main>
 <nav class="next" aria-label="Other pages"><a rel="prev" href="../{prev['slug']}/" style="--f:{prev['f']};--o:{prev['o']}"><span>Previous</span>{prev['short']}</a><a rel="next" href="../{nxt['slug']}/" style="--f:{nxt['f']};--o:{nxt['o']}"><span>Next</span>{nxt['short']}</a></nav>
 <footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#internships">Internships</a><a href="../#projects">Projects</a><a href="../#timeline">Timeline</a><a href="../assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a><span class="keys">Left and right arrow keys move between pages.</span></div></footer>"""
-    s = f'<script src="{up}assets/models.js"></script><script src="{up}assets/site.js"></script>' + (f'<script src="{up}assets/demos.js"></script>' if "data-demo" in body else "")
+    s = f'<script src="{up}assets/models.js"></script><script src="{up}assets/site.js?v={SITE_JS_VERSION}"></script>' + (f'<script src="{up}assets/demos.js"></script>' if "data-demo" in body else "")
     out = ROOT / p["slug"]
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(shell(f"{p['short']} | Pei-yu Xie", p["line"], body, up, p["f"], p["o"], s), encoding="utf8", newline="\n")

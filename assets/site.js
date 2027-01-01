@@ -53,3 +53,25 @@
     const a = {ArrowRight:document.querySelector("a[rel=next]"),ArrowLeft:document.querySelector("a[rel=prev]")}[e.key]; if (a) location.href = a.href;
   });
 }
+
+/* Deep links and "Try the demo" must reveal collapsed material. */
+{
+  function revealCaseTarget(hash) {
+    if (!hash || hash === '#') return;
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+    let changed = false;
+    for (let node = target; node; node = node.parentElement) {
+      if (node.tagName === 'DETAILS' && !node.open) { node.open = true; changed = true; }
+    }
+    if (changed) requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href^="#"]');
+    if (link && !event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) revealCaseTarget(link.hash);
+  });
+  addEventListener('hashchange', () => revealCaseTarget(location.hash));
+  revealCaseTarget(location.hash);
+}
