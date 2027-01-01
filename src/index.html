@@ -4,7 +4,8 @@
   <div class="hero-copy">
     <p class="eyebrow">Electrical &amp; Computer Engineering · UCLA</p>
     <h1>Hi, I’m Pei-yu Xie.</h1>
-    <p class="hero-description">I design digital integrated circuits, build AI hardware, and validate designs on the bench. I’m a master's student at UCLA, graduating in March 2027, with industry experience at MediaTek and Delta Electronics.</p>
+    <p class="hero-role">Digital IC Design · ASIC Physical Design · AI Hardware</p>
+    <p class="hero-description">I’m an M.S. Electrical &amp; Computer Engineering student at UCLA, graduating in March 2027 (expected). My experience spans RTL design, synthesis, physical design, and silicon validation, including internships at MediaTek and Delta Electronics.</p>
     <div class="home-actions">
       <a class="action primary" href="#projects">Explore my projects <span aria-hidden="true">↗</span></a>
       <a class="action secondary" href="assets/Peiyu_Xie_Resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
@@ -17,31 +18,35 @@
       <img src="assets/img/die.webp" width="1400" height="1377" alt="Microscope photograph of the fabricated 180nm cache chip and its gold bond pads" fetchpriority="high">
     </div>
     <div class="feature-caption">
-      <div><strong>Fully associative cache with BIST</strong><span>UCLA tapeout · 2026</span></div>
+      <div><strong>180nm fully associative cache with BIST</strong><span>Fabricated and tested · UCLA, 2026</span></div>
       <span class="feature-arrow" aria-hidden="true">↗</span>
     </div>
   </a>
 </div>
 <div class="wrap">
   <div class="results-strip" aria-label="Highlights from my work">
-    <a href="cache-bist/"><strong>125 MHz</strong><span>Cache self-test on silicon</span></a>
-    <a href="mash-modulator/"><strong>500 MHz</strong><span>16nm delta-sigma modulator</span></a>
-    <a href="test-automation/"><strong>~50%</strong><span>Reduction in test time</span></a>
+    <a href="cache-bist/"><strong>125 MHz</strong><span>Self-test on fabricated 180nm silicon</span></a>
+    <a href="mash-modulator/"><strong>500 MHz</strong><span>16nm modulator · synthesis &amp; STA</span></a>
+    <a href="test-automation/"><strong>~50%</strong><span>Test-time reduction · Delta comparison</span></a>
   </div>
 </div>
 </header>
 <main id="main" class="home-main">
-  <section class="wrap home-section" id="projects">
-    <div class="section-heading">
-      <div><h2>Selected projects</h2><p>Hardware design, AI acceleration, and the journey from simulation to silicon.</p></div>
-      <a class="text-link" href="#timeline">View timeline <span aria-hidden="true">↓</span></a>
-    </div>
-    <div class="project-grid">{{cards}}</div>
-  </section>
   <section class="experience-band" id="internships">
     <div class="wrap home-section">
-      <div class="section-heading"><div><h2>Industry experience</h2><p>Digital design and hardware validation internships.</p></div></div>
+      <div class="section-heading"><div><h2>Industry experience</h2></div></div>
       <div class="work-grid">{{work}}</div>
+    </div>
+  </section>
+  <section class="wrap home-section" id="projects">
+    <div class="section-heading">
+      <div><h2>Featured projects</h2><p>Fabricated silicon, digital IC design, and AI accelerator architecture.</p></div>
+      <a class="text-link" href="#timeline">View timeline <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="project-grid featured-grid">{{featured}}</div>
+    <div class="more-projects" id="more-projects">
+      <h3 class="subsection-title">More projects</h3>
+      <div class="project-grid">{{cards}}</div>
     </div>
   </section>
   <section class="wrap home-section" id="timeline">

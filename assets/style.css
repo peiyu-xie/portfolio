@@ -368,3 +368,48 @@ footer a:hover {text-decoration:underline;color:var(--accent)}
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {scroll-behavior:auto!important;transition:none!important}
 }
+
+/* Recruiter-friendly hierarchy: experience first, concise evidence and ownership. */
+.home-hero {padding-block:clamp(46px,5.6vw,79px) clamp(30px,3.5vw,48px)}
+.hero-copy .hero-role {font-size:clamp(17px,1.55vw,22px);line-height:1.45;font-weight:650;letter-spacing:-.025em;color:var(--accent-dark);margin:14px 0 0;max-width:36ch}
+.home-hero .hero-description {margin-top:14px}
+.home-main #internships .home-section {padding-block:clamp(41px,5vw,65px)}
+.featured-card .card-art {height:210px}
+.die-card .card-art {background:#e8edfa;background-image:radial-gradient(ellipse at 50% 55%,#fff 0%,#e1e7f8 72%,#cfdbf2 100%)}
+.die-card .card-art img {width:auto;height:100%;max-width:100%;object-fit:contain;object-position:center;border-radius:6px;box-shadow:0 8px 15px #1a2f5150}
+.card-bottom .result-detail {display:flex;flex-direction:column;gap:5px;flex:1}
+.card-bottom .result-kind {font-size:11.5px;line-height:1.45;color:var(--soft);font-weight:550}
+.card-bottom strong {display:block;font-size:13px;line-height:1.45}
+.card-bottom .card-arrow {flex:0 0 auto;font-size:20px}
+.work-card {display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,34%);align-items:stretch}
+.work-card .card-content {grid-column:1;grid-row:1;min-width:0;padding:23px 20px;order:0}
+.work-card .card-art {grid-column:2;grid-row:1;height:100%;min-height:220px;padding:13px}
+.work-card .card-art svg {max-width:100%;max-height:100%;height:auto}
+.work-card .card-meta {font-size:11px}
+.work-card .card-meta span:first-child {font-size:11px}
+.work-card h3 {font-size:clamp(19px,1.9vw,23px)}
+.work-card .card-content p {margin-bottom:15px}
+.more-projects {margin-top:45px}
+.subsection-title {font-size:clamp(23px,2.5vw,31px);line-height:1.2;margin-bottom:20px;font-weight:650}
+.project-page .case-facts {margin:19px 0 0;border-left:3px solid #9eafea;padding:10px 0 10px 14px;display:grid;gap:8px}
+.project-page .hero .case-facts p {font-size:14px;line-height:1.6;margin:0}
+.case-facts strong {font-weight:700;color:var(--ink)}
+@media (max-width:800px) {
+  .home-hero {padding-block:44px 28px}
+  .work-grid {grid-template-columns:minmax(0,1fr)}
+  .work-card {grid-template-columns:minmax(0,1fr) minmax(130px,35%)}
+  .work-card .card-art {min-height:180px}
+}
+@media (max-width:600px) {
+  .hero-copy .hero-role {font-size:16px;margin-top:12px;max-width:none}
+  .home-hero {padding-block:38px 23px}
+  .home-hero .hero-description {margin-top:13px}
+  .work-card {grid-template-columns:minmax(0,1fr)}
+  .work-card .card-content {grid-column:1;grid-row:1;padding:19px 18px}
+  .work-card .card-art {grid-column:1;grid-row:2;min-height:0;height:140px}
+  .work-card .card-art svg {height:100%;width:auto}
+  .work-card h3 {font-size:21px}
+  .featured-card .card-art {height:190px}
+  .more-projects {margin-top:34px}
+  .project-page .hero .case-facts p {font-size:14px}
+}

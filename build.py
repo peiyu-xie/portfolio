@@ -208,7 +208,7 @@ def shell(title, desc, body, up, field, on, scripts=""):
 def nav(up):
     return f'''<div class="top"><nav class="wrap" aria-label="Main navigation">
     <a class="nav-brand" href="{up or "./"}">Pei-yu Xie<span class="brand-accent">.</span></a>
-    <div class="nav-links"><a href="{up}#projects">Projects</a><a href="{up}#internships">Experience</a><a href="{up}#timeline">Timeline</a><a href="{up}#about">About</a></div>
+    <div class="nav-links"><a href="{up}#internships">Experience</a><a href="{up}#projects">Projects</a><a href="{up}#timeline">Timeline</a><a href="{up}#about">About</a></div>
     <a class="nav-cv" href="{up}assets/Peiyu_Xie_Resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </nav></div>'''
 
@@ -225,8 +225,10 @@ def project(i, p):
         b.append(f'<a href="{GH}{p["repo"]}">{ns.get("REPO", "View the code")}</a>')
     btn = f'<div class="btns">{"".join(b)}</div>' if b else ""
     note = "" if p["repo"] or "note" in p else '<p class="meta">The code is in a private repository. I am happy to walk through it.</p>'
+    _, contribution, _, validation = RECRUITER_INFO[p["slug"]]
+    facts = f'<div class="case-facts"><p><strong>My contribution:</strong> {html.escape(contribution)}</p><p><strong>Validation:</strong> {html.escape(validation)}</p></div>'
     body = f"""<header>{nav(up)}
-<div class="hero"><div class="wrap"><div><h1>{p['title']}</h1><p>{p['line']}</p><p class="meta">{p['meta']}</p>{btn}{note}</div>
+<div class="hero"><div class="wrap"><div><h1>{p['title']}</h1><p>{p['line']}</p><p class="meta">{p['meta']}</p>{facts}{btn}{note}</div>
 <div class="art{' photo' if p['slug'] == 'cache-bist' else ''}">{art(p['slug'], up)}</div></div></div></header>
 <main id="main">{ns['BODY']}</main>
 <nav class="next" aria-label="Other pages"><a rel="prev" href="../{prev['slug']}/" style="--f:{prev['f']};--o:{prev['o']}"><span>Previous</span>{prev['short']}</a><a rel="next" href="../{nxt['slug']}/" style="--f:{nxt['f']};--o:{nxt['o']}"><span>Next</span>{nxt['short']}</a></nav>
@@ -236,8 +238,6 @@ def project(i, p):
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(shell(f"{p['short']} | Pei-yu Xie", p["line"], body, up, p["f"], p["o"], s), encoding="utf8", newline="\n")
 
-
-BOARD = '<img src="assets/img/bench-pcb.webp" width="1000" height="1333" loading="lazy" alt="The packaged chip on its green test board, wired to the tester">'
 
 # Homepage dates are sourced from project write-ups and the supplied CV.
 CARD_INFO = {
@@ -250,10 +250,71 @@ CARD_INFO = {
     "ic-lab": ("RTL design", "Oct 2026", "#e5e9f9", "#253f74"),
     "fpga-game": ("FPGA", "May 2023", "#a6b9df", "#14234a"),
     "rtl-labs": ("VLSI & RTL", "Through 2025", "#293d64", "#fff"),
-    "axi-traffic": ("MediaTek · Digital Design Intern", "Jun–Sep 2026", "#4b48a0", "#fff"),
-    "test-automation": ("Delta Electronics · Hardware Intern", "Jul 2024–Jun 2025", "#e0efec", "#194e45"),
+    "axi-traffic": ("AXI4 · RTL verification", "Jun–Sep 2026", "#4b48a0", "#fff"),
+    "test-automation": ("Firmware verification · Automation", "Jul 2024–Jun 2025", "#e0efec", "#194e45"),
 }
-PROJECT_ORDER = ["cache-bist", "mash-modulator", "ai-on-chip", "dnn-accelerator", "pll", "sdr-link", "ic-lab", "fpga-game", "rtl-labs"]
+FEATURED = ["cache-bist", "mash-modulator", "dnn-accelerator"]
+PROJECT_ORDER = FEATURED + ["ai-on-chip", "pll", "sdr-link", "ic-lab", "fpga-game", "rtl-labs"]
+
+# Recruiter summaries are grounded in the original case studies and supplied CV.
+# Title, individual/shared contribution, outcome, and how that outcome was established.
+RECRUITER_INFO = {
+    "cache-bist": (
+        "180nm cache tapeout with BIST",
+        "Designed the cache and BIST RTL and handled synthesis; collaborated on place and route and post-silicon testing with Shu-Wei Chen.",
+        "125 MHz self-test passes (100 MHz target)",
+        "Measured on fabricated silicon"),
+    "mash-modulator": (
+        "16nm MASH-111 delta-sigma modulator",
+        "Implemented the three-stage MASH RTL, timing constraints, synthesis and static timing analysis (STA); built a ratio-verification testbench.",
+        "500 MHz · +0.35 ns setup slack · no hold violations",
+        "Synthesis and STA, not silicon measurements"),
+    "dnn-accelerator": (
+        "DNN accelerator with distributed SRAMs",
+        "Co-designed the microarchitecture and Verilog RTL for the PE array and distributed SRAMs; verified three convolution types in simulation.",
+        "4 of 4 columns active on depthwise, up from 1 of 4",
+        "Dataflow analysis, RTL simulation and 90nm synthesis"),
+    "axi-traffic": (
+        "MediaTek — Digital Design Intern",
+        "Designed a configurable Verilog AXI4 traffic generator for the EMI group, and verified protocol compliance, handshakes and throughput.",
+        "Random, sequential and burst transaction generation",
+        "RTL simulation and waveform analysis"),
+    "test-automation": (
+        "Delta Electronics — Hardware Intern",
+        "Designed and implemented a Python firmware test framework, from lab equipment communication to the test runner and automated reports; performed EMC and signal-integrity tests.",
+        "~50% reduction in test time",
+        "Average of tests run manually and with automation"),
+    "ai-on-chip": (
+        "Efficient AI on chip",
+        "Independently developed low-precision training and accelerator dataflow models; collaborated on the sliding-window attention simulator study.",
+        "1.56× faster decode per token",
+        "System-level performance modeling"),
+    "pll": (
+        "3 GHz PLL",
+        "Co-designed a charge-pump PLL for a wireline transmitter with Shu-Wei Chen and evaluated its circuit behavior.",
+        "3.03 GHz lock · −47 dBc spur",
+        "Transistor-level circuit simulation, not fabricated"),
+    "sdr-link": (
+        "Software-defined radio link",
+        "Implemented synchronization, equalization and OFDM in Python and tested the signal-processing blocks on ADALM-Pluto radios.",
+        "54% to 0% symbol errors in the recorded capture",
+        "Measured radio capture"),
+    "ic-lab": (
+        "IC Lab designs",
+        "Implemented and verified three compact Verilog designs using 16nm synthesis and gate-level simulation.",
+        "One Tetris piece per clock cycle",
+        "RTL, gate-level simulation and synthesis"),
+    "fpga-game": (
+        "FPGA slingshot game",
+        "Wrote the game logic, graphics pipeline, keyboard receiver and LED effects; collaborated with Po-lin Chen.",
+        "About 780 lines of my own Verilog",
+        "Demonstrated on an FPGA with VGA"),
+    "rtl-labs": (
+        "RTL and VLSI labs",
+        "Completed eight individual assignments spanning FPGA logic, transistor-level circuits and physical design of a 16nm cache.",
+        "Eight labs across 180nm to 16nm",
+        "Coursework, simulation and implementation"),
+}
 TIMELINE = [
     ("2026", [
         ("Fall 2026", "ai-on-chip", "Low-precision training, accelerator dataflow and LLM attention."),
@@ -264,13 +325,13 @@ TIMELINE = [
         ("Winter 2026", "pll", "Transistor-level charge-pump PLL."),
     ]),
     ("2025", [
-        ("Dec 2025", "mash-modulator", "500 MHz fractional-N divider control in 16nm."),
+        ("Dec 2025", "mash-modulator", "500 MHz 16nm fractional-N divider control, validated by synthesis and STA."),
         ("Oct 2025–present", None, "UCLA High Speed Electronic Lab: 40nm RRAM/CMOS integration and SNN research."),
         ("2025", "rtl-labs", "VLSI coursework, including the RTL cache that led to tapeout."),
         ("Jul 2024–Jun 2025", "test-automation", "Delta internship: Python firmware test automation."),
     ]),
     ("2023–24", [
-        ("Jun 2023–Jun 2024", "dnn-accelerator", "Distributed SRAM buffers for depthwise convolution."),
+        ("Jun 2023–Jun 2024", "dnn-accelerator", "Distributed SRAM buffers for depthwise convolution, verified in RTL simulation."),
         ("May 2023", "fpga-game", "Pure-logic interactive FPGA game with VGA and keyboard input."),
     ]),
 ]
@@ -281,16 +342,20 @@ def index():
     def card(slug):
         p = by_slug[slug]
         kind, date, f, o = CARD_INFO[slug]
-        picture = BOARD if slug == "cache-bist" else art(slug, "")
+        picture = art(slug, "")
+        title, contribution, result, validation = RECRUITER_INFO[slug]
+        classes = "project-card"
         if p.get("work"):
-            title = p["title"]
-        else:
-            title = p["short"]
-        return f'''<a class="project-card{' work-card' if p.get('work') else ''}" href="{slug}/" style="--f:{f};--o:{o}">
+            classes += " work-card"
+        if slug in FEATURED:
+            classes += " featured-card"
+        if slug == "cache-bist":
+            classes += " die-card"
+        return f'''<a class="{classes}" href="{slug}/" style="--f:{f};--o:{o}">
             <div class="card-art">{picture}</div>
             <div class="card-content"><div class="card-meta"><span>{kind}</span><span>{date}</span></div>
-            <h3>{title}</h3><p>{p["card"]}</p>
-            <div class="card-bottom"><strong>{p["num"]}</strong><span aria-hidden="true">↗</span></div></div></a>'''
+            <h3>{html.escape(title)}</h3><p>{html.escape(contribution)}</p>
+            <div class="card-bottom"><div class="result-detail"><span class="result-kind">{html.escape(validation)}</span><strong>{html.escape(result)}</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a>'''
     timeline = []
     for year, events in TIMELINE:
         entries = []
@@ -301,8 +366,8 @@ def index():
                 title = "UCLA research"
             entries.append(f'<li><span class="timeline-date">{date}</span><div><h3>{title}</h3><p>{description}</p></div></li>')
         timeline.append(f'<div class="timeline-group"><h3 class="timeline-year">{year}</h3><ol>{"".join(entries)}</ol></div>')
-    body = (SRC / "index.html").read_text(encoding="utf8").replace("{{nav}}", nav("")).replace("{{work}}", "".join(card(p["slug"]) for p in PAGES if p.get("work"))).replace("{{cards}}", "".join(card(s) for s in PROJECT_ORDER)).replace("{{timeline}}", "".join(timeline)).replace("{{gh}}", GH).replace("{{li}}", LI)
-    (ROOT / "index.html").write_text(shell("Pei-yu Xie | Digital IC & AI hardware", "Electrical and Computer Engineering at UCLA. Digital IC and AI hardware projects, from RTL to measured silicon.", body, "", "var(--bg)", "var(--ink)"), encoding="utf8", newline="\n")
+    body = (SRC / "index.html").read_text(encoding="utf8").replace("{{nav}}", nav("")).replace("{{work}}", "".join(card(p["slug"]) for p in PAGES if p.get("work"))).replace("{{featured}}", "".join(card(s) for s in FEATURED)).replace("{{cards}}", "".join(card(s) for s in PROJECT_ORDER if s not in FEATURED)).replace("{{timeline}}", "".join(timeline)).replace("{{gh}}", GH).replace("{{li}}", LI)
+    (ROOT / "index.html").write_text(shell("Pei-yu Xie | Digital IC Design, ASIC Physical Design & AI Hardware", "Electrical and Computer Engineering at UCLA. Digital IC and AI hardware projects, from RTL to measured silicon.", body, "", "var(--bg)", "var(--ink)"), encoding="utf8", newline="\n")
 
 
 def check():
