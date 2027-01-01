@@ -3,6 +3,7 @@
 Page text lives in src/<slug>.py, page facts in PAGES below. Output is plain static HTML.
 """
 import hashlib, html, json, pathlib, re, sys
+from src.case_overviews import CASE_OVERVIEWS
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
@@ -214,6 +215,61 @@ def nav(up):
     </nav></div>'''
 
 
+def case_overview(slug, contribution, validation):
+    problem, architecture, decision, result, lesson, _ = CASE_OVERVIEWS[slug]
+    facts = [
+        ("Problem", problem),
+        ("Architecture", architecture),
+        ("My contribution", contribution),
+        ("Key engineering decisions", decision),
+        ("Results & validation", result),
+        ("Lessons learned", lesson),
+    ]
+    blocks = []
+    for i, (heading, copy) in enumerate(facts):
+        evidence = f'<p class="case-validation">{html.escape(validation)}</p>' if i == 4 else ""
+        blocks.append(f'<article class="case-overview-block{" case-outcome" if i == 4 else ""}"><h3>{html.escape(heading)}</h3>{evidence}<p>{html.escape(copy)}</p></article>')
+    return f"""<section class="case-overview" id="case-overview" aria-labelledby="case-overview-heading">
+<div class="wrap">
+<div class="section-heading"><h2 id="case-overview-heading">Project overview</h2><a class="text-link" href="#technical-evidence">Technical evidence <span aria-hidden="true">↓</span></a></div>
+<div class="case-overview-grid">{"".join(blocks)}</div>
+</div></section>"""
+
+
+def project_evidence(slug, original):
+    # Original write-ups consist of top-level sections. Preserve every section.
+    # Interactive demonstrations stay visible and outside collapsed content.
+    chunks = re.findall(r"<section\b[^>]*>.*?</section>", original, flags=re.S)
+    assert chunks and re.sub(r"\s+", "", "".join(chunks)) == re.sub(r"\s+", "", original), slug
+    preferred = CASE_OVERVIEWS[slug][-1]
+    topics, context, demos = [], [], []
+    for chunk in chunks:
+        opening = chunk.split(">", 1)[0]
+        heading = re.search(r"<h2>(.*?)</h2>", chunk, flags=re.S)
+        if re.search(r'\bclass="[^"]*\bdemo\b', opening):
+            demos.append(chunk)
+        elif not heading or heading.group(1) == "In 30 seconds":
+            context.append(chunk)
+        else:
+            title = html.unescape(heading.group(1))
+            # The topic heading moves to the native disclosure summary.
+            # All original technical paragraphs, images, tables, and scripts remain.
+            content = chunk[:heading.start()] + chunk[heading.end():]
+            topics.append((title, content))
+    assert sum(title == preferred for title, _ in topics) == 1, (slug, preferred)
+    topics.sort(key=lambda entry: entry[0] != preferred)
+    if context:
+        topics.append(("Project context and original reported metrics" if len(context) > 1 else "Project context and team", "".join(context)))
+    entries = []
+    for title, content in topics:
+        opened = " open" if title == preferred else ""
+        entries.append(f'<details class="case-evidence-detail"{opened}><summary><span>{html.escape(title)}</span><span class="case-evidence-chevron" aria-hidden="true"></span></summary><div class="case-evidence-content">{content}</div></details>')
+    evidence = f"""<section class="case-evidence" id="technical-evidence" aria-labelledby="technical-evidence-heading"><div class="wrap">
+<div class="section-heading"><div><h2 id="technical-evidence-heading">Technical evidence</h2><p>Architecture, verification, measurements and detailed design notes.</p></div></div>
+<div class="case-evidence-list">{"".join(entries)}</div></div></section>"""
+    return evidence + "".join(demos)
+
+
 def project(i, p):
     up = "../"
     ns = dict(diagram=diagram, bars=bars, chart=chart, nums=nums, up=up, SRC=SRC, json=json)
@@ -226,12 +282,14 @@ def project(i, p):
         b.append(f'<a href="{GH}{p["repo"]}">{ns.get("REPO", "View the code")}</a>')
     btn = f'<div class="btns">{"".join(b)}</div>' if b else ""
     note = "" if p["repo"] or "note" in p else '<p class="meta">The code is in a private repository. I am happy to walk through it.</p>'
-    _, contribution, _, validation = RECRUITER_INFO[p["slug"]]
-    facts = f'<div class="case-facts"><p><strong>My contribution:</strong> {html.escape(contribution)}</p><p><strong>Validation:</strong> {html.escape(validation)}</p></div>'
+    _, contribution, result, validation = RECRUITER_INFO[p["slug"]]
+    facts = f'<div class="case-facts case-hero-result"><p><strong>{html.escape(result)}</strong></p><p>{html.escape(validation)}</p></div>'
+    overview = case_overview(p["slug"], contribution, validation)
+    evidence = project_evidence(p["slug"], ns["BODY"])
     body = f"""<header>{nav(up)}
 <div class="hero"><div class="wrap"><div><h1>{p['title']}</h1><p>{p['line']}</p><p class="meta">{p['meta']}</p>{facts}{btn}{note}</div>
 <div class="art{' photo' if p['slug'] == 'cache-bist' else ''}">{art(p['slug'], up)}</div></div></div></header>
-<main id="main">{ns['BODY']}</main>
+<main id="main">{overview}{evidence}</main>
 <nav class="next" aria-label="Other pages"><a rel="prev" href="../{prev['slug']}/" style="--f:{prev['f']};--o:{prev['o']}"><span>Previous</span>{prev['short']}</a><a rel="next" href="../{nxt['slug']}/" style="--f:{nxt['f']};--o:{nxt['o']}"><span>Next</span>{nxt['short']}</a></nav>
 <footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#internships">Internships</a><a href="../#projects">Projects</a><a href="../#timeline">Timeline</a><a href="../assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a><span class="keys">Left and right arrow keys move between pages.</span></div></footer>"""
     s = f'<script src="{up}assets/models.js"></script><script src="{up}assets/site.js"></script>' + (f'<script src="{up}assets/demos.js"></script>' if "data-demo" in body else "")
