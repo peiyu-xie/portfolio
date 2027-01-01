@@ -3,7 +3,7 @@
 Page text lives in src/<slug>.py, page facts in PAGES below. Output is plain static HTML.
 """
 import hashlib, html, json, pathlib, re, sys
-from src.case_overviews import CASE_OVERVIEWS, DETAILED_CASES, COMPACT_OVERVIEWS
+from src.case_stories import STORIES
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
@@ -12,55 +12,56 @@ HOME_JS_VERSION = hashlib.sha256((ROOT / "assets/home.js").read_bytes()).hexdige
 SITE_JS_VERSION = hashlib.sha256((ROOT / "assets/site.js").read_bytes()).hexdigest()[:12]
 GH = "https://github.com/peiyu-xie/"
 LI = "https://www.linkedin.com/in/peiyu-xie"
+EMAIL = "peiyu0922@g.ucla.edu"
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-        '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=IBM+Plex+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">')
+        '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">')
 
 # slug, title, one line, card line, card number, meta, field colour, text colour, public repo or None, demo?
 PAGES = [
     dict(slug="axi-traffic", work=True, title="AXI4 Traffic Generator for Memory Interconnects", short="MediaTek: AXI4 traffic generator",
          line="A configurable AXI4 master in Verilog that imitates memory access patterns, so that interconnect bandwidth and latency can be measured.",
          card="A bus master whose traffic you control, for measuring bandwidth and latency.", num="Random, sequential and burst traffic in Verilog",
-         meta="Digital Design Intern, MediaTek, Hsinchu, Taiwan. June to September 2026.", f="#4a2394", o="#fff", repo=None, demo="axi", note=""),
+         meta="Digital Design Intern, MediaTek, Hsinchu, Taiwan. June to September 2026.", f="#302b27", o="#fffdf9", repo=None, demo="axi", note=""),
     dict(slug="test-automation", work=True, title="Python Test Automation for Motor Drives", short="Delta: test automation",
          line="A Python tool that runs firmware tests from an Excel sheet, checks every reading against its limits and writes the report.",
          card="Firmware tests for motor drives, run from an Excel sheet by Python.", num="About 50% less test time",
-         meta="Hardware Intern, Delta Electronics, Industrial Automation Business Group, Taiwan. July 2024 to June 2025.", f="#9fe0c6", o="#10231c", repo=None, demo="bench", note=""),
+         meta="Hardware Intern, Delta Electronics, Industrial Automation Business Group, Taiwan. July 2024 to June 2025.", f="#302b27", o="#fffdf9", repo=None, demo="bench", note=""),
     dict(slug="cache-bist", title="180nm Fully Associative Cache with BIST", short="180nm cache tapeout",
          line="A 32-entry fully associative cache with built-in self-test, taken from RTL to a fabricated chip and then measured on a tester we built.",
          card="Fully associative cache with built-in self-test, from RTL to measured silicon.", num="Self-test passes at 125 MHz; the target was 100",
-         meta="UCLA tapeout course sequence, 2026. With <span class=nb>Shu-Wei Chen</span>.", f="#3a1c0a", o="#fff", repo="ucla-209-cache-bist", demo="bist"),
+         meta="UCLA tapeout course sequence, 2026. With <span class=nb>Shu-Wei Chen</span>.", f="#302b27", o="#fffdf9", repo="ucla-209-cache-bist", demo="bist"),
     dict(slug="mash-modulator", title="16nm MASH 1-1-1 Delta-Sigma Modulator", short="16nm delta-sigma modulator",
          line="A third-order MASH 1-1-1 modulator that lets a PLL divide by a fraction, synthesized in a 16nm FinFET library.",
          card="Third-order MASH 1-1-1 divider control for a fractional-N PLL.", num="500 MHz, 173.09 µm²",
-         meta="UCLA M216A, Design of VLSI Circuits and Systems, fall 2025.", f="#2a34c9", o="#fff", repo="ucla-216a-mash111-dsm", demo="mash"),
+         meta="UCLA M216A, Design of VLSI Circuits and Systems, fall 2025.", f="#302b27", o="#fffdf9", repo="ucla-216a-mash111-dsm", demo="mash"),
     dict(slug="ai-on-chip", title="Low-Precision AI Hardware and Attention", short="Efficient AI on chip",
          line="One set of weights that runs at 8 or 4 bits, a dataflow model of a 4-bit accelerator, and sliding-window attention in an LLM simulator.",
          card="Low-precision training, accelerator dataflow, and LLM attention cost.", num="1.56x faster decode per token (modeled)",
-         meta="UCLA EC ENGR 201C, AI on Chip, fall 2026. Attention study with <span class=nb>Chi-yu Chen</span>.", f="#a81c63", o="#fff", repo=None, demo="mx"),
+         meta="UCLA EC ENGR 201C, AI on Chip, fall 2026. Attention study with <span class=nb>Chi-yu Chen</span>.", f="#302b27", o="#fffdf9", repo=None, demo="mx"),
     dict(slug="sdr-link", title="Software-Defined Radio Link", short="Software-defined radio link",
          line="From a single tone to OFDM on real ADALM-Pluto radios: pulse shaping, synchronization, channel estimation and equalization in Python.",
          card="Synchronization, equalization and OFDM on real radios, in Python.", num="54% symbol errors, down to zero in the capture",
-         meta="UCLA EC ENGR 230B, Digital Communication Systems, spring 2026.", f="#00606e", o="#fff", repo="ucla-230b-sdr-comm-labs", demo=None),
+         meta="UCLA EC ENGR 230B, Digital Communication Systems, spring 2026.", f="#302b27", o="#fffdf9", repo="ucla-230b-sdr-comm-labs", demo=None),
     dict(slug="dnn-accelerator", title="Configurable DNN Accelerator with Distributed SRAMs", short="DNN accelerator",
          line="Small SRAMs spread through the array replace one global buffer, so depthwise convolution can use every column of processing elements.",
          card="Distributed SRAM buffers that keep the array busy on depthwise layers.", num="Every column active on depthwise, up from one",
-         meta="AIoT Lab, National Central University, Jun 2023 to Jun 2024. With <span class=nb>Shu-yu Chou</span>, advised by Prof. Jin-Fu Li.", f="#b83c0c", o="#fff", repo="cnn-accelerator-distributed-srams", demo="dnn"),
+         meta="AIoT Lab, National Central University, Jun 2023 to Jun 2024. With <span class=nb>Shu-yu Chou</span>, advised by Prof. Jin-Fu Li.", f="#302b27", o="#fffdf9", repo="cnn-accelerator-distributed-srams", demo="dnn"),
     dict(slug="pll", title="3 GHz Charge-Pump PLL for a Wireline Transmitter", short="3 GHz PLL",
          line="A transistor-level charge-pump PLL that supplies the serializer clocks, designed and simulated at 1.8 V.",
          card="Transistor-level charge-pump PLL for a serializer.", num="Locks at 3.03 GHz, spur at −47 dBc",
-         meta="UCLA EC ENGR 215E, Signaling and Synchronization, winter 2026. With <span class=nb>Shu-Wei Chen</span>.", f="#ffd21f", o="#17171a", repo=None, demo="pll"),
+         meta="UCLA EC ENGR 215E, Signaling and Synchronization, winter 2026. With <span class=nb>Shu-Wei Chen</span>.", f="#302b27", o="#fffdf9", repo=None, demo="pll"),
     dict(slug="ic-lab", title="16nm RTL Designs: Tetris, Baseball, and Snack Shop", short="IC Lab designs",
          line="Three compact Verilog designs, synthesized in 16nm. The Tetris engine places a piece, clears rows and keeps score in a single clock cycle.",
          card="A Tetris engine, a baseball scorekeeper and a card checker.", num="One Tetris piece per clock cycle",
-         meta="Self-study, October 2026. Exercises from the IC Lab course at National Yang Ming Chiao Tung University.", f="#ffb3c9", o="#2a0c18", repo=None, demo="tetris"),
+         meta="Self-study, October 2026. Exercises from the IC Lab course at National Yang Ming Chiao Tung University.", f="#302b27", o="#fffdf9", repo=None, demo="tetris"),
     dict(slug="fpga-game", title="FPGA Slingshot Game", short="FPGA slingshot game",
          line="An Angry Birds-style game in Verilog on an Artix-7 FPGA. No processor and no software: state machines, collision logic and a VGA controller.",
          card="Playable on a VGA monitor, with no processor inside.", num="No processor or frame buffer",
-         meta="Digital System Design and Implementation, National Central University, May 2023. Project partner: <span class=nb>Po-lin Chen</span>.", f="#99aadd", o="#14161f", repo="angry-bird-fpga", demo="game"),
-    dict(slug="rtl-labs", title="RTL and VLSI Labs", short="RTL and VLSI labs",
-         line="Eight lab assignments, from LED patterns on an FPGA to a 16nm cache whose next version was fabricated.",
+         meta="Digital System Design and Implementation, National Central University, May 2023. Project partner: <span class=nb>Po-lin Chen</span>.", f="#302b27", o="#fffdf9", repo="angry-bird-fpga", demo="game"),
+    dict(slug="rtl-labs", title="Early RTL & VLSI Experiments", short="Early RTL & VLSI experiments",
+         line="From a square-table multiplier and a 16nm cache assignment to a fabricated cache design.",
          card="From LED patterns to the cache that became a chip.", num="Eight labs, 180nm to 16nm",
-         meta="National Central University. Digital System Design, and VLSI System Design (2025).", f="#0b6b3a", o="#fff", repo=None, demo="labs"),
+         meta="National Central University. Digital System Design, and VLSI System Design (2025).", f="#302b27", o="#fffdf9", repo=None, demo="labs"),
 ]
 
 
@@ -74,7 +75,7 @@ def svg(w, h, body, label):
 
 
 def art(slug, up):
-    t = 'font-family="Archivo,Arial,sans-serif" font-size="17" fill="currentColor"'
+    t = 'font-family="IBM Plex Sans,Arial,sans-serif" font-size="17" fill="currentColor"'
     if slug == "cache-bist":
         return f'<img src="{up}assets/img/die.webp" width="1400" height="1377" alt="Die photo of the fabricated chip: a square core surrounded by 32 gold bond pads">'
     if slug == "axi-traffic":
@@ -88,7 +89,7 @@ def art(slug, up):
         for i, (w, ok) in enumerate(((190, 1), (230, 1), (160, 1), (250, 0), (0, 2), (0, 2), (210, 1), (150, 1))):
             y = 12 + i * 40; skip = ok == 2
             b += f'<path d="M10 {y + 34}H520" stroke="currentColor" stroke-width="1.5" opacity=".45"/><text x="14" y="{y + 23}" {t}>{i + 1}</text><rect x="52" y="{y + 9}" width="{w or 200}" height="14" fill="currentColor" opacity="{.18 if skip else .8}"/>'
-            b += f'<text x="516" y="{y + 23}" text-anchor="end" font-family="Archivo,Arial,sans-serif" font-size="17" font-weight="700" fill="{"#b3130b" if ok == 0 else "currentColor"}" opacity="{.6 if skip else 1}">{("FAIL", "PASS", "not run")[ok]}</text>'
+            b += f'<text x="516" y="{y + 23}" text-anchor="end" font-family="IBM Plex Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="{"#b3130b" if ok == 0 else "currentColor"}" opacity="{.6 if skip else 1}">{("FAIL", "PASS", "not run")[ok]}</text>'
         return svg(530, 350, b + '<path d="M330 148H400V268H345m9 -7l-10 7l10 7" fill="none" stroke="#b3130b" stroke-width="3"/>', "A test sheet with eight rows. Row four fails, the test jumps to row seven and carries on")
     if slug == "mash-modulator":
         P = json.loads((SRC / "mash.json").read_text()); x0, x1 = P[0][0], P[-1][0]; lo, hi = min(p[1] for p in P), max(p[1] for p in P)
@@ -108,7 +109,7 @@ def art(slug, up):
         b = ""
         for u in range(2):
             ox = 10 + u * 265
-            b += f'<rect x="{ox}" y="10" width="235" height="330" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="{ox + 70}" y="28" width="95" height="294" fill="currentColor"/><text x="{ox + 117}" y="181" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="19" font-weight="700" fill="var(--f,var(--field))">SRAM</text>'
+            b += f'<rect x="{ox}" y="10" width="235" height="330" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="{ox + 70}" y="28" width="95" height="294" fill="currentColor"/><text x="{ox + 117}" y="181" text-anchor="middle" font-family="IBM Plex Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="var(--f,var(--field))">SRAM</text>'
             for r in range(8):
                 y = 28 + r * 37.6
                 for x in (ox + 14, ox + 189):
@@ -145,7 +146,7 @@ def art(slug, up):
             for s, n in sorted(seq):
                 a = 66 + s * 17.4
                 d += f"H{a:.1f}v-12h17.4v12"
-            b += f'<path d="{d}H512" fill="none" stroke="currentColor" stroke-width="2.4"/><text x="54" y="{y + 1}" text-anchor="end" font-family="Archivo,Arial,sans-serif" font-size="13" fill="currentColor">{i + 1}</text>'
+            b += f'<path d="{d}H512" fill="none" stroke="currentColor" stroke-width="2.4"/><text x="54" y="{y + 1}" text-anchor="end" font-family="IBM Plex Sans,Arial,sans-serif" font-size="13" fill="currentColor">{i + 1}</text>'
         return svg(520, 370, b + f'<text x="66" y="356" {t}>Lab 3: 16 LEDs sweep across, then burst outwards</text>', "Waveforms of sixteen LEDs: one pulse sweeps from LED 16 to LED 1, then two pulses spread outwards from the middle")
     return ""
 
@@ -224,7 +225,7 @@ def format_headings(body):
     return re.sub(r"(<(h[1-6]|summary)\b[^>]*>)(.*?)(</\2>)", change, body, flags=re.S)
 
 
-def shell(title, desc, body, up, field, on, scripts=""):
+def shell(title, desc, body, up, field, on, scripts="", page_class=None):
     title = title_case(title)
     body = format_headings(body)
     return f"""<!DOCTYPE html>
@@ -241,7 +242,7 @@ def shell(title, desc, body, up, field, on, scripts=""):
 {FONT}
 <link rel="stylesheet" href="{up}assets/style.css?v={CSS_VERSION}">
 </head>
-<body class="{"home-page" if not up else "project-page"}" style="--field:{field};--on:{on}">
+<body class="{page_class or ("home-page" if not up else "project-page")}" style="--field:{field};--on:{on}">
 <a class="skip" href="#main">Skip to content</a>
 {body}
 {scripts}
@@ -253,108 +254,110 @@ def shell(title, desc, body, up, field, on, scripts=""):
 def nav(up):
     return f'''<div class="top"><nav class="wrap" aria-label="Main navigation">
     <a class="nav-brand" href="{up or "./"}">Pei-yu Xie<span class="brand-accent">.</span></a>
-    <div class="nav-links"><a href="{up}#internships">Experience</a><a href="{up}#research">Research</a><a href="{up}#projects">Projects</a><a href="{up}#timeline">Timeline</a><a href="{up}#about">About</a></div>
+    <div class="nav-links"><a href="{up}#projects">Work</a><a href="{up}#about">About</a><a href="{up}#contact">Contact</a></div>
     <a class="nav-cv" href="{up}assets/Peiyu_Xie_Resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </nav></div>'''
 
 
-def case_overview(slug, contribution, validation):
-    if slug in DETAILED_CASES:
-        problem, architecture, decision, result, lesson, _ = CASE_OVERVIEWS[slug]
-        facts = [
-            ("Problem", problem),
-            ("Architecture", architecture),
-            ("My contribution", contribution),
-            ("Key engineering decisions", decision),
-            ("Results & validation", result),
-            ("Design limitations" if slug != "axi-traffic" else "Scope & confidentiality", lesson),
-        ]
-    else:
-        facts = COMPACT_OVERVIEWS[slug]
-    blocks = []
-    for heading, copy in facts:
-        outcome = heading.startswith("Result")
-        blocks.append(f'<article class="case-overview-block{" case-outcome" if outcome else ""}"><h3>{html.escape(heading)}</h3><p>{html.escape(copy)}</p></article>')
-    tier = " case-overview-brief" if len(facts) == 3 else " case-overview-moderate" if len(facts) == 4 else ""
-    return f"""<section class="case-overview{tier}" id="case-overview" aria-labelledby="case-overview-heading">
-<div class="wrap">
-<div class="section-heading"><h2 id="case-overview-heading">Project overview</h2><a class="text-link" href="#technical-evidence">Technical evidence <span aria-hidden="true">↓</span></a></div>
-<div class="case-overview-grid">{"".join(blocks)}</div>
-</div></section>"""
+def utilization(compact=False):
+    def row(label, active):
+        cells = "".join(f'<span class="pe-column{" active" if i < active else ""}" aria-hidden="true">{"".join("<i></i>" for _ in range(4))}</span>' for i in range(4))
+        return f'<div class="util-row"><span>{label}</span><div class="pe-columns" aria-hidden="true">{cells}</div><strong>{active} / 4</strong></div>'
+    return f'<div class="util-visual{" compact" if compact else ""}" role="img" aria-label="One global buffer: one of four columns active; distributed SRAMs: four of four columns active.">{row("One global buffer",1)}{row("Distributed SRAMs",4)}</div>'
+
+
+def budget(parts, compact=False):
+    total = sum(v for _, v in parts)
+    stack = "".join(f'<span class="budget-segment b{i}" style="flex:{v}" title="{html.escape(n)}: {v:.2f} ns"></span>' for i, (n,v) in enumerate(parts))
+    legend = "".join(f'<div><i class="budget-swatch b{i}"></i><span>{html.escape(n)}</span><strong>{v:.2f} ns</strong></div>' for i,(n,v) in enumerate(parts))
+    if compact:
+        return f'<div class="timing-budget compact" role="img" aria-label="2 ns clock period, third-stage adder 0.58 ns, setup slack 0.35 ns"><div class="budget-total"><span>Timing budget</span><strong>2 ns</strong></div><div class="budget-track" aria-hidden="true">{stack}</div><div class="budget-card-label"><span>Third-stage adder <strong>0.58 ns</strong></span><span>Setup slack <strong>0.35 ns</strong></span></div></div>'
+    return f'<figure class="timing-budget"><div class="budget-total"><span>Clock period</span><strong>{total:.2f} ns</strong></div><div class="budget-track" aria-hidden="true">{stack}</div><div class="budget-legend">{legend}</div></figure>'
+
+
+def story_intro(slug):
+    if slug == "cache-bist":
+        return f"""<section class="story-chapter cache-measure"><div class="wrap">
+<div class="chapter-heading"><h2>Did the chip really run at 125 MHz?</h2><p>A passing BIST flag alone does not prove the chip saw every clock edge. We also counted the tester cycles from start to DONE.</p></div>
+<div class="story-split"><div>
+<div class="measurement-pair"><div><span>Observed completion</span><strong>89–92</strong><span>tester clock cycles</span></div><div><span>If every other edge were missed</span><strong>~176</strong><span>expected cycles</span></div></div>
+<p>The count supported the measured result. BIST exceeded the 100 MHz design target and passed at 125 MHz across the tested 1.62–1.98 V supplies; this is the highest frequency tested, not a demonstrated maximum.</p>
+</div><figure class="bench-story"><img src="../assets/img/bench-tester.webp" width="1000" height="1333" loading="lazy" alt="PYNQ-Z2-based hardware tester connected to the chip test setup"><figcaption>The PYNQ-Z2 tester counts clocks until DONE; its state machine runs on the chip’s clock.</figcaption></figure></div>
+<div class="measurement-limit"><h3>One chip, two test paths</h3>{bars([("Internal BIST",125,"125 MHz"),("External read/write",31.25,"31.25 MHz")],(0,))}<p class="small-note">Highest reported passing frequencies, not equivalent measures of maximum performance. Read-back errors occurred at 62.5 MHz; board-level timing or signal integrity is a plausible explanation, not an isolated root cause.</p></div>
+</div></section>
+<section class="story-chapter"><div class="wrap story-split"><div><h2>Debugging beyond the RTL</h2><p>We first used an FPGA copy of the cache RTL, then moved the same tester to the fabricated chip. The read-back value remained at the tester’s idle pattern, 0xAAAA. Checking the board exposed level-shifter direction and enable issues.</p><p>At higher frequencies, a programmable read delay helped calibrate the board-level return path. The detailed debug log, test table and sign-off limitations are available below.</p></div><figure class="bench-story"><img src="../assets/img/bench-pcb.webp" width="1000" height="1333" loading="lazy" alt="Custom PCB carrying the fabricated cache and connected jumper wires"><figcaption>Test PCB designed and soldered by Shu-Wei Chen; it shifts between 1.8 V and 3.3 V. Silicon testing was shared.</figcaption></figure></div></section>"""
+    if slug == "dnn-accelerator":
+        return f"""<section class="story-chapter"><div class="wrap story-split"><div><h2>Keeping more processing elements active</h2><p>A conventional single input buffer leaves three of four columns inactive during depthwise mapping. Distributed SRAMs let each column receive its own channel's input.</p><p><strong>1 of 4 → 4 of 4 active columns.</strong> This is a steady-state dataflow comparison, excluding startup cycles; it is not a demonstrated 4× network-level speedup.</p><p class="small-note">TSMC 90nm synthesis: 100 MHz, +1.75 ns setup slack, 738,066 µm² cell area. Full-network throughput and energy are unmeasured.</p></div><figure>{utilization()}<figcaption>Schematic comparison of active columns. Not a literal physical layout.</figcaption></figure></div></section>"""
+    if slug == "axi-traffic":
+        return '<section class="scope-note"><div class="wrap"><p><strong>Confidentiality:</strong> MediaTek’s RTL, implementation and internal measurements are not public. All diagrams and browser models here describe public AXI4 concepts, not the proprietary design.</p></div></section>'
+    if slug == "test-automation":
+        return '<section class="story-chapter"><div class="wrap story-impact"><div><h2>Designing for the test engineer</h2><p>The workflow let engineers modify an Excel test plan rather than modify Python. Conditional steps and reports made unattended runs practical.</p></div><div class="impact-number"><strong>~50%</strong><span>Average test-time reduction for tests run manually and with the automation.</span></div></div></section>'
+    return ""
 
 
 def project_evidence(slug, original):
-    # Original technical write-ups consist of top-level sections. Preserve all evidence and demos.
-    # Interactive demonstrations stay visible and outside collapsed content.
+    """Promote distinctive evidence; supplementary sections have one disclosure level."""
     chunks = re.findall(r"<section\b[^>]*>.*?</section>", original, flags=re.S)
     assert chunks and re.sub(r"\s+", "", "".join(chunks)) == re.sub(r"\s+", "", original), slug
-    preferred = CASE_OVERVIEWS[slug][-1]
+    story = STORIES[slug]
+    chosen = story["open"]
     topics, context, demos = [], [], []
     for chunk in chunks:
         opening = chunk.split(">", 1)[0]
         heading = re.search(r"<h2>(.*?)</h2>", chunk, flags=re.S)
         if re.search(r'\bclass="[^"]*\bdemo\b', opening):
-            demos.append(chunk)
+            demos.append((html.unescape(heading.group(1)) if heading else "Interactive demo", chunk))
         elif not heading:
             context.append(chunk)
         else:
-            title = html.unescape(heading.group(1))
-            # The topic heading moves to the native disclosure summary.
-            # All original technical paragraphs, images, tables, and scripts remain.
-            content = chunk[:heading.start()] + chunk[heading.end():]
-            topics.append((title, content))
-    assert sum(title == preferred for title, _ in topics) == 1, (slug, preferred)
-    topics.sort(key=lambda entry: entry[0] != preferred)
-    if context:
-        topics.append(("Additional results and specifications", "".join(context)))
+            topics.append((html.unescape(heading.group(1)), chunk))
+    assert all(sum(t == name for t,_ in topics) == 1 for name in chosen), (slug,chosen,[t for t,_ in topics])
+    primary = [next(chunk for t,chunk in topics if t == name).replace("<section>", '<section class="story-chapter">', 1) for name in chosen]
+    # For the cache, the full debug log remains in the appendix;
+    # the measurement and two debugging examples are introduced in the story.
+    appendix = [(t,chunk) for t,chunk in topics if t not in chosen]
+    if context: appendix.append(("Additional specifications and results", "".join(context)))
+    if story["demo_open"]:
+        if story.get("demo_first"): primary = [c for _,c in demos] + primary
+        else: primary += [c for _,c in demos]
+    else: appendix += demos
     entries = []
-    for title, content in topics:
-        opened = " open" if title == preferred else ""
-        entries.append(f'<details class="case-evidence-detail"{opened}><summary><span>{html.escape(title)}</span><span class="case-evidence-chevron" aria-hidden="true"></span></summary><div class="case-evidence-content">{content}</div></details>')
-    if slug in DETAILED_CASES:
-        evidence = f"""<section class="case-evidence" id="technical-evidence" aria-labelledby="technical-evidence-heading"><div class="wrap">
-<div class="section-heading"><div><h2 id="technical-evidence-heading">Technical evidence</h2></div></div>
+    for title,chunk in appendix:
+        heading = re.search(r"<h2>(.*?)</h2>",chunk,flags=re.S)
+        if heading: chunk = chunk[:heading.start()] + chunk[heading.end():]
+        entries.append(f'<details class="case-evidence-detail"><summary><span>{html.escape(title)}</span><span class="case-evidence-chevron" aria-hidden="true"></span></summary><div class="case-evidence-content">{chunk}</div></details>')
+    return story_intro(slug) + "".join(primary) + f"""<section class="case-evidence technical-appendix" id="technical-evidence" aria-labelledby="technical-evidence-heading"><div class="wrap">
+<div class="section-heading"><h2 id="technical-evidence-heading">Technical appendix</h2></div>
 <div class="case-evidence-list">{"".join(entries)}</div></div></section>"""
-        return evidence + "".join(demos)
-    # Secondary projects are quick to scan: all original evidence and demos
-    # remain available, but neither consumes vertical space until requested.
-    demo_label = "Interactive demos" if len(demos) > 1 else "Interactive demo"
-    demo_panel = f'<details class="case-evidence-detail case-demo-disclosure"><summary><span>{demo_label}</span><span class="case-evidence-chevron" aria-hidden="true"></span></summary><div class="case-evidence-content">{"".join(demos)}</div></details>' if demos else ""
-    return f"""<section class="case-evidence case-evidence-compact" aria-labelledby="technical-evidence-heading"><div class="wrap">
-<div class="section-heading"><h2 id="technical-evidence-heading">Technical evidence</h2></div>
-<div class="case-evidence-list">
-<details class="case-evidence-detail case-evidence-disclosure" id="technical-evidence"><summary><span>Technical evidence &amp; design notes</span><span class="case-evidence-chevron" aria-hidden="true"></span></summary><div class="case-evidence-content"><div class="case-evidence-list">{"".join(entries)}</div></div></details>{demo_panel}
-</div></div></section>"""
-
 
 
 def project(i, p):
     up = "../"
-    ns = dict(diagram=diagram, bars=bars, chart=chart, nums=nums, up=up, SRC=SRC, json=json)
-    exec(compile((SRC / f"{p['slug']}.py").read_text(encoding="utf8"), p["slug"], "exec"), ns)
+    slug = p["slug"]
+    story = STORIES[slug]
+    ns = dict(diagram=diagram, bars=bars, chart=chart, nums=nums, budget=budget, up=up, SRC=SRC, json=json)
+    exec(compile((SRC / f"{slug}.py").read_text(encoding="utf8"), slug, "exec"), ns)
     prev, nxt = PAGES[i - 1], PAGES[(i + 1) % len(PAGES)]
     b = []
-    if p["demo"]:
-        b.append('<a href="#demo">Try the demo</a>')
-    if p["repo"]:
-        b.append(f'<a href="{GH}{p["repo"]}">{ns.get("REPO", "View the code")}</a>')
-    btn = f'<div class="btns">{"".join(b)}</div>' if b else ""
-    note = "" if p["repo"] or "note" in p else '<p class="meta">Code is not public.</p>'
-    _, contribution, result, validation = RECRUITER_INFO[p["slug"]]
-    facts = f'<div class="case-facts case-hero-result"><p><strong>{html.escape(result)}</strong></p><p>{html.escape(validation)}</p></div>'
-    overview = case_overview(p["slug"], contribution, validation)
-    evidence = project_evidence(p["slug"], ns["BODY"])
-    _, _, art_bg, art_fg = CARD_INFO[p["slug"]]
+    if p["demo"]: b.append('<a href="#demo">Try the demo</a>')
+    if p["repo"]: b.append(f'<a href="{GH}{p["repo"]}">{ns.get("REPO", "View the code")}</a>')
+    b.append('<a class="appendix-link" href="#technical-evidence">Technical appendix ↓</a>')
+    btn = f'<div class="btns">{"".join(b)}</div>'
+    evidence = project_evidence(slug, ns["BODY"])
+    hero_art = ""
+    if slug == "cache-bist":
+        hero_art = f'<figure class="art photo"><a href="../assets/img/die.webp" target="_blank" rel="noopener">{art(slug, up)}</a><figcaption>Fabricated 180nm cache die · <a href="../assets/img/die.webp" target="_blank" rel="noopener">View original image ↗</a></figcaption></figure>'
+    hero_class = "signature-hero" if hero_art else "editorial-hero"
     body = f"""<header>{nav(up)}
-<div class="hero"><div class="wrap"><div><h1>{p['title']}</h1><p>{p['line']}</p><p class="meta">{p['meta']}</p>{facts}{btn}{note}</div>
-<div class="art{' photo' if p['slug'] == 'cache-bist' else ' plot' if p['slug'] == 'sdr-link' else ''}" style="--f:{art_bg};--o:{art_fg}">{art(p['slug'], up)}</div></div></div></header>
-<main id="main">{overview}{evidence}</main>
-<nav class="next" aria-label="Other pages"><a rel="prev" href="../{prev['slug']}/" style="--f:{prev['f']};--o:{prev['o']}"><span>Previous</span>{title_case(prev['short'])}</a><a rel="next" href="../{nxt['slug']}/" style="--f:{nxt['f']};--o:{nxt['o']}"><span>Next</span>{title_case(nxt['short'])}</a></nav>
-<footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#internships">Internships</a><a href="../#projects">Projects</a><a href="../#timeline">Timeline</a><a href="../assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a><span class="keys">Left and right arrow keys move between pages.</span></div></footer>"""
-    s = f'<script src="{up}assets/models.js"></script><script src="{up}assets/site.js?v={SITE_JS_VERSION}"></script>' + (f'<script src="{up}assets/demos.js"></script>' if "data-demo" in body else "")
-    out = ROOT / p["slug"]
-    out.mkdir(exist_ok=True)
-    (out / "index.html").write_text(shell(f"{p['short']} | Pei-yu Xie", p["line"], body, up, p["f"], p["o"], s), encoding="utf8", newline="\n")
+<div class="hero {hero_class}"><div class="wrap"><div class="case-introduction"><a class="back-to-work" href="../#projects">← Back to work</a>
+<p class="case-eyebrow">{html.escape(story['label'])}</p><h1>{p['title']}</h1><p class="story-hook">{html.escape(story['hook'])}</p><p class="meta">{p['meta']}</p><p class="story-role"><strong>My role:</strong> {html.escape(story['role'])}</p>{btn}</div>{hero_art}</div></div></header>
+<main id="main" class="story-main" data-project="{slug}">{evidence}</main>
+<div class="wrap project-end"><a class="text-link" href="../#projects">← Back to all work</a><a class="text-link" href="../#contact">Discuss a project ↗</a></div>
+<nav class="next" aria-label="Other pages"><a rel="prev" href="../{prev['slug']}/"><span>Previous</span>{title_case(prev['short'])}</a><a rel="next" href="../{nxt['slug']}/"><span>Next</span>{title_case(nxt['short'])}</a></nav>
+<footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#projects">Work</a><a href="../timeline/">Timeline</a><a href="../assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a><a href="mailto:{EMAIL}">Email</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a></div></footer>"""
+    scripts = f'<script src="{up}assets/models.js"></script><script src="{up}assets/site.js?v={SITE_JS_VERSION}"></script>' + (f'<script src="{up}assets/demos.js?v={hashlib.sha256((ROOT / "assets/demos.js").read_bytes()).hexdigest()[:10]}"></script>' if "data-demo" in body else "")
+    out = ROOT / slug; out.mkdir(exist_ok=True)
+    (out / "index.html").write_text(shell(f"{p['short']} | Pei-yu Xie", p["line"], body, up, "#302b27", "#fffdf9", scripts), encoding="utf8", newline="\n")
 
 
 # Homepage dates are sourced from project write-ups and the supplied CV.
@@ -428,7 +431,7 @@ RECRUITER_INFO = {
         "Real-time VGA rendering without a frame buffer",
         "Demonstrated on an Artix-7 FPGA"),
     "rtl-labs": (
-        "RTL and VLSI labs",
+        "Early RTL & VLSI experiments",
         "Completed eight individual assignments spanning FPGA logic, transistor-level circuits and physical design of a 16nm cache.",
         "+0.973 ns setup slack on the 16nm cache",
         "Physical implementation and STA"),
@@ -460,17 +463,17 @@ def index():
     # Homepage summaries are intentionally brief. Detailed ownership and methodology
     # remain in the existing case studies, including the validation labels.
     summaries = {
-        "cache-bist": "Designed the RTL and BIST of a 32-entry, 128-bit fully associative cache.",
-        "mash-modulator": "Implemented a three-stage MASH modulator for fractional-N division and quantization-noise shaping.",
-        "dnn-accelerator": "Co-designed the PE array and distributed-SRAM RTL for standard, pointwise and depthwise convolution.",
-        "axi-traffic": "Developed a configurable Verilog AXI4 generator for memory-interconnect bandwidth and latency evaluation.",
-        "test-automation": "Built a Python framework for equipment control, firmware test execution and reporting.",
-        "ai-on-chip": "Low-precision training, accelerator dataflow, and efficient LLM attention.",
-        "pll": "Transistor-level charge-pump PLL for a wireline transmitter.",
-        "sdr-link": "Synchronization, equalization and OFDM on real software-defined radios.",
-        "ic-lab": "Three compact Verilog designs verified and synthesized in 16nm.",
-        "fpga-game": "A hardware-only interactive game with VGA output and keyboard input.",
-        "rtl-labs": "LUT multiplier and 16nm cache RTL-to-GDSII implementation.",
+        "cache-bist": "How do you test a fabricated cache when only 26 signal pads are available?",
+        "mash-modulator": "Fitting three-stage fractional division into a 2 ns timing budget.",
+        "dnn-accelerator": "Rethinking memory distribution to keep more processing elements active.",
+        "axi-traffic": "Generating controlled memory traffic so interconnect bandwidth and latency can be evaluated.",
+        "test-automation": "Turning manual firmware tests into an engineer-configurable workflow.",
+        "ai-on-chip": "Exploring how shared precision, dataflow and attention change inference cost.",
+        "pll": "Designing a stable serializer clock while limiting reference spurs.",
+        "sdr-link": "Recovering scattered symbols from a real radio capture.",
+        "ic-lab": "Placing a Tetris piece and clearing rows in one clock cycle.",
+        "fpga-game": "My early Verilog game, with graphics generated by digital logic.",
+        "rtl-labs": "The cache coursework that led to a real chip, plus a square-table multiplier.",
     }
     def card(slug):
         p = by_slug[slug]
@@ -487,7 +490,8 @@ def index():
         if slug in FEATURED:
             # The homepage hero already shows the die. Show its real test board here instead.
             picture = ('<img src="assets/img/bench-pcb.webp" width="1000" height="1333" loading="lazy" alt="Fabricated cache chip mounted on its custom test PCB with jumper wires">'
-                       if slug == "cache-bist" else art(slug, ""))
+                       if slug == "cache-bist" else utilization(True) if slug == "dnn-accelerator" else
+                       budget([("Clock to adder input",.13),("Third-stage adder",.58),("Cancellation and output logic",.24),("Output delay",.60),("Clock uncertainty",.10),("Setup slack",.35)], True))
             visual = f'<div class="card-art" style="--f:{art_bg};--o:{art_fg}">{picture}</div>'
         return f'''<a class="{classes}" href="{slug}/">
             {visual}<div class="card-content"><div class="card-meta"><span>{kind}</span><span>{date}</span></div>
@@ -498,19 +502,22 @@ def index():
         entries = []
         for date, slug in events:
             if slug:
-                title = f'<a href="{slug}/">{by_slug[slug]["short"]} <span aria-hidden="true">↗</span></a>'
+                title = f'<a href="../{slug}/">{by_slug[slug]["short"]} <span aria-hidden="true">↗</span></a>'
             else:
-                title = '<a href="#research">UCLA research <span aria-hidden="true">↗</span></a>'
+                title = '<a href="../#research">UCLA research <span aria-hidden="true">↗</span></a>'
             entries.append(f'<li><span class="timeline-date">{date}</span><div><h3>{title}</h3></div></li>')
         timeline.append(f'<details class="timeline-group" open><summary class="timeline-summary"><span class="timeline-year">{year}</span><span class="timeline-count">{len(entries)} entries</span><span class="timeline-chevron" aria-hidden="true"></span></summary><ol>{"".join(entries)}</ol></details>')
-    body = (SRC / "index.html").read_text(encoding="utf8").replace("{{nav}}", nav("")).replace("{{work}}", "".join(card(p["slug"]) for p in PAGES if p.get("work"))).replace("{{featured}}", "".join(card(s) for s in FEATURED)).replace("{{cards}}", "".join(card(s) for s in PROJECT_ORDER if s not in FEATURED)).replace("{{timeline}}", "".join(timeline)).replace("{{gh}}", GH).replace("{{li}}", LI)
-    (ROOT / "index.html").write_text(shell("Pei-yu Xie | Digital IC Design, ASIC Physical Design & AI Hardware", "Electrical and Computer Engineering at UCLA. Digital IC and AI hardware projects, from RTL to measured silicon.", body, "", "var(--bg)", "var(--ink)", f'<script src="assets/home.js?v={HOME_JS_VERSION}" defer></script>'), encoding="utf8", newline="\n")
+    body = (SRC / "index.html").read_text(encoding="utf8").replace("{{nav}}", nav("")).replace("{{work}}", "".join(card(p["slug"]) for p in PAGES if p.get("work"))).replace("{{featured}}", "".join(card(s) for s in FEATURED)).replace("{{cards}}", "".join(card(s) for s in PROJECT_ORDER if s not in FEATURED)).replace("{{timeline}}", "".join(timeline)).replace("{{gh}}", GH).replace("{{li}}", LI).replace("{{email}}", EMAIL)
+    timeline_body = f"""{nav("../")}<header class="wrap timeline-header"><a class="back-to-work" href="../#projects">← Back to work</a><h1>Project timeline</h1><p>Research, industry work and projects in chronological order.</p></header><main class="wrap timeline-page-content" id="main"><div class="timeline">{"".join(timeline)}</div></main><footer class="home-footer"><div class="wrap"><span>Pei-yu Xie</span><a href="../#projects">Work</a><a href="../#contact">Contact</a><a href="../assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a></div></footer>"""
+    (ROOT / "timeline").mkdir(exist_ok=True)
+    (ROOT / "timeline/index.html").write_text(shell("Project Timeline | Pei-yu Xie", "Chronology of engineering projects and research.", timeline_body, "../", "#302b27", "#fffdf9", page_class="home-page timeline-page"), encoding="utf8", newline="\n")
+    (ROOT / "index.html").write_text(shell("Pei-yu Xie | Digital IC Design, ASIC Physical Design & AI Hardware", "Electrical and Computer Engineering at UCLA. Engineering projects in digital IC design, ASIC physical design and AI hardware.", body, "", "var(--bg)", "var(--ink)", f'<script src="assets/home.js?v={HOME_JS_VERSION}" defer></script>'), encoding="utf8", newline="\n")
 
 
 def check():
     """Every local link, image and anchor must exist."""
     bad = 0
-    for f in [ROOT / "index.html", *(ROOT / p["slug"] / "index.html" for p in PAGES)]:
+    for f in [ROOT / "index.html", ROOT / "timeline/index.html", *(ROOT / p["slug"] / "index.html" for p in PAGES)]:
         t = f.read_text(encoding="utf8"); ids = re.findall(r'\bid="([^"]+)"', t)
         for d in {i for i in ids if ids.count(i) > 1}:
             print("duplicate id", f, d); bad += 1
@@ -528,5 +535,5 @@ if __name__ == "__main__":
         project(i, p)
     index()
     n = check()
-    print("built", len(PAGES) + 1, "pages,", n, "problems")
+    print("built", len(PAGES) + 2, "pages,", n, "problems")
     sys.exit(bool(n))

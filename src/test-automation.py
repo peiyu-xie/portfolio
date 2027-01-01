@@ -4,10 +4,10 @@ flow = diagram(1080, 270, [
     ("b", 240, 190, 180, 60, "HTML report", "always completed", "k"), ("a", "M330 130V188"), ("a", "M240 115H205V220H90V132"), ("t", 98, 240, "PASS or FAIL per row"),
 ], "An Excel sheet drives a Python runner, which talks to the motor drive over RS-485 and writes a report", "m9")
 def row(a, b, c): return f"<div><p><strong>{a}</strong></p><p>{b}</p><p>{c}</p></div>"
-BODY = nums([("About 10", "engineers on the team used it"), ("1 year+", "reported use, then maintained by the next intern")]) + f"""
+BODY = nums([("About 10", "reported users on the team; not independently verified"), ("1 year+", "reported use, then maintained by the next intern; not independently verified")]) + f"""
 <section><div class="wrap"><div class="head"><h2>Test framework architecture</h2><p>Each Excel row specifies a register operation and acceptable values, allowing engineers to author tests without modifying Python.</p></div>{flow}</div></section>
 
-<section class="demo" id="demo" data-demo="bench"><div class="wrap"><div class="head"><h2>Run a test on a simulated drive</h2><p>Pick a fault and start the test. Watch which rows run, which are skipped and what the report says.</p></div>
+<section class="demo" id="demo" data-demo="bench"><div class="wrap"><div class="head"><h2>Simulated drive test runner</h2><p>Pick a fault and start the test. Watch which rows run, which are skipped and what the report says.</p></div>
 <div class="ctl"><label for="t-f">Fault in the drive<select id="t-f"><option value="none">None</option><option value="volt">Supply voltage too high</option><option value="fan">Fan does not start</option><option value="hot">Drive runs hot</option><option value="cable">Cable comes loose at row 6</option></select></label><button type="button" class="go" id="t-go">Run test</button></div>
 <div class="tbl"><table class="steps"><thead><tr><th>Row</th><th>Step</th><th>Accepts</th><th>Condition</th><th>Reading</th><th>Result</th></tr></thead><tbody id="t-b"></tbody></table></div><p class="out" id="t-o" aria-live="polite"></p><p style="font-size:15px">The steps and values are made up for this page.</p></div></section>
 

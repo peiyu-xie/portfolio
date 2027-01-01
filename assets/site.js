@@ -49,7 +49,7 @@
   document.querySelectorAll("[data-chart]").forEach(b => mount(b, JSON.parse(b.dataset.chart)));
   window.lineChart = lineChart;
   addEventListener("keydown", e => {
-    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest("input,select,textarea,button,summary,canvas")) return;
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest("input,select,textarea,button,summary,canvas,a,[contenteditable],[tabindex],.tbl,.dg,.demo")) return;
     const a = {ArrowRight:document.querySelector("a[rel=next]"),ArrowLeft:document.querySelector("a[rel=prev]")}[e.key]; if (a) location.href = a.href;
   });
 }

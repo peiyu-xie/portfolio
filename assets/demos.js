@@ -87,11 +87,11 @@
         const tb = $("a-tb"); tb.textContent = ""; const tr = (c, k) => tb.append(h("tr", {}, ...c.map((v, i) => h(k, i ? { class: "n" } : {}, String(v))))); tr(["Burst", "Start address", "Transfers", "Bytes"], "th"); r.forEach((b, i) => tr([i + 1, hex(b.addr), b.beats, (b.beats * size).toLocaleString("en-US")], "td"));
       };
       const bw = () => {
-        const n = +$("a-ot").value, L = +$("a-la").value, f = k => Math.min(100, 100 * k * 16 / (L + 16)); $("a-otv").textContent = n; $("a-lav").textContent = L; const need = Math.ceil((L + 16) / 16);
+        const n = +$("a-ot").value, L = +$("a-la").value, B = +$("a-burst").value, f = k => Math.min(100, 100 * k * B / (L + B)); $("a-otv").textContent = n; $("a-lav").textContent = L; const need = Math.ceil((L + B) / B);
         $("a-bt").textContent = ""; $("a-bt").append("The bus is busy ", h("strong", {}, f(n).toFixed(0) + "%"), " of the time. ", n >= need ? "More requests would only wait in line." : `At this latency it takes ${need} requests in flight to fill it.`);
         lineChart($("a-ch"), { title: "Bus use against requests in flight", xl: "Requests in flight", yl: "Bus use (%)", xu: "in flight", yu: "%", x0: 0, x1: 32, y0: 0, y1: 100, xt: [0, 8, 16, 24, 32], yt: [0, 25, 50, 75, 100], labels: false, table: false, h: 280, series: [{ n: "Bus use", p: Array.from({ length: 32 }, (_, i) => [i + 1, +f(i + 1).toFixed(1)]) }, { n: "Your setting", p: [[n, 0], [n, +f(n).toFixed(1)]], c: "s2" }] });
       };
-      for (const i of ["a-ad", "a-ln", "a-sz"]) on(i, "input", split); for (const i of ["a-ot", "a-la"]) on(i, "input", bw); new ResizeObserver(bw).observe($("a-ch").parentElement); split(); bw();
+      for (const i of ["a-ad", "a-ln", "a-sz"]) on(i, "input", split); for (const i of ["a-ot", "a-la", "a-burst"]) on(i, "input", bw); new ResizeObserver(bw).observe($("a-ch").parentElement); split(); bw();
     },
     bench() {
       const F = () => $("t-f").value; let run = 0;
