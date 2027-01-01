@@ -343,11 +343,11 @@ def index():
     # Homepage summaries are intentionally brief. Detailed ownership and methodology
     # remain in the existing case studies, including the validation labels.
     summaries = {
-        "cache-bist": "A 32×128-bit self-testing cache, from RTL to fabricated and measured silicon.",
-        "mash-modulator": "Three-stage fractional-N divider control, implemented in 16nm FinFET.",
-        "dnn-accelerator": "Distributed SRAM buffers that keep processing elements active on depthwise layers.",
-        "axi-traffic": "Configurable AXI4 traffic generator for memory-interconnect bandwidth and latency testing.",
-        "test-automation": "Python-driven firmware test automation with equipment control and automated reports.",
+        "cache-bist": "Testing a cache through limited I/O is difficult. I designed the cache and BIST RTL for a 32×128-bit chip that tests itself.",
+        "mash-modulator": "A fractional-N PLL needs a precise average divider ratio. I implemented a three-stage MASH to shape quantization noise.",
+        "dnn-accelerator": "Depthwise convolution left three of four PE columns idle. Our distributed SRAM architecture enabled all four to work.",
+        "axi-traffic": "How do you measure a memory interconnect? I designed an AXI4 generator to issue repeatable, configurable traffic.",
+        "test-automation": "Repetitive firmware tests consumed lab time. I built a Python framework to automate equipment control, test execution and reporting.",
         "ai-on-chip": "Low-precision training, accelerator dataflow, and efficient LLM attention.",
         "pll": "Transistor-level charge-pump PLL for a wireline transmitter.",
         "sdr-link": "Synchronization, equalization and OFDM on real software-defined radios.",
