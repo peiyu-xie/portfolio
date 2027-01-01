@@ -9,12 +9,16 @@
 <meta property="og:description" content="A 32-entry fully associative cache with built-in self-test, taken from RTL to a fabricated chip and then measured on a tester we built.">
 <meta name="theme-color" content="#3a1c0a">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body style="--field:#3a1c0a;--on:#fff">
+<body class="project-page" style="--field:#3a1c0a;--on:#fff">
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="top"><nav class="wrap" aria-label="Main"><a href="../">Pei-yu Xie</a><a href="../#internships">Internships</a><a href="../#projects">Projects</a><a href="https://github.com/peiyu-xie/">GitHub</a><a href="https://www.linkedin.com/in/peiyu-xie">LinkedIn</a></nav></div>
+<header><div class="top"><nav class="wrap" aria-label="Main navigation">
+    <a class="nav-brand" href="../">Pei-yu Xie<span class="brand-accent">.</span></a>
+    <div class="nav-links"><a href="../#projects">Projects</a><a href="../#internships">Experience</a><a href="../#timeline">Timeline</a><a href="../#about">About</a></div>
+    <a class="nav-cv" href="../assets/Peiyu_Xie_Resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+    </nav></div>
 <div class="hero"><div class="wrap"><div><h1>A cache that tests itself, taped out in 180nm</h1><p>A 32-entry fully associative cache with built-in self-test, taken from RTL to a fabricated chip and then measured on a tester we built.</p><p class="meta">UCLA tapeout course sequence, 2026. With <span class=nb>Shu-Wei Chen</span>.</p><div class="btns"><a href="#demo">Try the demo</a><a href="https://github.com/peiyu-xie/ucla-209-cache-bist">View the code</a></div></div>
 <div class="art photo"><img src="../assets/img/die.webp" width="1400" height="1377" alt="Die photo of the fabricated chip: a square core surrounded by 32 gold bond pads"></div></div></div></header>
 <main id="main"><section class="nums"><div class="wrap"><dl><div><dt>self-test on silicon, 1.62 to 1.98 V</dt><dd>≥125 MHz</dd></div><div><dt>self-test failures at 98.8, 100 and 111 MHz</dt><dd>0 of 600</dd></div><div><dt>carry a 160-bit write frame</dt><dd>26 pads</dd></div><div><dt>digital core, 10,838 cells</dt><dd>0.50 mm²</dd></div></dl></div></section>
@@ -50,7 +54,7 @@
 
 <section><div class="wrap"><h2>What I would change</h2><ul class="plain"><li><strong>Register the Hit output.</strong> One flip-flop removes the only real setup violation.</li><li><strong>Read every entry in self-test.</strong> The 51 compares land on 18 of the 32 entries. Walking through all the stored tags would close that gap.</li><li><strong>Add a valid bit.</strong> After reset, address 0xFFFF hits every entry that has not been written.</li><li><strong>Make the signature readable.</strong> Then a failure can be diagnosed, not only detected.</li></ul></div></section></main>
 <nav class="next" aria-label="Other pages"><a rel="prev" href="../test-automation/" style="--f:#9fe0c6;--o:#10231c"><span>Previous</span>Delta: test automation</a><a rel="next" href="../mash-modulator/" style="--f:#2a34c9;--o:#fff"><span>Next</span>16nm delta-sigma modulator</a></nav>
-<footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#internships">Internships</a><a href="../#projects">Projects</a><a href="https://github.com/peiyu-xie/">GitHub</a><a href="https://www.linkedin.com/in/peiyu-xie">LinkedIn</a><span class="keys">Left and right arrow keys move between pages.</span></div></footer>
+<footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#internships">Internships</a><a href="../#projects">Projects</a><a href="../#timeline">Timeline</a><a href="../assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a><a href="https://github.com/peiyu-xie/">GitHub</a><a href="https://www.linkedin.com/in/peiyu-xie">LinkedIn</a><span class="keys">Left and right arrow keys move between pages.</span></div></footer>
 <script src="../assets/models.js"></script><script src="../assets/site.js"></script><script src="../assets/demos.js"></script>
 </body>
 </html>
