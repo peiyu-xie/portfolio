@@ -259,6 +259,26 @@ def nav(up):
     </nav></div>'''
 
 
+def work_visual(slug):
+    if slug == "axi-traffic":
+        # Public protocol example: aligned 8-byte beats at 0x0FE0 (8 beats).
+        # Four beats fit before the 4 KiB boundary, four after it.
+        return """<div class="work-visual axi-visual" role="img" aria-label="Illustrative AXI4 burst split: one eight-beat, 64-byte request is divided into two four-beat bursts at the 4 KB address boundary. Each beat is 8 bytes.">
+            <div class="work-visual-label">Illustrative AXI4 burst split</div>
+            <div class="axi-addresses"><span>0x0FE0</span><span>0x1000</span><span>0x1020</span></div>
+            <div class="axi-request"><span>8 beats · 64 bytes</span></div>
+            <div class="axi-split"><span>4 beats</span><span>4 beats</span></div>
+            <div class="axi-note" aria-hidden="true"><span>8 B/beat</span><span>4 KB boundary</span><span></span></div>
+        </div>"""
+    if slug == "test-automation":
+        return """<div class="work-visual automation-visual" role="img" aria-label="The Excel test plan configures the Python test runner, which controls the motor drive over RS-485 and writes an HTML report.">
+            <div class="work-visual-label">Test automation workflow</div>
+            <div class="automation-flow"><span>Excel<br>test plan</span><b aria-hidden="true">→</b><span class="runner">Python<br>runner</span><b aria-hidden="true">→</b><span>Motor<br>drive</span></div>
+            <div class="automation-report"><span aria-hidden="true">↓</span><span>HTML report</span></div>
+        </div>"""
+    return ""
+
+
 def utilization(compact=False):
     def row(label, active):
         cells = "".join(f'<span class="pe-column{" active" if i < active else ""}" aria-hidden="true">{"".join("<i></i>" for _ in range(4))}</span>' for i in range(4))
@@ -466,8 +486,8 @@ def index():
         "cache-bist": "How do you test a fabricated cache when only 26 signal pads are available?",
         "mash-modulator": "Fitting three-stage fractional division into a 2 ns timing budget.",
         "dnn-accelerator": "Rethinking memory distribution to keep more processing elements active.",
-        "axi-traffic": "Generating controlled memory traffic so interconnect bandwidth and latency can be evaluated.",
-        "test-automation": "Turning manual firmware tests into an engineer-configurable workflow.",
+        "axi-traffic": "Configurable memory traffic for bandwidth and latency evaluation.",
+        "test-automation": "Excel-driven firmware verification and reporting.",
         "ai-on-chip": "Exploring how shared precision, dataflow and attention change inference cost.",
         "pll": "Designing a stable serializer clock while limiting reference spurs.",
         "sdr-link": "Recovering scattered symbols from a real radio capture.",
@@ -486,7 +506,7 @@ def index():
             classes += " featured-card"
         if slug == "cache-bist":
             classes += " die-card"
-        visual = ""
+        visual = work_visual(slug) if p.get("work") else ""
         if slug in FEATURED:
             # Show the fabricated die once on the homepage; bench photos live in the case study.
             picture = ('<img src="assets/img/die.webp" width="1400" height="1377" loading="lazy" alt="Microscope photograph of the fabricated 180nm cache die and its gold bond pads">'
