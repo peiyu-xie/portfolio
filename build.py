@@ -305,7 +305,7 @@ def story_intro(slug):
 </div><figure class="bench-story"><img src="../assets/img/bench-tester.webp" width="1000" height="1333" loading="lazy" alt="PYNQ-Z2-based hardware tester connected to the chip test setup"><figcaption>The PYNQ-Z2 tester counts clocks until DONE; its state machine runs on the chip’s clock.</figcaption></figure></div>
 <div class="measurement-limit"><h3>One chip, two test paths</h3>{bars([("Internal BIST",125,"125 MHz"),("External read/write",31.25,"31.25 MHz")],(0,))}<p class="small-note">Highest reported passing frequencies, not equivalent measures of maximum performance. Read-back errors occurred at 62.5 MHz; board-level timing or signal integrity is a plausible explanation, not an isolated root cause.</p></div>
 </div></section>
-<section class="story-chapter"><div class="wrap story-split"><div><h2>Debugging beyond the RTL</h2><p>We first used an FPGA copy of the cache RTL, then moved the same tester to the fabricated chip. The read-back value remained at the tester’s idle pattern, 0xAAAA. Checking the board exposed level-shifter direction and enable issues.</p><p>At higher frequencies, a programmable read delay helped calibrate the board-level return path. The detailed debug log, test table and sign-off limitations are available below.</p></div><figure class="bench-story"><img src="../assets/img/bench-pcb.webp" width="1000" height="1333" loading="lazy" alt="Custom PCB carrying the fabricated cache and connected jumper wires"><figcaption>Test PCB designed and soldered by Shu-Wei Chen; it shifts between 1.8 V and 3.3 V. Silicon testing was shared.</figcaption></figure></div></section>"""
+<section class="story-chapter"><div class="wrap story-split"><div><h2>Debugging beyond the RTL</h2><p>We first used an FPGA copy of the cache RTL, then moved the same tester to the fabricated chip. The read-back value remained at the tester’s idle pattern, 0xAAAA. Checking the board exposed level-shifter direction and enable issues.</p><p>At higher frequencies, a programmable read delay helped calibrate the board-level return path. The debug log below records the symptoms, causes and fixes.</p></div><figure class="bench-story"><img src="../assets/img/bench-pcb.webp" width="1000" height="1333" loading="lazy" alt="Custom PCB carrying the fabricated cache and connected jumper wires"><figcaption>Test PCB designed and soldered by Shu-Wei Chen; it shifts between 1.8 V and 3.3 V. Silicon testing was shared.</figcaption></figure></div></section>"""
     if slug == "dnn-accelerator":
         return f"""<section class="story-chapter"><div class="wrap story-split"><div><h2>Keeping more processing elements active</h2><p>A conventional single input buffer leaves three of four columns inactive during depthwise mapping. Distributed SRAMs let each column receive its own channel's input.</p><p><strong>1 of 4 → 4 of 4 active columns.</strong> This is a steady-state dataflow comparison, excluding startup cycles; it is not a demonstrated 4× network-level speedup.</p><p class="small-note">TSMC 90nm synthesis: 100 MHz, +1.75 ns setup slack, 738,066 µm² cell area. Full-network throughput and energy are unmeasured.</p></div><figure>{utilization()}<figcaption>Schematic comparison of active columns. Not a literal physical layout.</figcaption></figure></div></section>"""
     if slug == "axi-traffic":
@@ -315,40 +315,91 @@ def story_intro(slug):
     return ""
 
 
+# The first screen answers "what did you achieve?" without requiring a toggle.
+# These descriptions summarize the original project evidence, not new results.
+CASE_RESULT_NOTES = {
+    "cache-bist": "Highest tested passing BIST frequency: 125 MHz at room temperature across 1.62–1.98 V. External read/write passed separately at 31.25 MHz; the higher-frequency external errors were not conclusively isolated.",
+    "mash-modulator": "16nm FinFET, 173.09 µm² synthesized cell area and 0.175 mW estimated power. The timing result assumes an ideal clock and no wire load; it is not post-layout or silicon performance.",
+    "dnn-accelerator": "The 8 × 4 array reaches full steady-state depthwise utilization, excluding startup. 90nm synthesis: 100 MHz, +1.75 ns setup slack, 738,066 µm². Full-network throughput and energy are unmeasured.",
+    "axi-traffic": "Configurable address distributions and transfer lengths support repeatable bandwidth and latency evaluation. I checked protocol compliance, handshakes and throughput in RTL simulation. Public diagrams and demos are conceptual, not MediaTek's RTL or internal measurements.",
+    "test-automation": "Average reduction across tests run both manually and with the automation. The Excel-driven runner also supported unattended overnight execution and HTML reporting.",
+    "ai-on-chip": "Modeled 18.22 → 11.64 ms per output token at an 8,192-token prompt and batch 16. Separately, shared-weight training achieved 54.67% CIFAR-100 accuracy at 4-bit precision versus 31.93% after rounding.",
+    "pll": "From a 378.8 MHz reference, simulated lock settles in about 0.4 µs; the reference spur meets the −30 dBc target. No fabricated measurements or locked-loop jitter characterization.",
+    "sdr-link": "Multi-tap equalization corrected distortion in the recorded 60 MHz-sampling capture (12 Msymbol/s). The observed zero symbol errors apply to that capture, not every channel.",
+    "ic-lab": "Tetris met a 3 ns synthesis clock with no setup margin. The three designs passed course tests in RTL and gate-level simulation; physical implementation is not complete.",
+    "fpga-game": "A 25 MHz pixel pipeline draws ROM sprites in real time. The physical monitor displayed the game; strict 60 Hz timing was not independently verified.",
+    "rtl-labs": "The placed-and-routed 16nm cache informed the later 180nm tapeout. The square-table multiplier reduced lookup storage from 65,536 entries to 767.",
+}
+
+def project_result(slug):
+    _, _, result, validation = RECRUITER_INFO[slug]
+    visual = ""
+    if slug == "dnn-accelerator":
+        visual = utilization(True)
+    elif slug == "mash-modulator":
+        visual = budget([("Clock to adder input",.13),("Third-stage adder",.58),("Cancellation and output logic",.24),("Output delay",.60),("Clock uncertainty",.10),("Setup slack",.35)], True)
+    elif slug in ("axi-traffic", "test-automation"):
+        visual = work_visual(slug)
+    return f"""<section class="case-result" aria-labelledby="case-result-title"><div class="wrap case-result-layout{' with-visual' if visual else ''}">
+<div><h2 id="case-result-title">Result at a glance</h2><p class="case-result-value">{html.escape(result)}</p>
+<p class="case-result-kind">{html.escape(validation)}</p><p>{html.escape(CASE_RESULT_NOTES[slug])}</p></div>{visual}</div></section>"""
+
+
 def project_evidence(slug, original):
-    """Promote distinctive evidence; supplementary sections have one disclosure level."""
+    """Keep all original technical content in independent, addressable disclosures."""
     chunks = re.findall(r"<section\b[^>]*>.*?</section>", original, flags=re.S)
     assert chunks and re.sub(r"\s+", "", "".join(chunks)) == re.sub(r"\s+", "", original), slug
     story = STORIES[slug]
-    chosen = story["open"]
     topics, context, demos = [], [], []
     for chunk in chunks:
         opening = chunk.split(">", 1)[0]
-        heading = re.search(r"<h2>(.*?)</h2>", chunk, flags=re.S)
-        if re.search(r'\bclass="[^"]*\bdemo\b', opening):
-            demos.append((html.unescape(heading.group(1)) if heading else "Interactive demo", chunk))
-        elif not heading:
+        heading = re.search(r"<h2(?:\s[^>]*)?>(.*?)</h2>", chunk, flags=re.S)
+        if not heading:
             context.append(chunk)
+            continue
+        title = html.unescape(heading.group(1))
+        # The summary serves as the original heading; preserve additional headings.
+        chunk = chunk[:heading.start()] + chunk[heading.end():]
+        chunk = re.sub(r"<(/?)h2(\b[^>]*)>", r"<\1h3\2>", chunk)
+        if re.search(r'\bclass="[^"]*\bdemo\b', opening):
+            demos.append((title, chunk))
         else:
-            topics.append((html.unescape(heading.group(1)), chunk))
-    assert all(sum(t == name for t,_ in topics) == 1 for name in chosen), (slug,chosen,[t for t,_ in topics])
-    primary = [next(chunk for t,chunk in topics if t == name).replace("<section>", '<section class="story-chapter">', 1) for name in chosen]
-    # For the cache, the full debug log remains in the appendix;
-    # the measurement and two debugging examples are introduced in the story.
-    appendix = [(t,chunk) for t,chunk in topics if t not in chosen]
-    if context: appendix.append(("Additional specifications and results", "".join(context)))
-    if story["demo_open"]:
-        if story.get("demo_first"): primary = [c for _,c in demos] + primary
-        else: primary += [c for _,c in demos]
-    else: appendix += demos
+            topics.append((title, chunk))
+
+    # Preserve the cache measurement rationale and hardware photographs with
+    # the matching measurement/debug logs instead of repeating them upfront.
+    if slug == "cache-bist":
+        extras = re.findall(r"<section\b[^>]*>.*?</section>", story_intro(slug), flags=re.S)
+        assert len(extras) == 2
+        additions = dict(zip(("Silicon measurement results", "Post-silicon debugging"), extras))
+        topics = [(t, re.sub(r"<(/?)h2(\b[^>]*)>", r"<\1h3\2>", additions[t]) + c if t in additions else c)
+                  for t, c in topics]
+    # Prioritize architecture and results on each page. All demos remain directly
+    # reachable from the hero's Try the demo link, regardless of list order.
+    priorities = story["open"]
+    assert all(sum(t == name for t,_ in topics) == 1 for name in priorities)
+    ordered = [next(pair for pair in topics if pair[0] == title) for title in priorities]
+    ordered += [pair for pair in topics if pair[0] not in priorities]
+    if context:
+        ordered.append(("Additional specifications and results", "".join(context)))
+    ordered += demos
+
+    combined_titles = {
+        "AXI4 burst boundary model": "AXI4 burst boundaries and outstanding transactions",
+        "Functional verification": "Functional verification and design limitations",
+        "Design choices": "Design choices and VGA timing",
+        "Equipment communication": "Equipment communication and potential improvements",
+    }
+    demo_titles = {title for title, _ in demos}
     entries = []
-    for title,chunk in appendix:
-        heading = re.search(r"<h2>(.*?)</h2>",chunk,flags=re.S)
-        if heading: chunk = chunk[:heading.start()] + chunk[heading.end():]
-        entries.append(f'<details class="case-evidence-detail"><summary><span>{html.escape(title)}</span><span class="case-evidence-chevron" aria-hidden="true"></span></summary><div class="case-evidence-content">{chunk}</div></details>')
-    return story_intro(slug) + "".join(primary) + f"""<section class="case-evidence technical-appendix" id="technical-evidence" aria-labelledby="technical-evidence-heading"><div class="wrap">
-<div class="section-heading"><h2 id="technical-evidence-heading">Technical appendix</h2></div>
-<div class="case-evidence-list">{"".join(entries)}</div></div></section>"""
+    for title, chunk in ordered:
+        anchor = "detail-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+        label = combined_titles.get(title, title) + (" (interactive)" if title in demo_titles else "")
+        entries.append(f'<details class="case-evidence-detail" id="{anchor}"><summary><span>{html.escape(label)}</span><span class="case-evidence-chevron" aria-hidden="true"></span></summary><div class="case-evidence-content">{chunk}</div></details>')
+    return project_result(slug) + f"""<section class="case-evidence technical-appendix" id="technical-evidence" aria-labelledby="technical-evidence-heading"><div class="wrap">
+<div class="section-heading technical-heading"><div><h2 id="technical-evidence-heading">Technical details</h2><p>Open any topic to explore the design, evidence and trade-offs.</p></div>
+<div class="evidence-actions" hidden><button type="button" data-evidence-action="expand">Expand all</button><button type="button" data-evidence-action="collapse">Collapse all</button></div></div>
+<div class="case-evidence-list" data-case-details>{"".join(entries)}</div></div></section>"""
 
 
 def project(i, p):
@@ -361,7 +412,7 @@ def project(i, p):
     b = []
     if p["demo"]: b.append('<a href="#demo">Try the demo</a>')
     if p["repo"]: b.append(f'<a href="{GH}{p["repo"]}">{ns.get("REPO", "View the code")}</a>')
-    b.append('<a class="appendix-link" href="#technical-evidence">Technical appendix ↓</a>')
+    b.append('<a class="appendix-link" href="#technical-evidence">Technical details ↓</a>')
     btn = f'<div class="btns">{"".join(b)}</div>'
     evidence = project_evidence(slug, ns["BODY"])
     hero_art = ""

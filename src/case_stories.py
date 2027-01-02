@@ -1,8 +1,8 @@
-"""Editorial case introductions and open evidence, derived from the project writeups.
+"""Editorial case introductions and prioritized evidence, derived from the project writeups.
 
 All original evidence remains in the individual project source files. Headings in
-the first list are promoted into the story in the specified order; other sections
-remain available as one-level technical appendices.
+the first list are prioritized in the disclosure list; all original sections
+remain available as independently expandable technical details.
 """
 STORIES = {
     "cache-bist": dict(

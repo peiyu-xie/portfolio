@@ -1079,3 +1079,47 @@ button {font-family:"IBM Plex Sans",Arial,sans-serif}
 /* Make prior industry experience scannable without adding a second block. */
 .home-page .hero-description .hero-employer {font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .home-page .hero-description .hero-employer:hover {color:var(--accent-dark);text-decoration-color:currentColor}
+
+/* A concise case summary, followed by interview-ready, independent disclosures. */
+.project-page .story-main .case-result {padding-block:clamp(22px,3vw,35px);background:var(--surface)}
+.case-result-layout {display:grid;gap:24px;align-items:center}
+.case-result-layout.with-visual {grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.case-result h2 {font-size:14px;letter-spacing:.02em;color:var(--soft);font-weight:600}
+.story-main .case-result .case-result-value {font-size:clamp(24px,3vw,36px);line-height:1.2;letter-spacing:-.025em;font-weight:600;margin:8px 0}
+.story-main .case-result .case-result-kind {font-size:14px;font-weight:600;color:var(--accent-dark);margin:4px 0 8px}
+.story-main .case-result p:last-child {margin:8px 0 0;max-width:82ch}
+.case-result-layout .work-visual {min-height:0}
+.case-result-layout .timing-budget,.case-result-layout .util-visual {margin:0}
+.project-page .story-main .technical-appendix {padding-block:clamp(25px,4vw,44px)}
+.technical-heading {align-items:center;gap:14px;margin-bottom:18px}
+.technical-heading p {font-size:15px;line-height:1.5;color:var(--soft);margin:7px 0 0}
+.evidence-actions {display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.evidence-actions button {min-height:44px;padding:8px 14px;font-size:14px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink)}
+.evidence-actions button:not(:disabled):hover {border-color:var(--accent);color:var(--accent-dark)}
+.evidence-actions button:disabled {opacity:.55}
+.technical-appendix .case-evidence-detail {scroll-margin-top:18px}
+.technical-appendix .case-evidence-detail > summary {min-height:58px;gap:18px}
+.technical-appendix .case-evidence-detail > summary:hover {background:var(--surface)}
+.technical-appendix .case-evidence-detail > summary:focus-visible,.evidence-actions button:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.technical-appendix .case-evidence-detail > summary > span:first-child {min-width:0;overflow-wrap:anywhere}
+.technical-appendix .case-evidence-content .ctl input[type=range] {max-width:100%}
+.technical-appendix .case-evidence-content .tbl table {max-width:none}
+.technical-appendix .case-evidence-content .story-chapter {padding-block:0}
+.technical-appendix .case-evidence-content .story-chapter + section {margin-top:24px}
+.technical-appendix .case-evidence-content h3 {overflow-wrap:anywhere}
+.research-details {margin:12px 0;background:var(--paper);border-radius:3px}
+.research-details > summary {min-height:48px;font-size:15px;padding:11px 14px}
+.research-details .case-evidence-content {padding:14px}
+.research-details h4 {font-size:15px;margin:0 0 6px}
+.research-details p {font-size:15px;margin:0 0 14px}
+.research-details p:last-child {margin-bottom:0}
+@media(max-width:800px) {
+  .case-result-layout.with-visual {grid-template-columns:minmax(0,1fr);gap:15px}
+  .case-result-layout .work-visual,.case-result-layout .timing-budget,.case-result-layout .util-visual {max-width:460px;width:100%}
+  .technical-heading {align-items:flex-start;flex-direction:column}
+  .technical-appendix .case-evidence-content .pair,.technical-appendix .case-evidence-content .two,.technical-appendix .case-evidence-content .trio {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px) {
+  .technical-appendix .case-evidence-detail > summary {min-height:54px;padding:13px 4px;font-size:17px;line-height:1.35}
+  .technical-appendix .case-evidence-content {padding-block:16px!important}
+}

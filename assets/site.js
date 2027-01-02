@@ -75,3 +75,30 @@
   addEventListener('hashchange', () => revealCaseTarget(location.hash));
   revealCaseTarget(location.hash);
 }
+
+/* Interview reference: independent native disclosures plus a page-wide control. */
+{
+  const list = document.querySelector('[data-case-details]');
+  if (list) {
+    const entries = [...list.querySelectorAll(':scope > details')];
+    const actions = document.querySelector('.evidence-actions');
+    const expand = actions.querySelector('[data-evidence-action="expand"]');
+    const collapse = actions.querySelector('[data-evidence-action="collapse"]');
+    const sync = () => {
+      expand.disabled = entries.every(d => d.open);
+      collapse.disabled = entries.every(d => !d.open);
+    };
+    entries.forEach(d => d.addEventListener('toggle', sync));
+    actions.addEventListener('click', e => {
+      const button = e.target.closest('[data-evidence-action]');
+      if (!button) return;
+      const open = button.dataset.evidenceAction === 'expand';
+      entries.forEach(d => { d.open = open; });
+      sync();
+      // Keep keyboard focus on an available control after a bulk action.
+      (open ? collapse : expand).focus({preventScroll:true});
+    });
+    actions.hidden = false;
+    sync();
+  }
+}
