@@ -1123,3 +1123,27 @@ button {font-family:"IBM Plex Sans",Arial,sans-serif}
   .technical-appendix .case-evidence-detail > summary {min-height:54px;padding:13px 4px;font-size:17px;line-height:1.35}
   .technical-appendix .case-evidence-content {padding-block:16px!important}
 }
+
+/* Shared navigation and compact technical evidence. */
+.top .wrap {gap:clamp(15px,2.2vw,30px)}
+.top nav .nav-links {gap:clamp(15px,2.1vw,27px);flex-wrap:nowrap}
+.top nav .nav-links a[aria-current="page"] {color:var(--accent-dark);font-weight:700;text-decoration:underline;text-underline-offset:.35em}
+.home-page .featured-grid .card-content p.card-tools {margin:-5px 0 15px;font-size:13px;line-height:1.45;color:var(--soft);font-weight:500}
+.project-page .hero .case-tools {margin:8px 0 0;font-size:15px;line-height:1.5}
+.original-evidence {max-width:860px;margin:24px 0 0}
+.original-evidence img {width:100%;height:auto;border:1px solid var(--line)}
+.original-evidence figcaption {max-width:unset}
+@media(max-width:900px) {
+  .top .wrap {grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-top:7px;padding-bottom:3px}
+  .top .nav-brand {grid-column:1;grid-row:1}
+  .top nav .nav-cv {grid-column:2;grid-row:1;min-height:38px}
+  .top nav .nav-links {grid-column:1/-1;grid-row:2;justify-content:space-between;gap:8px}
+}
+@media(max-width:480px) {
+  .nav-timeline-prefix {display:none}
+  .top nav .nav-links {gap:5px}
+  .top nav .nav-links a {font-size:13px}
+}
+@media(max-width:355px) {
+  .top nav .nav-links a {font-size:12px}
+}

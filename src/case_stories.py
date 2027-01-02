@@ -6,14 +6,14 @@ remain available as independently expandable technical details.
 """
 STORIES = {
     "cache-bist": dict(
-        hook="On a pad-limited chip, a failing external interface does not necessarily mean the cache core is broken. Built-in self-test gave us another way to investigate.",
+        hook="With only 26 signal pads, we serialized the external interface and used an on-chip LFSR/MISR self-test to check the cache core independently.",
         role="I designed the cache and BIST RTL and handled synthesis. Shu-Wei Chen designed and soldered the test PCB; we shared physical implementation and silicon testing.",
         label="Silicon bring-up · UCLA",
         open=["BIST and external interface"],
         demo_open=True,
         intro="cache"),
     "mash-modulator": dict(
-        hook="A fractional-N divider must vary its integer divide ratio without pushing excessive quantization noise into the band of interest. The hardware challenge was fitting the three-stage MASH into a 2 ns clock period.",
+        hook="Three cascaded stages shape quantization noise for fractional division. Fitting the arithmetic into a 2 ns clock period required examining the third-stage adder’s critical path.",
         role="I implemented the RTL, constraints, synthesis, timing and power analysis, and the ratio-verification testbench.",
         label="Digital arithmetic · Pre-layout STA",
         open=["Critical path and timing", "MASH architecture and noise cancellation"],

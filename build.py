@@ -251,10 +251,11 @@ def shell(title, desc, body, up, field, on, scripts="", page_class=None):
 """
 
 
-def nav(up):
+def nav(up, current=None):
+    timeline_current = ' aria-current="page"' if current == "timeline" else ""
     return f'''<div class="top"><nav class="wrap" aria-label="Main navigation">
     <a class="nav-brand" href="{up or "./"}">Pei-yu Xie<span class="brand-accent">.</span></a>
-    <div class="nav-links"><a href="{up}#projects">Work</a><a href="{up}#about">About</a><a href="{up}#contact">Contact</a></div>
+    <div class="nav-links"><a href="{up}#projects">Work</a><a href="{up}timeline/" aria-label="Project Timeline"{timeline_current}><span class="nav-timeline-prefix" aria-hidden="true">Project&nbsp;</span>Timeline</a><a href="{up}#research">Research</a><a href="{up}#about">About</a><a href="{up}#contact">Contact</a></div>
     <a class="nav-cv" href="{up}assets/Peiyu_Xie_Resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </nav></div>'''
 
@@ -419,13 +420,14 @@ def project(i, p):
     if slug == "cache-bist":
         hero_art = f'<figure class="art photo"><a href="../assets/img/die.webp" target="_blank" rel="noopener">{art(slug, up)}</a><figcaption>Fabricated 180nm cache die · <a href="../assets/img/die.webp" target="_blank" rel="noopener">View original image ↗</a></figcaption></figure>'
     hero_class = "signature-hero" if hero_art else "editorial-hero"
+    tools_line = f'<p class="case-tools"><strong>Tools:</strong> {html.escape(FEATURED_TOOLS[slug])}</p>' if slug in FEATURED_TOOLS else ""
     body = f"""<header>{nav(up)}
 <div class="hero {hero_class}"><div class="wrap"><div class="case-introduction"><a class="back-to-work" href="../#projects">← Back to work</a>
-<p class="case-eyebrow">{html.escape(story['label'])}</p><h1>{p['title']}</h1><p class="story-hook">{html.escape(story['hook'])}</p><p class="meta">{p['meta']}</p><p class="story-role"><strong>My role:</strong> {html.escape(story['role'])}</p>{btn}</div>{hero_art}</div></div></header>
+<p class="case-eyebrow">{html.escape(story['label'])}</p><h1>{p['title']}</h1><p class="story-hook">{html.escape(story['hook'])}</p><p class="meta">{p['meta']}</p><p class="story-role"><strong>My role:</strong> {html.escape(story['role'])}</p>{tools_line}{btn}</div>{hero_art}</div></div></header>
 <main id="main" class="story-main" data-project="{slug}">{evidence}</main>
 <div class="wrap project-end"><a class="text-link" href="../#projects">← Back to all work</a><a class="text-link" href="../#contact">Discuss a project ↗</a></div>
 <nav class="next" aria-label="Other pages"><a rel="prev" href="../{prev['slug']}/"><span>Previous</span>{title_case(prev['short'])}</a><a rel="next" href="../{nxt['slug']}/"><span>Next</span>{title_case(nxt['short'])}</a></nav>
-<footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#projects">Work</a><a href="../timeline/">Timeline</a><a href="../assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a><a href="mailto:{EMAIL}">Email</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a></div></footer>"""
+<footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#projects">Work</a><a href="../timeline/">Timeline</a><a href="mailto:{EMAIL}">Email</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a></div></footer>"""
     scripts = f'<script src="{up}assets/models.js"></script><script src="{up}assets/site.js?v={SITE_JS_VERSION}"></script>' + (f'<script src="{up}assets/demos.js?v={hashlib.sha256((ROOT / "assets/demos.js").read_bytes()).hexdigest()[:10]}"></script>' if "data-demo" in body else "")
     out = ROOT / slug; out.mkdir(exist_ok=True)
     (out / "index.html").write_text(shell(f"{p['short']} | Pei-yu Xie", p["line"], body, up, "#302b27", "#fffdf9", scripts), encoding="utf8", newline="\n")
@@ -446,6 +448,11 @@ CARD_INFO = {
     "test-automation": ("Firmware verification · Automation", "Jul 2024–Jun 2025", "#ede7df", "#514139"),
 }
 FEATURED = ["cache-bist", "mash-modulator", "dnn-accelerator"]
+FEATURED_TOOLS = {
+    "cache-bist": "Genus · Innovus · Hammer",
+    "mash-modulator": "Design Compiler · PrimeTime · PrimePower",
+    "dnn-accelerator": "RTL simulation · 90nm synthesis",
+}
 PROJECT_ORDER = FEATURED + ["ai-on-chip", "pll", "sdr-link", "ic-lab", "fpga-game", "rtl-labs"]
 
 # Recruiter summaries are grounded in the original case studies and supplied CV.
@@ -536,7 +543,7 @@ def index():
     summaries = {
         "cache-bist": "How do you test a fabricated cache when only 26 signal pads are available?",
         "mash-modulator": "Fitting three-stage fractional division into a 2 ns timing budget.",
-        "dnn-accelerator": "Rethinking memory distribution to keep more processing elements active.",
+        "dnn-accelerator": "Distributed SRAMs feed independent channels during depthwise convolution.",
         "axi-traffic": "Configurable memory traffic for bandwidth and latency evaluation.",
         "test-automation": "Excel-driven firmware verification and reporting.",
         "ai-on-chip": "Exploring how shared precision, dataflow and attention change inference cost.",
@@ -564,9 +571,10 @@ def index():
                        if slug == "cache-bist" else utilization(True) if slug == "dnn-accelerator" else
                        budget([("Clock to adder input",.13),("Third-stage adder",.58),("Cancellation and output logic",.24),("Output delay",.60),("Clock uncertainty",.10),("Setup slack",.35)], True))
             visual = f'<div class="card-art" style="--f:{art_bg};--o:{art_fg}">{picture}</div>'
+        tools = f'<p class="card-tools">{html.escape(FEATURED_TOOLS[slug])}</p>' if slug in FEATURED_TOOLS else ""
         return f'''<a class="{classes}" href="{slug}/">
             {visual}<div class="card-content"><div class="card-meta"><span>{kind}</span><span>{date}</span></div>
-            <h3>{html.escape(title)}</h3><p>{html.escape(summaries[slug])}</p>
+            <h3>{html.escape(title)}</h3><p>{html.escape(summaries[slug])}</p>{tools}
             <div class="card-bottom"><div class="result-detail"><span class="result-kind">{html.escape(validation)}</span><strong>{html.escape(result)}</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a>'''
     timeline = []
     for year, events in TIMELINE:
@@ -579,7 +587,7 @@ def index():
             entries.append(f'<li><span class="timeline-date">{date}</span><div><h3>{title}</h3></div></li>')
         timeline.append(f'<details class="timeline-group" open><summary class="timeline-summary"><span class="timeline-year">{year}</span><span class="timeline-count">{len(entries)} entries</span><span class="timeline-chevron" aria-hidden="true"></span></summary><ol>{"".join(entries)}</ol></details>')
     body = (SRC / "index.html").read_text(encoding="utf8").replace("{{nav}}", nav("")).replace("{{work}}", "".join(card(p["slug"]) for p in PAGES if p.get("work"))).replace("{{featured}}", "".join(card(s) for s in FEATURED)).replace("{{cards}}", "".join(card(s) for s in PROJECT_ORDER if s not in FEATURED)).replace("{{timeline}}", "".join(timeline)).replace("{{gh}}", GH).replace("{{li}}", LI).replace("{{email}}", EMAIL)
-    timeline_body = f"""{nav("../")}<header class="wrap timeline-header"><a class="back-to-work" href="../#projects">← Back to work</a><h1>Project timeline</h1><p>Research, industry work and projects in chronological order.</p></header><main class="wrap timeline-page-content" id="main"><div class="timeline">{"".join(timeline)}</div></main><footer class="home-footer"><div class="wrap"><span>Pei-yu Xie</span><a href="../#projects">Work</a><a href="../#contact">Contact</a><a href="../assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a></div></footer>"""
+    timeline_body = f"""{nav("../", current="timeline")}<header class="wrap timeline-header"><a class="back-to-work" href="../#projects">← Back to work</a><h1>Project Timeline</h1><p>Research, industry work and projects in chronological order.</p></header><main class="wrap timeline-page-content" id="main"><div class="timeline">{"".join(timeline)}</div></main><footer class="home-footer"><div class="wrap"><span>Pei-yu Xie</span><a href="../#projects">Work</a><a href="../#contact">Contact</a></div></footer>"""
     (ROOT / "timeline").mkdir(exist_ok=True)
     (ROOT / "timeline/index.html").write_text(shell("Project Timeline | Pei-yu Xie", "Chronology of engineering projects and research.", timeline_body, "../", "#302b27", "#fffdf9", page_class="home-page timeline-page"), encoding="utf8", newline="\n")
     (ROOT / "index.html").write_text(shell("Pei-yu Xie | Digital IC Design, ASIC Physical Design & AI Hardware", "Electrical and Computer Engineering at UCLA. Engineering projects in digital IC design, ASIC physical design and AI hardware.", body, "", "var(--bg)", "var(--ink)", f'<script src="assets/home.js?v={HOME_JS_VERSION}" defer></script>'), encoding="utf8", newline="\n")

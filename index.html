@@ -10,13 +10,13 @@
 <meta name="theme-color" content="#f8f6f2">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4e2a8105e373">
+<link rel="stylesheet" href="assets/style.css?v=cb506dd8c466">
 </head>
 <body class="home-page" style="--field:var(--bg);--on:var(--ink)">
 <a class="skip" href="#main">Skip to content</a>
 <div class="top"><nav class="wrap" aria-label="Main navigation">
     <a class="nav-brand" href="./">Pei-yu Xie<span class="brand-accent">.</span></a>
-    <div class="nav-links"><a href="#projects">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    <div class="nav-links"><a href="#projects">Work</a><a href="timeline/" aria-label="Project Timeline"><span class="nav-timeline-prefix" aria-hidden="true">Project&nbsp;</span>Timeline</a><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a></div>
     <a class="nav-cv" href="assets/Peiyu_Xie_Resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </nav></div>
 <header class="home-header">
@@ -27,7 +27,7 @@
     <p class="hero-opening">I build hardware, then find out how it behaves.</p>
   </div>
   <div class="hero-details">
-    <p class="hero-description">I’m interested in the decisions that connect architecture, timing and the behavior of real chips. I’ve worked on digital IC design at <a class="hero-employer" href="axi-traffic/">MediaTek</a>, hardware validation at <a class="hero-employer" href="test-automation/">Delta Electronics</a>, and silicon bring-up at UCLA.</p>
+    <p class="hero-description">I’ve worked on digital IC design at <a class="hero-employer" href="axi-traffic/">MediaTek</a>, hardware validation at <a class="hero-employer" href="test-automation/">Delta Electronics</a>, and silicon bring-up at UCLA.</p>
     <p class="hero-role">Digital IC Design · ASIC Physical Design · AI Hardware</p>
     <div class="home-actions">
       <a class="action primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
@@ -41,17 +41,16 @@
   <section class="wrap home-section" id="projects">
     <div class="section-heading">
       <div><h2>Selected Engineering Work</h2></div>
-      <a class="text-link" id="timeline" href="timeline/">Project timeline <span aria-hidden="true">↗︎</span></a>
     </div>
     <div class="project-grid featured-grid"><a class="project-card featured-card die-card" href="cache-bist/">
             <div class="card-art" style="--f:#292a2b;--o:#f8f6f2"><img src="assets/img/die.webp" width="1400" height="1377" loading="lazy" alt="Microscope photograph of the fabricated 180nm cache die and its gold bond pads"></div><div class="card-content"><div class="card-meta"><span>Silicon tapeout</span><span>Feb 2026–present</span></div>
-            <h3>180nm Cache Tapeout with BIST</h3><p>How do you test a fabricated cache when only 26 signal pads are available?</p>
+            <h3>180nm Cache Tapeout with BIST</h3><p>How do you test a fabricated cache when only 26 signal pads are available?</p><p class="card-tools">Genus · Innovus · Hammer</p>
             <div class="card-bottom"><div class="result-detail"><span class="result-kind">Measured on fabricated silicon</span><strong>125 MHz self-test passes (100 MHz target)</strong></div><span class="card-arrow" aria-hidden="true">↗︎</span></div></div></a><a class="project-card featured-card" href="mash-modulator/">
             <div class="card-art" style="--f:#343434;--o:#e5b792"><div class="timing-budget compact" role="img" aria-label="2 ns clock period, third-stage adder 0.58 ns, setup slack 0.35 ns"><div class="budget-total"><span>Timing budget</span><strong>2 ns</strong></div><div class="budget-track" aria-hidden="true"><span class="budget-segment b0" style="flex:0.13" title="Clock to adder input: 0.13 ns"></span><span class="budget-segment b1" style="flex:0.58" title="Third-stage adder: 0.58 ns"></span><span class="budget-segment b2" style="flex:0.24" title="Cancellation and output logic: 0.24 ns"></span><span class="budget-segment b3" style="flex:0.6" title="Output delay: 0.60 ns"></span><span class="budget-segment b4" style="flex:0.1" title="Clock uncertainty: 0.10 ns"></span><span class="budget-segment b5" style="flex:0.35" title="Setup slack: 0.35 ns"></span></div><div class="budget-card-label"><span>Third-stage adder <strong>0.58 ns</strong></span><span>Setup slack <strong>0.35 ns</strong></span></div></div></div><div class="card-content"><div class="card-meta"><span>Digital IC</span><span>Dec 2025</span></div>
-            <h3>16nm MASH-111 Delta-Sigma Modulator</h3><p>Fitting three-stage fractional division into a 2 ns timing budget.</p>
+            <h3>16nm MASH-111 Delta-Sigma Modulator</h3><p>Fitting three-stage fractional division into a 2 ns timing budget.</p><p class="card-tools">Design Compiler · PrimeTime · PrimePower</p>
             <div class="card-bottom"><div class="result-detail"><span class="result-kind">Synthesis and STA, not silicon measurements</span><strong>500 MHz · +0.35 ns setup slack · no hold violations</strong></div><span class="card-arrow" aria-hidden="true">↗︎</span></div></div></a><a class="project-card featured-card" href="dnn-accelerator/">
             <div class="card-art" style="--f:#3c3531;--o:#f4e6d7"><div class="util-visual compact" role="img" aria-label="One global buffer: one of four columns active; distributed SRAMs: four of four columns active."><div class="util-row"><span>One global buffer</span><div class="pe-columns" aria-hidden="true"><span class="pe-column active" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pe-column" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pe-column" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pe-column" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><strong>1 / 4</strong></div><div class="util-row"><span>Distributed SRAMs</span><div class="pe-columns" aria-hidden="true"><span class="pe-column active" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pe-column active" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pe-column active" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pe-column active" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><strong>4 / 4</strong></div></div></div><div class="card-content"><div class="card-meta"><span>AI accelerator</span><span>Jun 2023–Jun 2024</span></div>
-            <h3>DNN Accelerator with Distributed SRAMs</h3><p>Rethinking memory distribution to keep more processing elements active.</p>
+            <h3>DNN Accelerator with Distributed SRAMs</h3><p>Distributed SRAMs feed independent channels during depthwise convolution.</p><p class="card-tools">RTL simulation · 90nm synthesis</p>
             <div class="card-bottom"><div class="result-detail"><span class="result-kind">Dataflow analysis, RTL simulation and 90nm synthesis</span><strong>4 of 4 columns active on depthwise, up from 1 of 4</strong></div><span class="card-arrow" aria-hidden="true">↗︎</span></div></div></a></div>
   </section>
   <section class="experience-band" id="internships">
@@ -136,8 +135,6 @@
       <div>
         <h2 id="about-heading">A Little About Me</h2>
         <p class="about-lead">I’m from Taiwan and currently studying Electrical &amp; Computer Engineering at UCLA. My interest in hardware design grew during my undergraduate research at National Central University, where I co-designed a <a href="dnn-accelerator/">configurable DNN accelerator with distributed SRAMs</a> and explored how architecture and dataflow affect hardware efficiency.</p>
-        <p>Since then, I’ve worked on AI accelerators, industrial verification and chip implementation. I’m especially interested in how design decisions hold up when they meet real timing, area and hardware constraints.</p>
-        <a href="timeline/" class="text-link">Full project timeline <span aria-hidden="true">↗︎</span></a>
       </div>
       <div class="education-list" aria-labelledby="education-heading">
         <h3 id="education-heading">Education</h3>
@@ -151,7 +148,7 @@
         <article class="education-entry">
           <div class="education-copy">
             <h4>National Central University</h4>
-            <p>B.S. in Electrical Engineering · Minor in Computer Science</p>
+            <p>B.S. in Electrical Engineering</p>
             <p class="education-meta">2021–2025 · GPA: 4.21/4.3</p>
           </div>
         </article>
@@ -164,7 +161,7 @@
     <div class="contact-links"><a class="action primary" href="mailto:peiyu0922@g.ucla.edu">peiyu0922@g.ucla.edu <span aria-hidden="true">↗︎</span></a><a class="action secondary" href="https://www.linkedin.com/in/peiyu-xie">LinkedIn ↗︎</a><a class="action secondary" href="https://github.com/peiyu-xie/">GitHub ↗︎</a></div>
   </section>
 </main>
-<footer class="home-footer"><div class="wrap"><span>Pei-yu Xie</span><a href="timeline/">Timeline</a><a href="assets/Peiyu_Xie_Resume.pdf" download>CV (PDF)</a><a class="back-top" href="#">Back to top ↑</a></div></footer>
+<footer class="home-footer"><div class="wrap"><span>Pei-yu Xie</span><a href="timeline/">Timeline</a><a class="back-top" href="#">Back to top ↑</a></div></footer>
 
 <script src="assets/home.js?v=8081d3e300d9" defer></script>
 </body>
