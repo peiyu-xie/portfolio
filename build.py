@@ -427,7 +427,7 @@ def project(i, p):
 <main id="main" class="story-main" data-project="{slug}">{evidence}</main>
 <div class="wrap project-end"><a class="text-link" href="../#projects">← Back to all work</a><a class="text-link" href="../#contact">Discuss a project ↗</a></div>
 <nav class="next" aria-label="Other pages"><a rel="prev" href="../{prev['slug']}/"><span>Previous</span>{title_case(prev['short'])}</a><a rel="next" href="../{nxt['slug']}/"><span>Next</span>{title_case(nxt['short'])}</a></nav>
-<footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#projects">Work</a><a href="../timeline/">Timeline</a><a href="mailto:{EMAIL}">Email</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a></div></footer>"""
+<footer><div class="wrap"><span>Pei-yu Xie</span><a href="../#projects">Work</a><a href="mailto:{EMAIL}">Email</a><a href="{GH}">GitHub</a><a href="{LI}">LinkedIn</a></div></footer>"""
     scripts = f'<script src="{up}assets/models.js"></script><script src="{up}assets/site.js?v={SITE_JS_VERSION}"></script>' + (f'<script src="{up}assets/demos.js?v={hashlib.sha256((ROOT / "assets/demos.js").read_bytes()).hexdigest()[:10]}"></script>' if "data-demo" in body else "")
     out = ROOT / slug; out.mkdir(exist_ok=True)
     (out / "index.html").write_text(shell(f"{p['short']} | Pei-yu Xie", p["line"], body, up, "#302b27", "#fffdf9", scripts), encoding="utf8", newline="\n")
