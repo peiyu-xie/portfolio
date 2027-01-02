@@ -421,8 +421,8 @@ def project(i, p):
         hero_art = f'<figure class="art photo"><a href="../assets/img/die.webp" target="_blank" rel="noopener">{art(slug, up)}</a><figcaption>Fabricated 180nm cache die · <a href="../assets/img/die.webp" target="_blank" rel="noopener">View original image ↗</a></figcaption></figure>'
     hero_class = "signature-hero" if hero_art else "editorial-hero"
     tools_line = f'<p class="case-tools"><strong>Tools:</strong> {html.escape(FEATURED_TOOLS[slug])}</p>' if slug in FEATURED_TOOLS else ""
-    body = f"""<header>{nav(up)}
-<div class="hero {hero_class}"><div class="wrap"><div class="case-introduction"><a class="back-to-work" href="../#projects">← Back to work</a>
+    body = f"""{nav(up)}
+<header><div class="hero {hero_class}"><div class="wrap"><div class="case-introduction"><a class="back-to-work" href="../#projects">← Back to work</a>
 <p class="case-eyebrow">{html.escape(story['label'])}</p><h1>{p['title']}</h1><p class="story-hook">{html.escape(story['hook'])}</p><p class="meta">{p['meta']}</p><p class="story-role"><strong>My role:</strong> {html.escape(story['role'])}</p>{tools_line}{btn}</div>{hero_art}</div></div></header>
 <main id="main" class="story-main" data-project="{slug}">{evidence}</main>
 <div class="wrap project-end"><a class="text-link" href="../#projects">← Back to all work</a><a class="text-link" href="../#contact">Discuss a project ↗</a></div>

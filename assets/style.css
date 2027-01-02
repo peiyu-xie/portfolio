@@ -1147,3 +1147,22 @@ button {font-family:"IBM Plex Sans",Arial,sans-serif}
 @media(max-width:355px) {
   .top nav .nav-links a {font-size:12px}
 }
+
+/* Keep navigation available on every page without covering project content. */
+body > .top {position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:none}
+html {scroll-padding-top:88px}
+.home-page main section[id],.home-page .current-research {scroll-margin-top:0}
+.skip:focus {z-index:30}
+
+/* On phones and narrow tablets, the initial brand/CV row scrolls away.
+   The 44px navigation row remains pinned without resizing or shifting content. */
+@media(max-width:900px) {
+  body > .top {top:-51px}
+  .top .wrap {grid-template-rows:44px 44px;min-height:0}
+  .top nav .nav-brand,.top nav .nav-cv {min-height:44px}
+  html {scroll-padding-top:60px}
+  body > .top:has(.nav-brand:focus-visible,.nav-cv:focus-visible) {top:0}
+}
+@media print {
+  body > .top {display:none}
+}
