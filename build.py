@@ -8,6 +8,7 @@ from src.case_stories import STORIES
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
 CSS_VERSION = hashlib.sha256((ROOT / "assets/style.css").read_bytes()).hexdigest()[:12]
+NAV_JS_VERSION = hashlib.sha256((ROOT / "assets/navigation.js").read_bytes()).hexdigest()[:12]
 HOME_JS_VERSION = hashlib.sha256((ROOT / "assets/home.js").read_bytes()).hexdigest()[:12]
 SITE_JS_VERSION = hashlib.sha256((ROOT / "assets/site.js").read_bytes()).hexdigest()[:12]
 GH = "https://github.com/peiyu-xie/"
@@ -245,6 +246,7 @@ def shell(title, desc, body, up, field, on, scripts="", page_class=None):
 <body class="{page_class or ("home-page" if not up else "project-page")}" style="--field:{field};--on:{on}">
 <a class="skip" href="#main">Skip to content</a>
 {body}
+<script src="{up}assets/navigation.js?v={NAV_JS_VERSION}" defer></script>
 {scripts}
 </body>
 </html>

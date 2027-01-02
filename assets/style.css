@@ -1154,14 +1154,24 @@ html {scroll-padding-top:88px}
 .home-page main section[id],.home-page .current-research {scroll-margin-top:0}
 .skip:focus {z-index:30}
 
-/* On phones and narrow tablets, the initial brand/CV row scrolls away.
-   The 44px navigation row remains pinned without resizing or shifting content. */
+/* Mobile Safari: the compact navigation uses fixed positioning after the
+   original row reaches the viewport top. The grid track remains reserved. */
 @media(max-width:900px) {
-  body > .top {top:-51px}
+  body > .top {top:0}
+  body > .top.nav-ready {position:static;z-index:auto}
   .top .wrap {grid-template-rows:44px 44px;min-height:0}
   .top nav .nav-brand,.top nav .nav-cv {min-height:44px}
+  body > .top.mobile-nav-fixed .nav-links {
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:25;
+    min-height:48px;
+    padding:0 max(20px,4vw,env(safe-area-inset-right)) 3px max(20px,4vw,env(safe-area-inset-left));
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+  }
   html {scroll-padding-top:60px}
-  body > .top:has(.nav-brand:focus-visible,.nav-cv:focus-visible) {top:0}
+  html:not(:has(body > .top.nav-ready)) {scroll-padding-top:112px}
 }
 @media print {
   body > .top {display:none}

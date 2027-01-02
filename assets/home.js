@@ -9,7 +9,9 @@
   function highlight() {
     pending = false;
     const sticky = getComputedStyle(nav).position === 'sticky';
-    const threshold = (sticky ? Math.max(0, nav.getBoundingClientRect().bottom) : 0) + 60;
+    const visibleBottom = sticky ? nav.getBoundingClientRect().bottom :
+      nav.querySelector('.nav-links').getBoundingClientRect().bottom;
+    const threshold = Math.max(0, visibleBottom) + 60;
     let active = null;
     for (const [link, section] of sections) {
       if (section.getBoundingClientRect().top <= threshold) active = link;
