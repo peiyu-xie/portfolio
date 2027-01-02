@@ -1009,3 +1009,17 @@ button {font-family:"IBM Plex Sans",Arial,sans-serif}
   .home-page .featured-grid .die-card .card-art {height:215px;min-height:215px;flex-basis:215px}
   .home-page .contact-links a[href^="mailto:"] {flex-basis:100%}
 }
+
+/* Education is a brief supporting column, not a second résumé section. */
+.home-page .about-story {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.education-list {border-left:1px solid var(--line);padding-left:clamp(20px,3vw,36px);min-width:0}
+.education-list h3 {font-size:22px;line-height:1.25;margin:0 0 12px}
+.education-entry {padding:17px 0;border-top:1px solid var(--line)}
+.education-entry:last-child {padding-bottom:0}
+.education-entry h4 {font-size:17px;line-height:1.35;margin:0 0 5px;font-weight:600;letter-spacing:-.01em}
+.about-story .education-entry p {font-size:15px;line-height:1.5;margin:0 0 5px}
+.about-story .education-entry p.education-meta {color:var(--soft);font-size:13px;margin:0}
+@media(max-width:800px) {
+  .home-page .about-story {grid-template-columns:minmax(0,1fr)}
+  .education-list {border-left:0;border-top:1px solid var(--line);padding:22px 0 0}
+}
