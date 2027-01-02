@@ -1062,11 +1062,6 @@ button {font-family:"IBM Plex Sans",Arial,sans-serif}
 .track-result {display:flex;flex-direction:column;gap:4px;margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
 .track-result strong {font:500 clamp(24px,2.5vw,32px)/1.15 "IBM Plex Mono",Consolas,monospace;color:var(--ink)}
 .track-result span {font-size:13px;line-height:1.35;color:var(--soft)}
-.education-entry {display:grid;grid-template-columns:clamp(92px,10vw,120px) minmax(0,1fr);gap:14px;align-items:start}
-.campus-photo {margin:0;min-width:0}
-.campus-photo img {display:block;width:100%;height:auto;max-width:100%;border-radius:2px}
-.campus-photo figcaption {font-size:11px;line-height:1.45;margin:4px 0 0;color:var(--soft)}
-.campus-photo figcaption a {color:inherit;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:900px) {
   .home-page .home-main .work-grid .work-card {grid-template-columns:minmax(0,.88fr) minmax(0,1.2fr)}
   .home-page .home-main .work-grid .work-card .card-content {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:6px}
@@ -1079,8 +1074,8 @@ button {font-family:"IBM Plex Sans",Arial,sans-serif}
   .home-page .home-main .work-grid .work-card .card-bottom {padding-top:3px}
   .work-visual {padding:13px}
   .research-tracks {grid-template-columns:minmax(0,1fr)}
-  .education-entry {grid-template-columns:100px minmax(0,1fr);gap:12px}
 }
-@media(max-width:360px) {
-  .education-entry {grid-template-columns:80px minmax(0,1fr);gap:10px}
-}
+
+/* Make prior industry experience scannable without adding a second block. */
+.home-page .hero-description .hero-employer {font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.home-page .hero-description .hero-employer:hover {color:var(--accent-dark);text-decoration-color:currentColor}
