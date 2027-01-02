@@ -1,4 +1,4 @@
-/* Home navigation and responsive timeline. No dependencies or tracking. */
+/* Home navigation. No dependencies or tracking. */
 (() => {
   const nav = document.querySelector('.home-page > .top');
   if (!nav) return;
@@ -27,9 +27,5 @@
   addEventListener('scroll', requestHighlight, { passive: true });
   addEventListener('resize', requestHighlight);
   addEventListener('hashchange', requestHighlight);
-  // Keep the full timeline available, with older years collapsed on initial mobile loads.
-  if (matchMedia('(max-width: 600px)').matches) {
-    document.querySelectorAll('.timeline-group').forEach((item, i) => { if (i > 0) item.open = false; });
-  }
   highlight();
 })();

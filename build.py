@@ -219,9 +219,6 @@ def title_case(markup):
 
 def format_headings(body):
     def change(m):
-        # The timeline summary contains an entry count, not a title.
-        if "timeline-summary" in m.group(1):
-            return m.group()
         return m.group(1) + title_case(m.group(3)) + m.group(4)
     return re.sub(r"(<(h[1-6]|summary)\b[^>]*>)(.*?)(</\2>)", change, body, flags=re.S)
 
@@ -253,11 +250,10 @@ def shell(title, desc, body, up, field, on, scripts="", page_class=None):
 """
 
 
-def nav(up, current=None):
-    timeline_current = ' aria-current="page"' if current == "timeline" else ""
+def nav(up):
     return f'''<div class="top"><nav class="wrap" aria-label="Main navigation">
     <a class="nav-brand" href="{up or "./"}">Pei-yu Xie<span class="brand-accent">.</span></a>
-    <div class="nav-links"><a href="{up}#projects">Work</a><a href="{up}timeline/" aria-label="Project Timeline"{timeline_current}><span class="nav-timeline-prefix" aria-hidden="true">Project&nbsp;</span>Timeline</a><a href="{up}#research">Research</a><a href="{up}#about">About</a><a href="{up}#contact">Contact</a></div>
+    <div class="nav-links"><a href="{up}#projects">Work</a><a href="{up}#research">Research</a><a href="{up}#about">About</a><a href="{up}#contact">Contact</a></div>
     <a class="nav-cv" href="{up}assets/Peiyu_Xie_Resume.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </nav></div>'''
 
@@ -516,28 +512,6 @@ RECRUITER_INFO = {
         "+0.973 ns setup slack on the 16nm cache",
         "Physical implementation and STA"),
 }
-TIMELINE = [
-    ("2026", [
-        ("Fall 2026", "ai-on-chip"),
-        ("Oct 2026", "ic-lab"),
-        ("Jun–Sep 2026", "axi-traffic"),
-        ("Spring 2026", "sdr-link"),
-        ("Feb 2026–present", "cache-bist"),
-        ("Winter 2026", "pll"),
-    ]),
-    ("2025", [
-        ("Dec 2025", "mash-modulator"),
-        ("Oct 2025–present", None),
-        ("2025", "rtl-labs"),
-        ("Jul 2024–Jun 2025", "test-automation"),
-    ]),
-    ("2023–24", [
-        ("Jun 2023–Jun 2024", "dnn-accelerator"),
-        ("May 2023", "fpga-game"),
-    ]),
-]
-
-
 def index():
     by_slug = {p["slug"]: p for p in PAGES}
     # Homepage summaries are intentionally brief. Detailed ownership and methodology
@@ -578,27 +552,14 @@ def index():
             {visual}<div class="card-content"><div class="card-meta"><span>{kind}</span><span>{date}</span></div>
             <h3>{html.escape(title)}</h3><p>{html.escape(summaries[slug])}</p>{tools}
             <div class="card-bottom"><div class="result-detail"><span class="result-kind">{html.escape(validation)}</span><strong>{html.escape(result)}</strong></div><span class="card-arrow" aria-hidden="true">↗</span></div></div></a>'''
-    timeline = []
-    for year, events in TIMELINE:
-        entries = []
-        for date, slug in events:
-            if slug:
-                title = f'<a href="../{slug}/">{by_slug[slug]["short"]} <span aria-hidden="true">↗</span></a>'
-            else:
-                title = '<a href="../#research">UCLA research <span aria-hidden="true">↗</span></a>'
-            entries.append(f'<li><span class="timeline-date">{date}</span><div><h3>{title}</h3></div></li>')
-        timeline.append(f'<details class="timeline-group" open><summary class="timeline-summary"><span class="timeline-year">{year}</span><span class="timeline-count">{len(entries)} entries</span><span class="timeline-chevron" aria-hidden="true"></span></summary><ol>{"".join(entries)}</ol></details>')
-    body = (SRC / "index.html").read_text(encoding="utf8").replace("{{nav}}", nav("")).replace("{{work}}", "".join(card(p["slug"]) for p in PAGES if p.get("work"))).replace("{{featured}}", "".join(card(s) for s in FEATURED)).replace("{{cards}}", "".join(card(s) for s in PROJECT_ORDER if s not in FEATURED)).replace("{{timeline}}", "".join(timeline)).replace("{{gh}}", GH).replace("{{li}}", LI).replace("{{email}}", EMAIL)
-    timeline_body = f"""{nav("../", current="timeline")}<header class="wrap timeline-header"><a class="back-to-work" href="../#projects">← Back to work</a><h1>Project Timeline</h1><p>Research, industry work and projects in chronological order.</p></header><main class="wrap timeline-page-content" id="main"><div class="timeline">{"".join(timeline)}</div></main><footer class="home-footer"><div class="wrap"><span>Pei-yu Xie</span><a href="../#projects">Work</a><a href="../#contact">Contact</a></div></footer>"""
-    (ROOT / "timeline").mkdir(exist_ok=True)
-    (ROOT / "timeline/index.html").write_text(shell("Project Timeline | Pei-yu Xie", "Chronology of engineering projects and research.", timeline_body, "../", "#302b27", "#fffdf9", page_class="home-page timeline-page"), encoding="utf8", newline="\n")
+    body = (SRC / "index.html").read_text(encoding="utf8").replace("{{nav}}", nav("")).replace("{{work}}", "".join(card(p["slug"]) for p in PAGES if p.get("work"))).replace("{{featured}}", "".join(card(s) for s in FEATURED)).replace("{{cards}}", "".join(card(s) for s in PROJECT_ORDER if s not in FEATURED)).replace("{{gh}}", GH).replace("{{li}}", LI).replace("{{email}}", EMAIL)
     (ROOT / "index.html").write_text(shell("Pei-yu Xie | Digital IC Design, ASIC Physical Design & AI Hardware", "Electrical and Computer Engineering at UCLA. Engineering projects in digital IC design, ASIC physical design and AI hardware.", body, "", "var(--bg)", "var(--ink)", f'<script src="assets/home.js?v={HOME_JS_VERSION}" defer></script>'), encoding="utf8", newline="\n")
 
 
 def check():
     """Every local link, image and anchor must exist."""
     bad = 0
-    for f in [ROOT / "index.html", ROOT / "timeline/index.html", *(ROOT / p["slug"] / "index.html" for p in PAGES)]:
+    for f in [ROOT / "index.html", *(ROOT / p["slug"] / "index.html" for p in PAGES)]:
         t = f.read_text(encoding="utf8"); ids = re.findall(r'\bid="([^"]+)"', t)
         for d in {i for i in ids if ids.count(i) > 1}:
             print("duplicate id", f, d); bad += 1
@@ -616,5 +577,5 @@ if __name__ == "__main__":
         project(i, p)
     index()
     n = check()
-    print("built", len(PAGES) + 2, "pages,", n, "problems")
+    print("built", len(PAGES) + 1, "pages,", n, "problems")
     sys.exit(bool(n))

@@ -13,7 +13,7 @@ python -m http.server 8767      # preview at http://localhost:8767
 | Path | What it holds |
 |---|---|
 | `src/<page>.py` | Text, tables and diagrams of one page |
-| `build.py` | Page metadata, project timeline, artwork and page templates |
+| `build.py` | Page metadata, artwork and page templates |
 | `src/index.html` | Homepage layout and profile content |
 | `assets/style.css` | Shared design and responsive layouts |
 | `assets/Peiyu_Xie_Resume.pdf` | Original downloadable résumé PDF |
